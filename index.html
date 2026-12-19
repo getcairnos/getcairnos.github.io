@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成蹊（Cairn）— 专为 AI 打造的智能路由系统</title>
+<meta name="description" content="成蹊（Cairn）AI 路由器：面向企业办公、研发团队与多业务分支深度定制。提供终端级 1 对 1 专属通道锁定、多网段独立 Wi-Fi、新设备入网审批、零泄漏核验与透明接管；内置 AI 用量配额精算、异常消费雷达与 MCP 智能运维助手，全量配置 1:1 可视化白盒托管。">
+<meta name="keywords" content="成蹊,Cairn,成蹊AI路由器,AI路由器系统,专为AI打造的路由器,企业级AI网关,多设备网络分流,终端网络隔离,独立网段WiFi,新设备入网审批,AI费用精算,AI网关用量配额,防泄漏网关,MCP智能运维,白盒托管路由器">
+<meta property="og:type" content="website">
+<meta property="og:title" content="成蹊（Cairn）— 专为 AI 打造的智能路由系统">
+<meta property="og:description" content="成蹊（Cairn）AI 路由器：企业级多设备网络分流与终端隔离底座：独立专属通道锁定、专属网段 Wi-Fi、零泄漏核验、AI 费用精算与 MCP 智能运维助手。">
+<meta property="og:url" content="https://ai-gateway-landing.app.workbuddy.host/?sharecode=HJIHLZEEVT">
+<meta property="og:image" content="https://ai-gateway-landing.app.workbuddy.host/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="成蹊（Cairn）— 专为 AI 打造的智能路由系统">
+<meta name="twitter:description" content="面向企业与研发团队的底层多终端网络隔离与 AI 智能运维网关。">
+<link rel="canonical" href="https://ai-gateway-landing.app.workbuddy.host/?sharecode=HJIHLZEEVT">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"Product","name":"成蹊 AI 路由器","brand":{"@type":"Brand","name":"成蹊（Cairn）"},"description":"面向企业多终端场景打造的 AI 智能路由网关：终端 1 对 1 专属通道锁定、独立网段 Wi-Fi、新设备入网审批、零泄漏核验、标准多协议透明接管、AI 用量配额与费用精算、MCP 智能运维助手及 WebUI 白盒管理后台。","category":"网络设备 / AI 智能网关"},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"成蹊 AI 路由器会自动切换终端专属通道 IP 吗？","acceptedAnswer":{"@type":"Answer","text":"不会。系统采用终端 1 对 1 专属通道锁定策略，异常漂移时秒级阻断，避免静默切换引发业务中断或策略混乱。"}},
+      {"@type":"Question","name":"未绑定的办公电脑、打印机会受影响吗？","acceptedAnswer":{"@type":"Answer","text":"不影响。未绑定设备 100% 走原宽带满速直连，业务网络与日常办公网络互不干扰。"}},
+      {"@type":"Question","name":"断电重启会泄漏真实 IP 吗？","acceptedAnswer":{"@type":"Answer","text":"不会。隔离保护开机即生效，断电重开或升级重启时网络接通即处于受保护状态。"}},
+      {"@type":"Question","name":"忘记管理密码会丢配置吗？","acceptedAnswer":{"@type":"Answer","text":"不会。凭商业授权码可无损重置管理口令，原有线路、设备绑定与规则零丢失。"}},
+      {"@type":"Question","name":"网关会记录或上传业务数据吗？","acceptedAnswer":{"@type":"Answer","text":"不会。所有配置、专属通道凭据与统计账本均保存在本地设备，零云端回传，导出的诊断包会自动脱敏。"}},
+      {"@type":"Question","name":"新手机或新电脑连进 Wi-Fi 会怎样？","acceptedAnswer":{"@type":"Answer","text":"新设备进入待审批列表，由管理员放行或拦截；也可开启严格隔离模式，未绑定设备一律禁止上网，杜绝误走直连。"}},
+      {"@type":"Question","name":"已有上级网络链路，能接上吗？","acceptedAnswer":{"@type":"Answer","text":"可以。支持上级链路对接叠加在已有链路上，也能识别上级路由环境并生成不含账号密码的规则清单，上级设备无需安装任何插件。"}},
+      {"@type":"Question","name":"多台设备批量改配置，改错了怎么办？","acceptedAnswer":{"@type":"Answer","text":"批量编排先生成预览计划，确认后才一次性生效；改错了可通过快照恢复撤销上一步，配置与设备绑定不受影响。"}},
+      {"@type":"Question","name":"AI 助手会看到专属通道凭据吗？","acceptedAnswer":{"@type":"Answer","text":"不会。AI 助手看不到专属通道凭据，也无法关闭防漏保护；只读模式下只能查状态、读账本、做诊断。"}}
+    ]}
+  ]
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="assets/logo/svg/gateway-favicon.svg">
+<link rel="alternate icon" type="image/png" href="assets/logo/png/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/png/apple-touch-icon-180.png">
+<style>
+:root{
+  --bg:#0a0e14;
+  --bg-2:#0f141c;
+  --panel:#131a24;
+  --line:#1e2836;
+  --line-2:#2a3849;
+  --txt:#e8edf4;
+  --txt-2:#9aa8bb;
+  --txt-3:#5c6b80;
+  --accent:#3d8bfd;
+  --accent-2:#22d3a5;
+  --amber:#f0a93c;
+  --radius:14px;
+  --maxw:1120px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100vw}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+a{color:inherit;text-decoration:none}
+
+/* ---------- nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(10,14,20,.82);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{max-width:var(--maxw);margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:0;flex:0 0 auto}
+.logo .mark{width:30px;height:auto;flex:0 0 auto;object-fit:contain}
+.logo small{font-size:11px;color:var(--txt-3);font-weight:400;border:1px solid var(--line-2);border-radius:4px;padding:1px 6px}
+.nav-links{display:flex;gap:18px;font-size:13px;color:var(--txt-2);white-space:nowrap}
+.nav-links a:hover{color:var(--txt)}
+.nav-cta{
+  background:var(--accent);color:#fff;font-size:14px;flex:0 0 auto;
+  padding:8px 18px;border-radius:8px;font-weight:500;
+}
+.nav-cta:hover{background:#2f7ae8}
+
+/* ---------- hero ---------- */
+.hero{padding:96px 0 72px;position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;opacity:.28;
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);
+}
+.hero-in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;color:var(--accent-2);
+  border:1px solid rgba(34,211,165,.35);background:rgba(34,211,165,.08);
+  border-radius:999px;padding:5px 14px;margin-bottom:22px;
+}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-2)}
+h1{font-size:44px;line-height:1.25;font-weight:700;letter-spacing:.5px}
+h1 .hl{color:var(--accent)}
+.hero-slogan{margin-top:14px;font-size:18px;color:var(--accent-2);font-weight:600;letter-spacing:1px}
+.hero-sub{margin-top:16px;font-size:17px;color:var(--txt-2);max-width:520px}
+.hero-cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:13px 30px;border-radius:10px;
+  font-size:15px;font-weight:500;transition:all .18s ease;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#2f7ae8;transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--line-2);color:var(--txt-2)}
+.btn-ghost:hover{border-color:var(--txt-3);color:var(--txt)}
+.hero-note{margin-top:18px;font-size:13px;color:var(--txt-3)}
+
+.stats{
+  margin-top:40px;display:flex;gap:0;
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:rgba(19,26,36,.7);
+  overflow:hidden;
+}
+.stat{flex:1;padding:16px 20px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat b{display:block;font-size:22px;color:var(--txt);font-weight:600}
+.stat b em{font-style:normal;color:var(--amber);font-size:11px;vertical-align:super}
+.stat span{font-size:12px;color:var(--txt-3)}
+
+/* device mockup with scene switcher */
+.device{
+  background:linear-gradient(180deg,#161e2a,#10161f);
+  border:1px solid var(--line-2);
+  border-radius:18px;
+  padding:26px 26px 22px;
+  box-shadow:0 30px 80px rgba(0,0,0,.5);
+}
+.device-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:12.5px;color:var(--txt-2);font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-weight:600;letter-spacing:.5px;-webkit-font-smoothing:subpixel-antialiased}
+.device-head .live{color:var(--accent-2);font-weight:700}
+.device .screen{
+  background:#0b1017;border:1px solid var(--line);border-radius:10px;
+  padding:15px 17px;font-family:ui-monospace,"Cascadia Code",Consolas,monospace;
+  font-size:12.8px;color:var(--accent-2);min-height:250px;line-height:1.85;
+  -webkit-font-smoothing:subpixel-antialiased;text-rendering:optimizeLegibility;
+}
+.device .screen .dim{color:var(--txt-2)}
+.device .screen .amber{color:var(--amber)}
+.device .screen .white{color:var(--txt)}
+.term-line{display:flex;gap:10px;white-space:nowrap}
+.term-line .k{color:var(--txt-2);flex:0 0 100px;font-weight:500}
+.term-sec{color:var(--txt-2);margin-top:6px;font-size:11.8px;font-weight:500}
+.leds{display:flex;gap:10px;margin-top:18px}
+.led{width:9px;height:9px;border-radius:50%;background:#1c2634}
+.led.on{background:var(--accent-2);box-shadow:0 0 8px rgba(34,211,165,.6)}
+.led.blue{background:var(--accent);box-shadow:0 0 8px rgba(61,139,253,.6)}
+.led.amber{background:var(--amber);box-shadow:0 0 8px rgba(240,169,60,.6)}
+.scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px;align-items:center}
+.scene{
+  width:100%;min-width:0;height:46px;min-height:46px;max-height:46px;background:#0d131b;border:1px solid var(--line);border-radius:5px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:10.5px;color:var(--txt-2);font-family:ui-monospace,"Cascadia Code",Consolas,monospace;
+  cursor:pointer;transition:all .15s ease;line-height:1.5;text-align:center;padding:3px 2px;
+  white-space:nowrap;overflow:hidden;box-sizing:border-box;
+  -webkit-font-smoothing:subpixel-antialiased;
+}
+.scene:hover{border-color:var(--line-2);color:var(--txt)}
+.scene.active{border-color:var(--accent);background:rgba(61,139,253,.12);color:var(--accent)}
+.scene small{font-size:9.5px;color:var(--txt-2);height:15px;line-height:15px;flex:0 0 15px}
+.device-label{margin-top:12px;font-size:12.5px;color:var(--txt-2);text-align:center;letter-spacing:2px;font-family:ui-monospace,"Cascadia Code",Consolas,monospace}
+
+/* ---------- sections ---------- */
+section{padding:88px 0;scroll-margin-top:64px}
+.sec-tag{
+  display:inline-block;font-size:12px;letter-spacing:3px;
+  color:var(--accent);margin-bottom:14px;font-weight:500;
+}
+h2{font-size:32px;font-weight:700;line-height:1.35}
+.sec-sub{margin-top:14px;color:var(--txt-2);font-size:15.5px;max-width:760px}
+
+/* cards */
+.features{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grid{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:26px;
+  transition:border-color .18s ease,transform .18s ease;
+}
+.card:hover{border-color:var(--line-2);transform:translateY(-3px)}
+.card .ico{
+  width:42px;height:42px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;margin-bottom:16px;
+  background:rgba(61,139,253,.12);color:var(--accent);
+}
+.card:nth-child(even) .ico{background:rgba(34,211,165,.1);color:var(--accent-2)}
+.card h3{font-size:17px;font-weight:600;margin-bottom:8px}
+.card p{font-size:13.5px;color:var(--txt-2)}
+.card .sub{display:block;margin-top:10px;font-size:12px;color:var(--accent-2)}
+.pill{display:inline-block;font-size:11px;color:var(--amber);border:1px solid rgba(240,169,60,.35);background:rgba(240,169,60,.08);border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:middle;font-weight:400}
+/* 体验与运维：step flow + command chips */
+.ops-flow{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ops-step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative}
+.ops-step .n{position:absolute;top:16px;right:18px;font-size:26px;font-weight:700;color:var(--line-2);line-height:1}
+.ops-step .ic{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;background:rgba(61,139,253,.12);color:var(--accent);margin-bottom:13px}
+.ops-step:nth-child(even) .ic{background:rgba(34,211,165,.1);color:var(--accent-2)}
+.ops-step h3{font-size:15px;font-weight:600;margin-bottom:7px}
+.ops-step p{font-size:12.8px;color:var(--txt-2);line-height:1.65}
+.cmd-grid{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cmd{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px 16px;transition:border-color .18s ease}
+.cmd:hover{border-color:var(--accent)}
+.cmd b{display:block;font-size:13.5px;color:var(--txt);margin-bottom:5px;font-weight:600}
+.cmd span{font-size:12.3px;color:var(--txt-2);line-height:1.6}
+.cmd code{display:block;margin-top:8px;font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:11.5px;color:var(--accent-2);background:#0b1017;border:1px solid var(--line);border-radius:5px;padding:6px 8px;line-height:1.5}
+@media(max-width:900px){.ops-flow{grid-template-columns:1fr 1fr}.cmd-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ops-flow,.cmd-grid{grid-template-columns:1fr}}
+
+/* story */
+.story-grid{margin-top:52px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.step{padding:0 22px 0 0;position:relative}
+.step .num{
+  font-family:ui-monospace,monospace;font-size:13px;color:var(--accent);
+  border:1px solid rgba(61,139,253,.4);border-radius:999px;
+  display:inline-block;padding:3px 13px;margin-bottom:16px;background:rgba(61,139,253,.07);
+}
+.step h3{font-size:16.5px;font-weight:600;margin-bottom:8px}
+.step p{font-size:13.5px;color:var(--txt-2)}
+.quote{
+  margin-top:52px;border-left:3px solid var(--accent);
+  background:var(--panel);border-radius:0 var(--radius) var(--radius) 0;
+  padding:26px 30px;font-size:18px;line-height:1.8;color:var(--txt);
+}
+.quote .who{display:block;margin-top:12px;font-size:13px;color:var(--txt-3)}
+
+/* audience */
+.audience{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.aud-grid{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.aud-grid.aud-3{grid-template-columns:repeat(3,1fr)}
+.aud{border:1px solid var(--line);border-radius:var(--radius);padding:32px;background:var(--panel)}
+.aud h3{font-size:20px;font-weight:600;display:flex;align-items:center;gap:10px}
+.aud h3 .tag{font-size:11px;color:var(--accent-2);border:1px solid rgba(34,211,165,.35);border-radius:5px;padding:2px 8px;font-weight:400}
+.aud ul{margin-top:18px;list-style:none}
+.aud li{font-size:14px;color:var(--txt-2);padding:9px 0 9px 24px;position:relative;border-bottom:1px dashed var(--line)}
+.aud li:last-child{border-bottom:none}
+.aud li::before{content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;border-radius:2px;background:var(--accent)}
+
+/* mcp assistant */
+.mcp-grid{margin-top:44px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.mcp-feats{margin-top:24px;display:flex;flex-direction:column;gap:16px}
+.mcp-feat{display:flex;gap:14px;align-items:flex-start}
+.mcp-feat .fi{flex:0 0 auto;width:34px;height:34px;border-radius:9px;background:rgba(34,211,165,.12);color:var(--accent-2);display:flex;align-items:center;justify-content:center;font-size:15px}
+.mcp-feat b{color:var(--txt);font-size:15px}
+.mcp-feat p{font-size:13.5px;color:var(--txt-2);margin-top:2px}
+.kws{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+.kws span{font-size:12.5px;color:var(--accent-2);border:1px solid rgba(34,211,165,.35);background:rgba(34,211,165,.08);border-radius:999px;padding:4px 14px}
+.chat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:12px;font-size:13px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.chat .sys{align-self:stretch;text-align:center;font-size:12px;color:var(--txt-3);border:1px dashed var(--line-2);border-radius:8px;padding:6px 10px}
+.msg{max-width:88%;padding:10px 14px;border-radius:12px;line-height:1.65}
+.msg.u{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+.msg.a{align-self:flex-start;background:var(--bg-2);border:1px solid var(--line-2);color:var(--txt);border-bottom-left-radius:4px}
+.msg .ok{color:var(--accent-2);font-weight:600}
+
+/* security grid */
+.sec-grid{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sec-grid .card .ico{background:rgba(240,169,60,.13);color:var(--amber)}
+
+/* compare table */
+.compare-wrap{margin-top:44px;overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius)}
+table.compare{width:100%;border-collapse:collapse;font-size:14px;min-width:760px;background:var(--panel)}
+table.compare th,table.compare td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.compare thead th{font-size:15px;background:var(--bg-2);font-weight:600}
+table.compare td:first-child{color:var(--txt-2);font-weight:500;width:17%}
+table.compare th.hl-col{color:var(--accent);background:rgba(61,139,253,.08)}
+table.compare td.hl-col{background:rgba(61,139,253,.055);color:var(--txt)}
+table.compare tbody tr:last-child td{border-bottom:none}
+table.compare td .yes{color:var(--accent-2)}
+table.compare td .no{color:var(--txt-3)}
+
+/* audience / purchase tiers */
+.tiers{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tier{border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:var(--panel)}
+.tier.hl{border-color:rgba(61,139,253,.5);background:linear-gradient(180deg,rgba(61,139,253,.08),var(--panel))}
+.tier .t-tag{font-size:11px;color:var(--accent);letter-spacing:1px}
+.tier h3{font-size:19px;margin:10px 0 6px}
+.tier .t-price{font-size:13px;color:var(--amber);margin-bottom:16px}
+.tier ul{list-style:none}
+.tier li{font-size:13.5px;color:var(--txt-2);padding:7px 0 7px 20px;position:relative}
+.tier li::before{content:"·";position:absolute;left:5px;color:var(--accent);font-weight:700}
+
+/* faq */
+.faq-list{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+details.faq{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:0 20px}
+details.faq summary{cursor:pointer;padding:17px 0;font-size:15px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";color:var(--accent);font-size:20px;flex:0 0 auto}
+details.faq[open] summary::after{content:"−"}
+details.faq p{font-size:13.5px;color:var(--txt-2);padding:0 0 18px;line-height:1.8}
+
+/* cta band */
+.cta-band{text-align:center;background:radial-gradient(ellipse 70% 120% at 50% 110%,rgba(61,139,253,.16),transparent)}
+.cta-band h2{font-size:34px}
+.cta-band p{margin-top:14px;color:var(--txt-2)}
+.cta-band .hero-cta{justify-content:center}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:36px 0;font-size:13px;color:var(--txt-3)}
+.foot-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap}
+.foot-links a:hover{color:var(--accent)}
+.foot-note{font-size:11.5px;color:var(--txt-3);line-height:1.7;max-width:560px}
+
+/* ---------- 咨询弹窗 / 悬浮客服 ---------- */
+.modal-mask{position:fixed;inset:0;z-index:100;background:rgba(4,7,11,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal-mask.open{display:flex}
+.modal{width:100%;max-width:520px;max-height:90vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line-2);border-radius:16px;padding:28px;position:relative;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.modal-close{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--txt-3);font-size:24px;cursor:pointer;line-height:1}
+.modal-close:hover{color:var(--txt)}
+.modal h3{font-size:21px;margin-bottom:6px}
+.modal .m-sub{font-size:13px;color:var(--txt-2);margin-bottom:20px}
+.qr-row{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.qr-box{width:120px;height:120px;flex:0 0 auto;border:1px dashed var(--line-2);border-radius:10px;background:repeating-linear-gradient(45deg,#0d131b,#0d131b 6px,#111925 6px,#111925 12px);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--txt-3);padding:8px;line-height:1.5}
+.qr-box img{width:100%;height:100%;object-fit:contain;border-radius:6px}
+.qr-info{flex:1;min-width:0}
+.qr-info p{font-size:12.5px;color:var(--txt-2);margin-bottom:10px}
+.copy-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--accent);border:1px solid rgba(61,139,253,.4);background:rgba(61,139,253,.08);border-radius:7px;padding:7px 12px;cursor:pointer}
+.copy-btn:hover{background:rgba(61,139,253,.18)}
+.lead-form{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.lead-form h4{font-size:14px;margin-bottom:12px}
+.lead-form input{width:100%;background:#0d131b;border:1px solid var(--line-2);border-radius:7px;color:var(--txt);font-size:13px;padding:10px 12px;margin-bottom:10px;outline:none}
+.lead-form input:focus{border-color:var(--accent)}
+.lead-form .btn{width:100%;border:none;cursor:pointer;font-size:14px}
+.form-tip{font-size:11.5px;color:var(--txt-3);margin-top:8px}
+.float-support{position:fixed;right:22px;bottom:22px;z-index:60;background:var(--accent);color:#fff;border:none;border-radius:50px;padding:12px 18px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 8px 30px rgba(61,139,253,.4);display:flex;align-items:center;gap:8px}
+.float-support:hover{background:#2f7ae8}
+@media(max-width:560px){.float-support{right:14px;bottom:14px;padding:10px 14px;font-size:13px}}
+
+/* ---------- 移动端汉堡菜单 ---------- */
+.menu-btn{display:none;background:none;border:1px solid var(--line-2);border-radius:8px;width:40px;height:40px;color:var(--txt);font-size:20px;cursor:pointer;line-height:1}
+.mobile-nav{display:none;position:absolute;top:64px;left:0;right:0;background:rgba(10,14,20,.98);border-bottom:1px solid var(--line);padding:10px 24px 18px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.mobile-nav.open{display:block}
+.mobile-nav a{display:block;padding:11px 0;font-size:14px;color:var(--txt-2);border-bottom:1px solid var(--line)}
+.mobile-nav a:last-child{border-bottom:none;color:var(--accent)}
+.mobile-nav a.m-nav-cta{margin-top:8px;background:var(--accent);color:#fff;text-align:center;border-radius:8px;padding:12px;font-weight:500}
+
+/* ---------- 生态位组合 / 信任素材 ---------- */
+.synergy{margin-top:44px;border:1px solid rgba(61,139,253,.35);background:linear-gradient(135deg,rgba(61,139,253,.08),rgba(34,211,165,.05));border-radius:var(--radius);padding:30px}
+.synergy h3{font-size:20px;margin-bottom:10px}
+.synergy p{font-size:14px;color:var(--txt-2);margin-bottom:16px;max-width:900px}
+.synergy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.synergy-item{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.synergy-item b{font-size:14px;color:var(--accent-2)}
+.synergy-item p{font-size:12.5px;color:var(--txt-2);margin-top:6px;margin-bottom:0}
+.shot-grid{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.shot{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.shot .shot-ph{height:160px;background:repeating-linear-gradient(135deg,#0d131b,#0d131b 10px,#111925 10px,#111925 20px);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12.5px;color:var(--txt-3);padding:16px;line-height:1.7}
+.shot .shot-ph img{width:100%;height:100%;object-fit:cover}
+.shot .shot-cap{padding:12px 16px;font-size:13px;color:var(--txt-2);border-top:1px solid var(--line)}
+
+/* ---------- tier 按钮 / 指令复制 ---------- */
+.tier .t-btn{display:block;text-align:center;margin-top:18px;padding:10px;border-radius:8px;font-size:13.5px;font-weight:500;border:1px solid var(--line-2);color:var(--txt);transition:all .15s}
+.tier .t-btn:hover{border-color:var(--accent);color:var(--accent)}
+.tier.hl .t-btn{background:var(--accent);border-color:var(--accent);color:#fff}
+.tier.hl .t-btn:hover{background:#2f7ae8;color:#fff}
+.tier .t-spec{font-size:12px;color:var(--txt-3);margin-top:8px}
+.cmd{position:relative}
+.cmd .cmd-copy{position:absolute;top:12px;right:12px;font-size:10.5px;color:var(--txt-3);border:1px solid var(--line-2);background:var(--bg);border-radius:5px;padding:2px 7px;cursor:pointer}
+.cmd .cmd-copy:hover{color:var(--accent);border-color:var(--accent)}
+@media(max-width:900px){
+  .synergy-grid{grid-template-columns:1fr}
+  .shot-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:1100px){
+  .nav-links{gap:12px;font-size:12px}
+}
+@media(max-width:900px){
+  .hero-in{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr}
+  .story-grid{grid-template-columns:1fr 1fr;gap:32px 0}
+  .aud-grid{grid-template-columns:1fr}
+  .aud-grid.aud-3{grid-template-columns:1fr}
+  .mcp-grid{grid-template-columns:1fr}
+  .sec-grid{grid-template-columns:1fr 1fr}
+  .tiers{grid-template-columns:1fr}
+  .faq-list{grid-template-columns:1fr}
+  h1{font-size:34px}
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .menu-btn{display:block}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .sec-grid{grid-template-columns:1fr}
+  .story-grid{grid-template-columns:1fr}
+  .stats{flex-direction:column}
+  .stat{border-right:none;border-bottom:1px solid var(--line)}
+  .device .screen{font-size:11.5px;padding:13px;overflow-x:auto}
+  .term-line{gap:7px}
+  .term-line .k{flex-basis:88px}
+  .scene{font-size:9.5px}
+  .scene small{font-size:8.5px}
+  h1{font-size:30px}
+  h2{font-size:27px}
+  section{padding:60px 0}
+}
+
+/* ============ v3: 多视图导航 + 双层受众 + 新板块 ============ */
+/* 视图切换 */
+.view{display:none}
+.view.active{display:block}
+.nav-links a.active{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:2px}
+.mobile-nav a.active{color:var(--accent)}
+
+/* 产品首页 hero 双层 */
+.hero-lead{font-size:16.5px;color:var(--txt-2);max-width:620px;margin-top:16px;line-height:1.85}
+.tier-banner{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.tier-chip{font-size:12.5px;color:var(--txt-2);border:1px solid var(--line-2);background:var(--panel);border-radius:999px;padding:7px 16px;display:inline-flex;align-items:center;gap:7px}
+.tier-chip b{color:var(--accent-2);font-weight:600}
+
+/* 三层叙事 big cards */
+.layers{margin-top:8px;display:flex;flex-direction:column;gap:20px}
+.layer{
+  display:grid;grid-template-columns:70px 1fr;gap:24px;align-items:start;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px 32px;
+  transition:border-color .18s ease;
+}
+.layer:hover{border-color:var(--line-2)}
+.layer.feature-layer{border-color:rgba(61,139,253,.45);background:linear-gradient(135deg,rgba(61,139,253,.09),var(--panel) 60%)}
+.layer .layer-n{flex:0 0 auto;width:70px;height:70px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(61,139,253,.12);color:var(--accent);font-family:ui-monospace,monospace}
+.layer .layer-n b{font-size:26px;line-height:1;font-weight:700}
+.layer .layer-n small{font-size:9px;letter-spacing:1px;margin-top:3px;opacity:.75}
+.layer:nth-child(2) .layer-n{background:rgba(34,211,165,.12);color:var(--accent-2)}
+.layer:nth-child(3) .layer-n{background:rgba(240,169,60,.12);color:var(--amber)}
+.layer h3{font-size:21px;font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.layer .layer-sub{font-size:13px;color:var(--accent-2);margin-bottom:12px}
+.layer p{font-size:14.5px;color:var(--txt-2);line-height:1.85}
+.layer .layer-points{margin-top:16px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 22px}
+.layer .layer-points div{font-size:13.5px;color:var(--txt-2);padding-left:20px;position:relative}
+.layer .layer-points div::before{content:"✓";position:absolute;left:0;color:var(--accent-2);font-weight:700}
+.layer .layer-cta{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+.layer .mini-btn{font-size:13px;padding:9px 20px;border-radius:8px;border:1px solid var(--line-2);color:var(--txt);cursor:pointer;background:transparent;transition:all .15s}
+.layer .mini-btn:hover{border-color:var(--accent);color:var(--accent)}
+.layer .mini-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.layer .mini-btn.primary:hover{background:#2f7ae8;color:#fff}
+@media(max-width:760px){.layer{grid-template-columns:1fr;gap:14px;padding:22px}.layer .layer-n{width:58px;height:58px}.layer .layer-points{grid-template-columns:1fr}}
+
+/* WebUI 预览卡（CSS 还原，非占位符） */
+.ui-shots{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ui-shot{background:var(--panel);border:1px solid var(--line-2);border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.ui-shot .ui-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--bg-2);border-bottom:1px solid var(--line)}
+.ui-shot .ui-bar i{width:9px;height:9px;border-radius:50%;background:var(--line-2);display:block}
+.ui-shot .ui-bar i.r{background:#e06c5f}.ui-shot .ui-bar i.y{background:#d9a441}.ui-shot .ui-bar i.g{background:#3fbf7f}
+.ui-shot .ui-bar span{margin-left:8px;font-size:10.5px;color:var(--txt-3);font-family:ui-monospace,monospace}
+.ui-shot .ui-body{padding:18px 20px;min-height:196px}
+.ui-shot .ui-title{font-size:13px;color:var(--txt);font-weight:600;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.ui-shot .ui-title em{font-style:normal;font-size:10.5px;color:var(--accent-2);font-weight:400}
+.uiscore{display:flex;align-items:center;gap:18px}
+.uiscore .ring{width:86px;height:86px;flex:0 0 auto;border-radius:50%;background:conic-gradient(var(--accent-2) 0 96%,var(--line) 96% 100%);display:flex;align-items:center;justify-content:center;position:relative}
+.uiscore .ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--panel)}
+.uiscore .ring b{position:relative;font-size:24px;color:var(--accent-2)}
+.uiscore .ring b small{font-size:11px}
+.uiscore .sg{display:flex;flex-direction:column;gap:7px;flex:1}
+.uiscore .sg div{font-size:11.5px;color:var(--txt-2);display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:5px}
+.uiscore .sg div b{color:var(--accent-2);font-weight:600}
+.uirows{display:flex;flex-direction:column;gap:0}
+.uirows .r{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:8px;font-size:11px;color:var(--txt-2);padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
+.uirows .r.hd{color:var(--txt-3);font-size:10px}
+.uirows .r b{color:var(--accent-2);font-weight:500}
+.uirows .r .tagx{font-size:9.5px;padding:2px 7px;border-radius:4px;background:rgba(34,211,165,.12);color:var(--accent-2);justify-self:start}
+.uirows .r .tagx.warn{background:rgba(240,169,60,.14);color:var(--amber)}
+.uitoggles{display:flex;flex-direction:column;gap:11px}
+.uitoggles .t{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--txt-2)}
+.uitoggles .t b{color:var(--txt);font-weight:500}
+.sw{width:34px;height:19px;border-radius:999px;background:var(--accent);position:relative;flex:0 0 auto}
+.sw::after{content:"";position:absolute;right:3px;top:3px;width:13px;height:13px;border-radius:50%;background:#fff}
+.sw.off{background:var(--line-2)}
+.sw.off::after{left:3px;right:auto;background:var(--txt-3)}
+.ui-cap{padding:12px 20px;font-size:12.5px;color:var(--txt-2);border-top:1px solid var(--line);background:var(--bg-2)}
+@media(max-width:900px){.ui-shots{grid-template-columns:1fr}}
+
+/* ============ 板块：使用指南与博客 ============ */
+.docs-toolbar{margin-top:34px;display:flex;flex-direction:column;gap:16px}
+.search-row{position:relative;max-width:520px}
+.search-row input{width:100%;background:var(--panel);border:1px solid var(--line-2);border-radius:10px;color:var(--txt);font-size:14.5px;padding:13px 16px 13px 42px;outline:none}
+.search-row input:focus{border-color:var(--accent)}
+.search-row::before{content:"⌕";position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--txt-3);font-size:20px;line-height:1}
+.cat-tabs{display:flex;gap:9px;flex-wrap:wrap}
+.cat-tab{font-size:13px;color:var(--txt-2);border:1px solid var(--line-2);background:var(--panel);border-radius:999px;padding:8px 16px;cursor:pointer;transition:all .15s}
+.cat-tab:hover{border-color:var(--accent);color:var(--txt)}
+.cat-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.docs-count{font-size:12.5px;color:var(--txt-3);margin-top:2px}
+.doc-list{margin-top:20px;display:flex;flex-direction:column;gap:14px}
+.doc-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .15s}
+.doc-item:hover{border-color:var(--line-2)}
+.doc-head{padding:20px 24px;cursor:pointer;display:flex;gap:16px;align-items:flex-start}
+.doc-head .doc-ico{flex:0 0 auto;width:42px;height:42px;border-radius:10px;background:rgba(61,139,253,.12);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:19px}
+.doc-item[data-cat="fix"] .doc-ico{background:rgba(240,169,60,.13);color:var(--amber)}
+.doc-item[data-cat="blog"] .doc-ico{background:rgba(34,211,165,.12);color:var(--accent-2)}
+.doc-head .doc-meta{flex:1;min-width:0}
+.doc-head .doc-cat{font-size:11px;color:var(--accent-2);letter-spacing:.5px}
+.doc-head h3{font-size:17px;font-weight:600;margin:5px 0 6px}
+.doc-head p{font-size:13px;color:var(--txt-2);line-height:1.6}
+.doc-head .doc-arrow{flex:0 0 auto;color:var(--txt-3);font-size:20px;transition:transform .2s}
+.doc-item.open .doc-arrow{transform:rotate(90deg)}
+.doc-body{display:none;padding:0 24px 24px;border-top:1px solid var(--line)}
+.doc-item.open .doc-body{display:block}
+.doc-body .doc-article{padding-top:20px;font-size:14px;color:var(--txt-2);line-height:1.9}
+.doc-body .doc-article h4{font-size:15px;color:var(--txt);margin:20px 0 8px;font-weight:600}
+.doc-body .doc-article h4:first-child{margin-top:0}
+.doc-body .doc-article p{margin-bottom:12px}
+.doc-body .doc-article ul{margin:0 0 14px 0;padding-left:20px}
+.doc-body .doc-article li{margin-bottom:6px}
+.doc-body .doc-article .note{background:var(--bg-2);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 16px;font-size:13px;margin:14px 0}
+.doc-empty{display:none;text-align:center;padding:50px 20px;color:var(--txt-3);font-size:14px}
+/* 文末互动 */
+.doc-interact{margin-top:24px;border-top:1px dashed var(--line-2);padding-top:22px}
+.vote-box{background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.vote-box .vq{font-size:14px;color:var(--txt);margin-bottom:12px;font-weight:500}
+.vote-btns{display:flex;gap:10px;flex-wrap:wrap}
+.vote-btn{font-size:13px;padding:9px 18px;border-radius:8px;border:1px solid var(--line-2);background:var(--panel);color:var(--txt-2);cursor:pointer;transition:all .15s}
+.vote-btn:hover{border-color:var(--accent);color:var(--txt)}
+.vote-btn.voted{background:rgba(34,211,165,.12);border-color:var(--accent-2);color:var(--accent-2)}
+.vote-done{font-size:13px;color:var(--accent-2);margin-top:10px;display:none}
+
+/* ============ 板块：下载中心 ============ */
+.dl-grid{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dl-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;transition:border-color .18s,transform .18s}
+.dl-card:hover{border-color:var(--line-2);transform:translateY(-3px)}
+.dl-card .dl-ico{width:46px;height:46px;border-radius:11px;background:rgba(61,139,253,.12);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+.dl-card:nth-child(2) .dl-ico{background:rgba(34,211,165,.12);color:var(--accent-2)}
+.dl-card:nth-child(3) .dl-ico{background:rgba(240,169,60,.13);color:var(--amber)}
+.dl-card h3{font-size:17px;font-weight:600;margin-bottom:8px}
+.dl-card p{font-size:13px;color:var(--txt-2);line-height:1.7;flex:1}
+.dl-specs{margin:16px 0;display:flex;flex-direction:column;gap:7px}
+.dl-specs div{font-size:12px;color:var(--txt-3);display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.dl-specs div b{color:var(--txt-2);font-weight:500;text-align:right}
+.dl-ver{color:var(--accent-2)!important}
+.dl-actions{display:flex;gap:10px;margin-top:auto}
+.dl-btn{flex:1;text-align:center;font-size:13px;padding:10px;border-radius:8px;cursor:pointer;border:1px solid var(--line-2);color:var(--txt);background:transparent;transition:all .15s}
+.dl-btn:hover{border-color:var(--accent);color:var(--accent)}
+.dl-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.dl-btn.primary:hover{background:#2f7ae8;color:#fff}
+.dl-note{margin-top:24px;font-size:13px;color:var(--txt-2);text-align:center;background:var(--bg-2);border:1px dashed var(--line-2);border-radius:10px;padding:16px}
+.dl-note a{color:var(--accent);cursor:pointer}
+.dl-note a:hover{text-decoration:underline}
+@media(max-width:900px){.dl-grid{grid-template-columns:1fr}}
+
+/* ============ 板块：反馈门户 + 通用表单 ============ */
+.fb-layout{margin-top:36px;display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:start}
+.fb-intro{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.fb-intro h3{font-size:19px;margin-bottom:10px}
+.fb-intro p{font-size:14px;color:var(--txt-2);line-height:1.85;margin-bottom:16px}
+.fb-channels{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.fb-channel{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.fb-channel .ci{width:38px;height:38px;border-radius:9px;background:rgba(61,139,253,.12);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto}
+.fb-channel b{font-size:14px;display:block}
+.fb-channel span{font-size:12px;color:var(--txt-3)}
+.fb-form-wrap{background:var(--panel);border:1px solid var(--line-2);border-radius:var(--radius);padding:28px}
+.fb-form-wrap h3{font-size:19px;margin-bottom:6px}
+.fb-form-wrap .fh-sub{font-size:13px;color:var(--txt-3);margin-bottom:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-field{display:flex;flex-direction:column;gap:6px}
+.form-field.full{grid-column:1/-1}
+.form-field label{font-size:12.5px;color:var(--txt-2);font-weight:500}
+.form-field label .req{color:var(--amber)}
+.form-field input,.form-field textarea,.form-field select{width:100%;background:var(--bg-2);border:1px solid var(--line-2);border-radius:8px;color:var(--txt);font-size:13.5px;padding:11px 13px;outline:none;font-family:inherit}
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:var(--accent)}
+.form-field textarea{resize:vertical;min-height:96px;line-height:1.6}
+.form-field .autofill-hint{font-size:11px;color:var(--accent-2)}
+.form-submit{margin-top:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.form-submit button{background:var(--accent);color:#fff;border:none;border-radius:9px;font-size:14.5px;font-weight:500;padding:13px 30px;cursor:pointer;transition:background .15s}
+.form-submit button:hover{background:#2f7ae8}
+.form-submit button:disabled{opacity:.6;cursor:wait}
+.form-status{font-size:13px;color:var(--txt-3)}
+.form-status.ok{color:var(--accent-2)}
+.form-status.err{color:#e06c5f}
+.form-privacy{font-size:11.5px;color:var(--txt-3);margin-top:14px;line-height:1.6}
+@media(max-width:900px){.fb-layout{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}}
+
+/* 后台记录入口 */
+
+/* 咨询弹窗内的在线表单增强 */
+.lead-form textarea{width:100%;background:#0d131b;border:1px solid var(--line-2);border-radius:7px;color:var(--txt);font-size:13px;padding:10px 12px;margin-bottom:10px;outline:none;resize:vertical;min-height:70px;font-family:inherit}
+.lead-form select{width:100%;background:#0d131b;border:1px solid var(--line-2);border-radius:7px;color:var(--txt);font-size:13px;padding:10px 12px;margin-bottom:10px;outline:none}
+.lead-form .ld{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lead-form .ld input{margin-bottom:0}
+
+/* 底部单行紧凑提示 */
+.view-foot-cta{text-align:center;padding:48px 0 8px}
+.view-foot-cta a{font-size:14px;color:var(--accent);cursor:pointer}
+
+/* ============ 动态同步板块：帮助中心扩展 / 更新日志 / 官方应用市场 ============ */
+.doc-body .doc-article ol{margin:0 0 14px 0;padding-left:22px}
+.doc-body .doc-article code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:var(--bg-2);border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--accent-2)}
+.doc-body .doc-article .doc-code{background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:12px 0;font-size:12.5px;line-height:1.6}
+.doc-body .doc-article .doc-code code{background:none;border:none;padding:0;color:var(--txt-2)}
+.doc-meta-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.doc-sync-pill{font-size:10.5px;padding:2px 8px;border-radius:999px;background:rgba(34,211,165,.12);color:var(--accent-2);border:1px solid rgba(34,211,165,.25)}
+.doc-date{font-size:11px;color:var(--txt-3);font-family:ui-monospace,monospace}
+.doc-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.doc-tag{font-size:11px;color:var(--txt-3);background:var(--bg-2);border:1px solid var(--line);border-radius:5px;padding:2px 8px}
+.hub-sync-bar{margin-top:14px;display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--txt-2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.hub-sync-bar i{width:7px;height:7px;border-radius:50%;background:var(--accent-2);display:inline-block}
+
+/* 更新日志时间线 */
+.cl-section{margin-top:56px;padding-top:44px;border-top:1px solid var(--line)}
+.cl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.cl-head h3{font-size:24px;font-weight:700;margin-top:6px}
+.cl-head p{font-size:13.5px;color:var(--txt-2);margin-top:6px}
+.cl-list{display:flex;flex-direction:column;gap:16px}
+.cl-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;position:relative}
+.cl-card-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.cl-ver{font-family:ui-monospace,monospace;font-size:15px;font-weight:700;color:var(--txt);background:rgba(61,139,253,.14);border:1px solid rgba(61,139,253,.3);border-radius:7px;padding:3px 10px}
+.cl-status{font-size:11.5px;color:var(--accent-2);background:rgba(34,211,165,.12);border-radius:999px;padding:3px 10px}
+.cl-meta{font-size:12px;color:var(--txt-3);margin-bottom:12px}
+.cl-items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.cl-items li{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--txt-2);line-height:1.7}
+.cl-tag{flex:0 0 auto;font-size:11px;font-weight:600;padding:2px 8px;border-radius:5px;background:rgba(61,139,253,.14);color:var(--accent);margin-top:2px}
+.cl-tag.plan{background:rgba(240,169,60,.14);color:var(--amber)}
+.cl-tag.fix{background:rgba(34,211,165,.14);color:var(--accent-2)}
+
+/* 官方纯白应用市场 */
+.apps-section{margin-top:56px;padding-top:44px;border-top:1px solid var(--line)}
+.apps-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.apps-head h3{font-size:26px;font-weight:700;margin-top:6px}
+.apps-head p{font-size:14px;color:var(--txt-2);margin-top:8px;max-width:680px;line-height:1.7}
+.apps-repo-link{font-size:12.5px;color:var(--accent);border:1px solid var(--line-2);background:var(--panel);border-radius:8px;padding:8px 14px;transition:border-color .15s}
+.apps-repo-link:hover{border-color:var(--accent)}
+.apps-toolbar{margin-top:24px;display:flex;flex-direction:column;gap:14px}
+.apps-grid{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.app-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;transition:border-color .18s,transform .18s}
+.app-card:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.app-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.app-cat{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(61,139,253,.12);color:var(--accent)}
+.app-cat[data-app-cat="automation"]{background:rgba(240,169,60,.13);color:var(--amber)}
+.app-cat[data-app-cat="system"]{background:rgba(34,211,165,.12);color:var(--accent-2)}
+.app-ver{font-family:ui-monospace,monospace;font-size:12px;color:var(--accent-2);font-weight:600}
+.app-card h4{font-size:16.5px;font-weight:600;color:var(--txt);margin-bottom:3px}
+.app-id{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--txt-3);margin-bottom:10px}
+.app-desc{font-size:13px;color:var(--txt-2);line-height:1.7;flex:1}
+.app-specs{margin:14px 0;display:flex;flex-direction:column;gap:6px}
+.app-specs div{font-size:11.5px;color:var(--txt-3);display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dashed var(--line);padding-bottom:5px}
+.app-specs b{color:var(--txt-2);font-weight:500;font-family:ui-monospace,monospace}
+.app-sha-btn{font-family:ui-monospace,monospace;font-size:11px;color:var(--accent);background:none;border:none;cursor:pointer;padding:0}
+.app-sha-btn:hover{text-decoration:underline}
+.app-actions{display:flex;gap:10px;margin-top:auto}
+.app-actions a.dl-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.apps-empty{display:none;text-align:center;padding:40px 20px;color:var(--txt-3);font-size:14px}
+@media(max-width:1024px){.apps-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.apps-grid{grid-template-columns:1fr}}
+
+</style>
+<body>
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="#" data-view="home"><img class="mark" src="assets/logo/svg/gateway-mark.svg" alt="成蹊 Cairn" width="30"><span>成蹊 <span style="color:var(--accent)">Cairn</span></span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#home" data-view="home" class="active">产品首页</a>
+      <a href="#product" data-view="product">核心技术与方案</a>
+      <a href="#docs" data-view="docs">使用指南与博客</a>
+      <a href="#download" data-view="download">软件与扩展下载</a>
+      <a href="#feedback" data-view="feedback">需求与反馈</a>
+    </div>
+    <a class="nav-cta" href="#feedback" data-view="feedback">立即体验 / 咨询选购</a>
+    <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false">☰</button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#home" data-view="home">产品首页</a>
+    <a href="#product" data-view="product">核心技术与方案</a>
+    <a href="#docs" data-view="docs">使用指南与博客</a>
+    <a href="#download" data-view="download">软件与扩展下载</a>
+    <a href="#feedback" data-view="feedback">需求与反馈</a>
+    <a href="#feedback" data-view="feedback" class="m-nav-cta">立即体验 / 咨询选购 →</a>
+  </div>
+</nav>
+
+<!-- ============ 视图1：产品首页 ============ -->
+<div class="view active" id="view-home">
+<header class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="badge">成蹊（Cairn）· 专为 AI 打造的智能路由系统</span>
+      <h1>专为 AI 打造的<br><span class="hl">智能路由系统</span></h1>
+      <p class="hero-slogan">成蹊 —— 不言自通，多端独立分流</p>
+      <p class="hero-lead">从出厂那刻起就用大白话管好网络：不用懂技术，插上网线就能用；想要什么功能，告诉 AI 就行。</p>
+      <div class="tier-banner">
+        <span class="tier-chip"><b>01</b> 开箱即用 · 小白零门槛</span>
+        <span class="tier-chip"><b>02</b> 云端路由库 · 越用越聪明</span>
+        <span class="tier-chip"><b>03</b> 微内核扩展 · 想要就能长出来</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#feedback" data-view="feedback" style="cursor:pointer">获取方案与报价</a>
+        <a class="btn btn-ghost" href="#docs" data-view="docs" data-doc-open="g1" style="cursor:pointer">3 分钟上手指南</a>
+      </div>
+      <p class="hero-note">出厂纯净形态 · WebUI 可视化管理 · 支持 MCP 标准协议 · 7×24 小时稳定运行</p>
+    </div>
+
+    <div class="device">
+      <div class="device-head"><span>CAIRN WEBUI · LIVE STATUS</span><span class="live">● LIVE</span></div>
+      <div class="screen" id="termScreen">
+        <div class="dim">WebUI 实时状态 · 100 分 AI 智能守护</div>
+        <div class="term-line"><span class="k">守护总览</span><span>100 分 <span class="dim">· 全部正常</span></span></div>
+        <div class="term-line"><span class="k">专属通道</span><span>1 对 1 锁定 <span class="amber">· 禁止静默变更</span></span></div>
+        <div class="term-sec">── 逐设备流量 / AI 消费账本 ──</div>
+        <div class="term-line"><span class="k">claude.ai</span><span>消费 $86.20 · 流量 3.2GB</span></div>
+        <div class="term-line"><span class="k">chatgpt.com</span><span>消费 $12.75 · 流量 1.1GB</span></div>
+        <div class="term-line"><span class="k">剩余配额</span><span>¥ 1,240 · 账本可导出</span></div>
+        <div class="term-line"><span class="k">深度长连</span><span>静默 65s 保活 <span class="dim">· 零重连断流</span></span></div>
+        <div class="dim" style="margin-top:6px">云端路由库：特征库已同步至最新版本</div>
+      </div>
+      <div class="leds">
+        <span class="led on"></span><span class="led on"></span><span class="led blue"></span><span class="led amber"></span>
+      </div>
+      <div class="scenes">
+        <button type="button" class="scene active" data-scene="ai"><small>WAN</small>AI 长连</button>
+        <button type="button" class="scene" data-scene="live"><small>LAN1</small>云办公分流</button>
+        <button type="button" class="scene" data-scene="shop"><small>LAN2</small>终端隔离</button>
+        <button type="button" class="scene" data-scene="mcp"><small>LAN3</small>MCP 运维</button>
+      </div>
+      <div class="device-label">CAIRN AI ROUTER · 成蹊智能路由</div>
+    </div>
+  </div>
+</header>
+
+<section id="home-layers" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <span class="sec-tag">WHY 成蹊</span>
+    <h2>三层设计，把复杂留给我们，<br>把"一句话就能用"留给你</h2>
+    <p class="sec-sub">每一项能力都来自真实场景——不管是刚接触网络的小白，还是要精细管控的极客团队，都能找到自己的用法。</p>
+    <div class="layers">
+      <div class="layer">
+        <div class="layer-n"><b>01</b><small>LAYER</small></div>
+        <div>
+          <h3>开箱极简，小白零门槛 <span class="pill">出厂纯净形态</span></h3>
+          <div class="layer-sub">告别满屏参数，插上网线就会自动保护</div>
+          <p>告别传统软路由和复杂企业网关满屏参数的劝退感。成蹊出厂就是纯净形态，管理后台清爽直观，首页一块「100 分 AI 智能守护」看板把状态一目了然地摆在你面前——连上网线，就自动获得防断连、防泄漏保护。</p>
+          <div class="layer-points">
+            <div>首页「100 分守护」看板，状态一眼看懂</div>
+            <div>出厂即用，无需任何专业配置</div>
+            <div>三灯自检：本地宽带 / 专属通道 / AI 服务全绿即正常</div>
+            <div>全球 AI 工具自动识别分流，插线即生效</div>
+          </div>
+          <div class="layer-cta">
+            <a class="mini-btn primary" href="#docs" data-view="docs" style="cursor:pointer">看 3 分钟上手教程</a>
+            <a class="mini-btn" href="#preview">看后台长什么样 ↓</a>
+          </div>
+        </div>
+      </div>
+      <div class="layer feature-layer">
+        <div class="layer-n"><b>02</b><small>LAYER</small></div>
+        <div>
+          <h3>云端智能路由库 <span class="pill">重点能力</span></h3>
+          <div class="layer-sub">像导航实时路况、杀毒软件病毒库一样自动进化</div>
+          <p>成蹊把「哪些网站该走哪条路」做成了一份持续更新的云端路由特征库。它实时感知链路拥堵与解析异常，自动把最优路径下发给每台设备——就像导航帮你避开堵车、杀毒软件每天更新病毒库。你什么都不用管，设备越用越顺、越用越稳。</p>
+          <div class="layer-points">
+            <div>实时感知链路拥堵与解析异常，自动择优</div>
+            <div>特征库云端持续更新，新站点自动识别</div>
+            <div>日常使用零感知，不给管理员添负担</div>
+            <div>支持联网领取试用与按年订阅持续更新服务</div>
+          </div>
+          <div class="layer-cta">
+            <a class="mini-btn primary" href="#feedback" data-view="feedback" style="cursor:pointer">领取试用 / 了解订阅</a>
+          </div>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-n"><b>03</b><small>LAYER</small></div>
+        <div>
+          <h3>解耦独立插件，开箱即用、按需停用 <span class="pill">深度定制</span></h3>
+          <div class="layer-sub">与微内核底座解耦，出厂默认启用，不想要随时停用</div>
+          <p>「应用市场」与「成蹊 AI 助手」是与微内核系统底座解耦的独立默认插件——出厂默认启用、开箱即用，支持免刷固件实时在线自动热更新，无需刷机即可持续进化。不想要时也可在「设置 → 密码与升级 → 访问与安全 → 默认核心插件管理」中随时按需停用，保持主系统纯净零负担。在此之上，极客与企业团队还能逐步解锁终端 1 对 1 专属通道锁定、多业务组 Wi-Fi 隔离、AI 费用精算与四大异常消费雷达、MCP 自然语言运维、白盒快照撤回。</p>
+          <div class="layer-points">
+            <div>应用市场 + 成蹊 AI 助手：出厂默认启用、开箱即用</div>
+            <div>免刷固件实时在线自动热更新，随时按需停用</div>
+            <div>AI 费用精算 + 四大异常消费雷达</div>
+            <div>MCP 自然语言运维 + 白盒快照撤回</div>
+          </div>
+          <div class="layer-cta">
+            <a class="mini-btn" href="#download" data-view="download" style="cursor:pointer">前往扩展下载中心 →</a>
+            <a class="mini-btn" href="#product" data-view="product" style="cursor:pointer">了解企业方案</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="preview">
+  <div class="wrap">
+    <span class="sec-tag">REAL INTERFACE</span>
+    <h2>看得见的后台，<br>每一项能力都透明可核验</h2>
+    <p class="sec-sub">下面是成蹊管理后台的界面示意：一块看板看懂全局状态，每份报告都能直接导出，AI 助手的操作与后台控件一一对应。</p>
+    <div class="ui-shots">
+      <div class="ui-shot">
+        <div class="ui-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>成蹊 · 总览 / 智能守护</span></div>
+        <div class="ui-body">
+          <div class="ui-title"><span>100 分 AI 智能守护</span><em>状态正常</em></div>
+          <div class="uiscore">
+            <div class="ring"><b>100<small>分</small></b></div>
+            <div class="sg">
+              <div><span>本地宽带</span><b>正常</b></div>
+              <div><span>专属出海通道</span><b>已连接</b></div>
+              <div><span>AI 官方服务</span><b>可达</b></div>
+              <div><span>零泄漏核验</span><b>0 次意外</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="ui-cap">开箱看板 · 三灯自检 + 100 分守护，状态一眼看懂</div>
+      </div>
+      <div class="ui-shot">
+        <div class="ui-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>成蹊 · 终端 / 通道锁定</span></div>
+        <div class="ui-body">
+          <div class="ui-title"><span>终端 1 对 1 专属通道锁定</span><em>24 台在线</em></div>
+          <div class="uirows">
+            <div class="r hd"><span>设备</span><span>专属通道</span><span>核验</span></div>
+            <div class="r"><span>研发工作站 A</span><span>固定通道 01</span><span class="tagx">已锁定</span></div>
+            <div class="r"><span>直播手机 03</span><span>固定通道 07</span><span class="tagx">已锁定</span></div>
+            <div class="r"><span>新设备（待审）</span><span>—</span><span class="tagx warn">待审批</span></div>
+            <div class="r"><span>办公打印机</span><span>本地直连</span><span class="tagx">不受管</span></div>
+          </div>
+        </div>
+        <div class="ui-cap">终端锁定 · 逐台绑定固定通道，新设备入网先审批</div>
+      </div>
+      <div class="ui-shot">
+        <div class="ui-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>成蹊 · 设置 / 默认核心插件管理</span></div>
+        <div class="ui-body">
+          <div class="ui-title"><span>默认核心插件 · 开箱即用</span><em>可随时停用</em></div>
+          <div class="uitoggles">
+            <div class="t"><b>应用市场（默认启用）</b><span class="sw"></span></div>
+            <div class="t"><b>成蹊 AI 助手（默认启用 · 在线热更新）</b><span class="sw"></span></div>
+            <div class="t"><b>专属出口 Wi-Fi 分组</b><span class="sw"></span></div>
+            <div class="t"><b>AI 费用精算与异常雷达</b><span class="sw off"></span></div>
+            <div class="t"><b>严格隔离模式</b><span class="sw off"></span></div>
+          </div>
+        </div>
+        <div class="ui-cap">出厂默认启用 · 免刷固件在线热更新，不想要随时停用、主系统纯净零负担</div>
+      </div>
+      <div class="ui-shot">
+        <div class="ui-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>成蹊 · 运维 / 变更回执</span></div>
+        <div class="ui-body">
+          <div class="ui-title"><span>白盒变更回执</span><em>可撤回</em></div>
+          <div class="uirows">
+            <div class="r hd"><span>操作</span><span>执行方</span><span>结果</span></div>
+            <div class="r"><span>新增通道 07 绑定</span><span>管理员</span><span class="tagx">已生效</span></div>
+            <div class="r"><span>AI 诊断（只读）</span><span>AI 助手</span><span class="tagx">未改配置</span></div>
+            <div class="r"><span>批量策略预览</span><span>管理员</span><span class="tagx">待确认</span></div>
+            <div class="r"><span>系统更新拦截</span><span>规则包</span><span class="tagx">已生效</span></div>
+          </div>
+        </div>
+        <div class="ui-cap">变更回执 · 每一次操作可追溯，改错支持快照撤回</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div><!-- /view-home -->
+<!-- ============ 视图2：核心技术与企业方案 ============ -->
+<div class="view" id="view-product">
+<section class="features" id="features">
+  <div class="wrap">
+    <span class="sec-tag">CORE FEATURES</span>
+    <h2>不是家用路由加装插件，<br>是从底层深度定制的企业级 AI 网关</h2>
+    <p class="sec-sub">围绕多终端网络隔离、精细化分流与可视化白盒托管打造——每一项核心能力都直观可见、随时可查、稳定可靠。</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">✦</div>
+        <h3>终端 1 对 1 专属通道锁定<span class="pill">核心原则</span></h3>
+        <p>每台业务终端可 1 对 1 绑定独享出口线路，全程稳定锁定不漂移。异常时秒级阻断，避免静默切换引发业务中断或策略混乱。</p>
+      </div>
+      <div class="card">
+        <div class="ico">◎</div>
+        <h3>多地区线路池管理</h3>
+        <p>支持多地区线路统一导入与健康度巡检，按业务分组灵活分配固定出口，为多分支办公与云端协作提供稳定一致的网络链路。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⌁</div>
+        <h3>双协议 + 透明接管</h3>
+        <p>采用标准多协议透明接管——手机、电脑、平板、工作站接入网络即生效，终端零配置。</p>
+        <span class="sub">相对客户端软件的运维优势：无需逐台设备安装与维护</span>
+      </div>
+      <div class="card">
+        <div class="ico">▦</div>
+        <h3>多业务组网络隔离</h3>
+        <p>为多业务并行设计的底层环境隔离：每台终端固定专属内网地址、接入时双向核验、不同业务分组之间互不相通，各走各路互不干扰。</p>
+      </div>
+      <div class="card">
+        <div class="ico">▤</div>
+        <h3>单台集中管控多台终端</h3>
+        <p>单台网关集中管控数十台有线与无线终端，状态在 WebUI 一屏总览；支持按设备分时段策略与临时放行，多台网关可通过加密配置快速迁移。</p>
+      </div>
+      <div class="card">
+        <div class="ico">◈</div>
+        <h3>企业级稳定，家电级交付</h3>
+        <p>7×24 小时稳定运行设计；开机即进入专属 WebUI 管理后台，屏蔽复杂底层命令行。升级前自动检查与备份，异常时自动恢复到上一次正常状态。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⌁</div>
+        <h3>专属出口 Wi-Fi<span class="pill">无线特性</span></h3>
+        <p>在支持无线硬件的机型上，可为不同业务组划分独立 Wi-Fi 名称与隔离网段：终端连上对应热点即绑定指定出口、组间互不相通——无需逐台手动配置。</p>
+        <span class="sub">一个业务一个网段，接入即用，分组天然隔离</span>
+      </div>
+      <div class="card">
+        <div class="ico">✓</div>
+        <h3>新设备入网审批<span class="pill">安全准入</span></h3>
+        <p>新终端连入网络先进入待审批列表，管理员放行或拦截一目了然；支持开启严格模式，未绑定设备一律禁止联网，防止新设备误走直连。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⟳</div>
+        <h3>接入已有网络链路<span class="pill">平滑共存</span></h3>
+        <p>支持把网关平滑接入现有网络架构，无需改动原有拓扑；也能自动识别上级路由环境，生成不含账号密码的协作规则清单——上级设备无需安装任何插件。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scenes" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <span class="sec-tag">SCENARIO PRESETS</span>
+    <h2>选一个业务场景，<br>常用站点与连接参数自动调优</h2>
+    <p class="sec-sub">无需研究繁杂的网络底层参数。WebUI 后台内置 6 种常见企业场景预设，选择后即可按场景自动优化分流与连接保活参数，并支持随时调整。</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">◈</div>
+        <h3>AI 深度长连优化</h3>
+        <p>面向 Claude、Gemini 等长推理与流式接口任务：自动优化域名解析与长连接保活，降低深度思考静默期断流概率，AI 消费同步入账。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⌁</div>
+        <h3>跨区域云办公智能分流</h3>
+        <p>针对国际云控制台、代码托管与常用办公协作站点调优分流，跨区域访问更顺畅，本地办公系统照常高速直连，互不拖累。</p>
+      </div>
+      <div class="card">
+        <div class="ico">◎</div>
+        <h3>多端独立出口隔离</h3>
+        <p>终端逐台锁定独享线路，配合分组隔离与全维度防漏核验，适合多业务线并行与独立测试环境。</p>
+      </div>
+      <div class="card">
+        <div class="ico">▤</div>
+        <h3>本地直连加速</h3>
+        <p>常用境内域名与 IP 双重白名单精确识别，国内办公网站、网银、打印共享与内网系统走本地宽带满速直连。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⚡</div>
+        <h3>高并发低抖动</h3>
+        <p>多台工作站或研发主机一机一线独立承载，降低并发延迟波动，适合实时协作、音视频会议与低延迟业务。</p>
+      </div>
+      <div class="card">
+        <div class="ico">✓</div>
+        <h3>常规混合办公</h3>
+        <p>业务终端走独立线路，普通办公设备走本地宽带；新设备接入先审批，日常混合办公免折腾。</p>
+      </div>
+    </div>
+    <p style="margin-top:20px;font-size:12.5px;color:var(--txt-3)">场景切换仅调整分流名单与连接参数，不会改变已锁定的终端专属通道锁定，也不会关闭防漏保护。</p>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="wrap">
+    <span class="sec-tag">AI POWER</span>
+    <h2>这台网关里的 AI，<br>干的都是实事</h2>
+    <p class="sec-sub">聚焦 AI 用量透明化、费用精算与智能排障，让每一笔调用成本与每一条链路状态清晰可控。</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico" style="background:rgba(240,169,60,.14);color:var(--amber)">¥</div>
+        <h3>AI 费用精算，成本透明可控</h3>
+        <p>多厂商官方刊例价实时核算、峰谷与 Batch 半价精确计账、实时汇率换算、在途预扣防并发超支——网关零篡改、字节级透传，绝不擅自降级或替换模型。</p>
+        <span class="sub">四大异常消费雷达，见下方专区</span>
+      </div>
+      <div class="card">
+        <div class="ico" style="background:rgba(34,211,165,.12);color:var(--accent-2)">◎</div>
+        <h3>自动账本，逐笔可查</h3>
+        <p>个人研发端自动补齐 Prompt Cache 标记，重复上下文命中缓存最高省 90% 输入费；逐笔账本记录每次调用的耗时与费用，失败请求照实记账。</p>
+      </div>
+      <div class="card">
+        <div class="ico">◈</div>
+        <h3>稳定链路与出口核验</h3>
+        <p>终端与独享线路 1 对 1 绑定；每 5 分钟主动巡检出口一致性，异常漂移秒级阻断；支持出口地区合规校验与通用网关令牌接入，第三方 AI 工具可复用同一套稳定出口。</p>
+      </div>
+      <div class="card">
+        <div class="ico" style="background:rgba(61,139,253,.12);color:var(--accent)">▤</div>
+        <h3>AI 工具与指定站点统计</h3>
+        <p>支持主流 AI 开发工具及自定义域名的流量与消费统计，按今日 / 近 7 天 / 近 30 天 / 近 90 天查看，可切换单台设备视图；账本支持导出与导入对账。</p>
+      </div>
+      <div class="card">
+        <div class="ico" style="background:rgba(61,139,253,.12);color:var(--accent)">◈</div>
+        <h3>主流 AI 开发工具自动适配</h3>
+        <p>内置持续更新的 AI 服务域名库，研发终端接入网络即自动识别并按策略分流——无需逐台配置客户端，插上网线即享稳定开发环境。</p>
+      </div>
+      <div class="card">
+        <div class="ico" style="background:rgba(61,139,253,.12);color:var(--accent)">◆</div>
+        <h3>独立通道隔离与合规透传</h3>
+        <p>各业务终端独享独立网络通道，避免共享出口相互干扰；全面封堵非预期旁路与泄漏通道，确保策略严格按配置执行。</p>
+      </div>
+    </div>
+    <p style="margin-top:20px;font-size:12.5px;color:var(--txt-3)">注：成蹊聚焦企业网络层隔离、路由分流与 AI 费用透明治理，所有策略变更均可在 WebUI 后台实时核验。</p>
+  </div>
+</section>
+
+<section id="radar" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <span class="sec-tag">AI FINOPS</span>
+    <h2>四大异常消费雷达，<br>把脚本跑飞的每一分钱都抓出来</h2>
+    <p class="sec-sub">面向 AI 研发团队的精细化成本治理：不是粗略估算，而是精确到分钟的异常调用捕捉。</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">↗</div>
+        <h3>小时花费突增告警</h3>
+        <p>对比 7 天基线 + 滚动 60 分钟窗口，脚本跑飞、循环调用第一时间发现，不等月底账单出来才察觉。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⟳</div>
+        <h3>重复请求死循环捕捉</h3>
+        <p>按请求体 SHA-256 哈希摘要识别 10 分钟内的重复调用，即使更换 Header 也能准确识别并告警。</p>
+      </div>
+      <div class="card">
+        <div class="ico">◷</div>
+        <h3>长思考占比异常检测</h3>
+        <p>及时发现误开启高耗费 Thinking/Reasoning 的模型调用，把异常消耗 token 的配置问题直观暴露出来。</p>
+      </div>
+      <div class="card">
+        <div class="ico">▤</div>
+        <h3>Cache 漏失 Top10 优化榜</h3>
+        <p>自动算出哪些 20k+ 大上下文调用未命中 Prompt Cache 及额外产生的成本，逐条列出可优化项。</p>
+      </div>
+      <div class="card">
+        <div class="ico">✓</div>
+        <h3>个人研发端自动补齐 Cache</h3>
+        <p>为个人电脑与 IDE 自动补齐缓存标记，输入费用最高省 90%；同时严格不改写企业生产业务机的请求体。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⛨</div>
+        <h3>渠道围栏 + 出口合规核验</h3>
+        <p>支持停用渠道围栏与上游 402/429 异常熔断感知，发包前毫秒级核验出口一致性，避免策略误配导致请求异常。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mcp">
+  <div class="wrap">
+    <span class="sec-tag">AI ASSISTANT · MCP</span>
+    <h2>不懂网络的小白，<br>也能让 AI 替你管好这台网关</h2>
+    <p class="sec-sub">通过 MCP 协议接入你常用的 AI 工具——用大白话说需求，复杂的网络处理交给 AI。</p>
+    <div class="mcp-grid">
+      <div>
+        <div class="mcp-feats">
+          <div class="mcp-feat">
+            <span class="fi">◇</span>
+            <div>
+              <b>口语化指挥，零门槛</b>
+              <p>不需要懂任何网络底层知识。像聊天一样对 AI 说“最近网速变慢了”，剩下的事它来办。</p>
+            </div>
+          </div>
+          <div class="mcp-feat">
+            <span class="fi">◎</span>
+            <div>
+              <b>网速变慢，AI 帮你找原因</b>
+              <p>自动诊断归因：是上级路由器的瓶颈、是本地线路问题、还是设备绑定异常——给你讲明白，而不是让你猜。</p>
+            </div>
+          </div>
+          <div class="mcp-feat">
+            <span class="fi">▶</span>
+            <div>
+              <b>不只诊断，还给优化建议</b>
+              <p>问题出在上级路由器时，AI 给出针对性处理建议，指导你自己动手解决；涉及出口的策略变更遵守锚定铁律，绝不静默换 IP。</p>
+            </div>
+          </div>
+          <div class="mcp-feat">
+            <span class="fi">✓</span>
+            <div>
+              <b>只读模式，看得见改不了</b>
+              <p>AI 看不到专属通道凭据，也关不掉防漏保护。只读模式下只能查状态、读账本、做诊断，关键配置始终在你手里。</p>
+            </div>
+          </div>
+        </div>
+        <div class="kws">
+          <span>省心</span><span>省事</span><span>稳定</span><span>安全</span><span>易用</span><span>方便快捷</span>
+        </div>
+      </div>
+      <div class="chat">
+        <div class="sys">AI 助手已连接你的成蹊（MCP 只读模式）</div>
+        <div class="msg u">最近下班高峰期网速变慢了，咋回事？</div>
+        <div class="msg a"><span class="ok">✔ 诊断完成</span><br>出口锚定与线路延迟均正常，瓶颈在<span style="color:var(--amber)">上级路由器</span>——高峰时段它的转发带宽吃紧，不是我们线路的问题。</div>
+        <div class="msg a">建议：① 上级路由改用双频分流，把工作设备挪到 5G 频段；② 或给本网关开通 QoS 优先级。按锚定铁律，我不会擅自更换专属通道 IP。</div>
+        <div class="msg u">帮我生成一份详细的设置步骤吧</div>
+        <div class="msg a"><span class="ok">✔ 已生成</span><br>分步骤设置指南已输出，含截图位置说明。本次诊断已写入只读审计日志，全程未修改任何出口与系统配置。</div>
+      </div>
+    </div>
+    <div class="cmd-grid">
+      <div class="cmd"><button class="cmd-copy" type="button">复制</button><b>◎ 全面诊断</b><span>防漏开关、线路到期、设备绑定一次查清，有问题直接告诉你怎么修。</span><code>帮我全面诊断一下网关</code></div>
+      <div class="cmd"><button class="cmd-copy" type="button">复制</button><b>↗ 网站提速</b><span>苹果、微软服务打开慢？实测 DNS 并自动优化到最快解析。</span><code>苹果和微软服务很慢，帮我优化</code></div>
+      <div class="cmd"><button class="cmd-copy" type="button">复制</button><b>▤ 设备绑定</b><span>指定设备走指定线路，一句话完成独立出口映射。</span><code>把客厅手机绑到一条空闲线路</code></div>
+      <div class="cmd"><button class="cmd-copy" type="button">复制</button><b>⊘ 访问策略 / 时段管控</b><span>按设备设置网络访问策略与系统更新管控，支持临时暂停指定终端联网。</span><code>配置终端访问策略并暂停指定设备联网</code></div>
+      <div class="cmd"><button class="cmd-copy" type="button">复制</button><b>⌁ 无代理软件定向</b><span>软件没有代理设置入口？查出它访问的域名，只代理这些域名。</span><code>查这个软件用了哪些域名</code></div>
+      <div class="cmd"><button class="cmd-copy" type="button">复制</button><b>▦ 批量配对</b><span>多台手机、办公终端一次搞定，先生成预览计划再确认执行。</span><code>把未绑定设备批量配对空闲线路</code></div>
+      <div class="cmd"><button class="cmd-copy" type="button">复制</button><b>◎ 站点故障排查</b><span>某个网站打不开或一直转圈？定位原因并给出修复方案。</span><code>这个网站打不开，帮我查查原因</code></div>
+      <div class="cmd"><button class="cmd-copy" type="button">复制</button><b>¥ 用量与配额</b><span>已接入模型、单价、消费与剩余配额一次说清，账本可导出。</span><code>看看 AI 网关的用量和剩余配额</code></div>
+      <div class="cmd"><button class="cmd-copy" type="button">复制</button><b>↓ 大流量直连省流</b><span>网盘或大文件下载走本地直连豁免，省下通道流量。</span><code>网盘下载走直连，别耗我的通道流量</code></div>
+      <div class="cmd"><button class="cmd-copy" type="button">复制</button><b>⊘ 系统防更新拦截</b><span>拦住手机 / 电脑后台静默升级，需要时用临时放行窗口。</span><code>拦截系统自动更新，给我 10 分钟临时放行</code></div>
+      <div class="cmd"><button class="cmd-copy" type="button">复制</button><b>⇪ 多链路节点导入</b><span>把一批链路节点地址发给 AI，自动解析入库并按备注排序。</span><code>帮我把这些链路节点导入网关</code></div>
+      <div class="cmd"><button class="cmd-copy" type="button">复制</button><b>⌁ 路由冲突排查</b><span>主副路由、解析冲突与规则打架，交给 AI 一层层查出来。</span><code>查一下是不是上级路由和网关冲突了</code></div>
+    </div>
+  </div>
+</section>
+
+<section id="ops" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <span class="sec-tag">SPEED &amp; OPS</span>
+    <h2>不只是安全，<br>还要更快、更省心</h2>
+    <p class="sec-sub">线路快不快、网站卡不卡、出了问题找谁——这些都是这台网关每天替你盯着的事。</p>
+    <div class="ops-flow">
+      <div class="ops-step"><div class="n">01</div><div class="ic">⚡</div><h3>智能 DNS 极速缓存</h3><p>4 层智能缓存 + 过期静默预刷新，直连域名自动选握手延迟最低的 CDN 节点并常驻高速缓存。国内网站打开更快，海外出口解析不受影响。</p></div>
+      <div class="ops-step"><div class="n">02</div><div class="ic">⏱</div><h3>AI 深度长连耐力检测</h3><p>建立 TLS 连接后静默保持 65 秒，验证深度推理的静默期会不会被运营商或上游断流——把 Claude/Gemini 长任务半夜掉线的问题提前揪出来。</p></div>
+      <div class="ops-step"><div class="n">03</div><div class="ic">◈</div><h3>选路决策解释器</h3><p>输入设备和域名，逐层推演这个请求为什么走某条线路或走国内直连。配置自洽诊断一起跑，改错了能看懂、查得出。</p></div>
+      <div class="ops-step"><div class="n">04</div><div class="ic">◉</div><h3>群机器人告警</h3><p>支持飞书 / 企业微信 / 钉钉 Webhook，线路异常、到期预警定时推送到群里。推送内容自动脱敏，不含密码、链路节点地址与专属通道 IP。</p></div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">⟳</div>
+        <h3>场景化签名规则包热更新</h3>
+        <p>内置系统更新管控、应用升级策略与后台遥测拦截规则包，按场景快速下发；需要更新时提供 10 分钟临时放行，结束后自动恢复策略。</p>
+        <span class="sub">多终端业务设备不再被后台静默更新打断</span>
+      </div>
+      <div class="card">
+        <div class="ico">▤</div>
+        <h3>按设备独立统计</h3>
+        <p>主流 AI 工具与指定站点的流量、消费统计，可切换“全部设备合并”或“单台设备独立”视图；任意域名都能加入统计名单，用量归属一目了然。</p>
+        <span class="sub">逐设备账本 + 缓存节省金额实时统计</span>
+      </div>
+      <div class="card">
+        <div class="ico">◇</div>
+        <h3>网络隔离实时拓扑</h3>
+        <p>网关 → 线路 → 设备的连接关系一图看清，受保护设备、办公直连设备分色显示；发现局域网拓扑冲突直接给出排查建议，不用靠猜。</p>
+        <span class="sub">支持多个 Wi-Fi 分组，设备之间互不相通</span>
+      </div>
+      <div class="card">
+        <div class="ico">◉</div>
+        <h3>实时连接，一眼看全<span class="pill">可视化</span></h3>
+        <p>每条连接的来源设备、目标站点、命中规则、承载线路与实时流量清晰可见，需要时可快速断开指定连接——排障不再靠猜。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⚡</div>
+        <h3>三段网速诊断，找到真瓶颈<span class="pill">智能诊断</span></h3>
+        <p>依次实测局域网、上级宽带与出口线路三段速率，到底是宽带慢、上级路由卡还是出口慢，一眼定位，排障高效精准。</p>
+      </div>
+      <div class="card">
+        <div class="ico">↺</div>
+        <h3>批量配置先预览，改错能撤回<span class="pill">白盒可控</span></h3>
+        <p>多台设备的批量编排先生成预览计划，确认后才一次性生效；所有修改保留变更回执与历史快照，改错了可通过快照恢复撤销上一步。</p>
+        <span class="sub">策略模板支持导出导入，不含专属通道凭据</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="security" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <span class="sec-tag">SECURITY</span>
+    <h2>每一道安全设计，<br>都对着一个真实的运维痛点</h2>
+    <p class="sec-sub">不是安全开关的堆砌——每一项防线都具备可视状态与可核验日志，让企业网络治理心中有数。</p>
+    <div class="sec-grid">
+      <div class="card">
+        <div class="ico">◑</div>
+        <h3>持续零泄漏核验 + 导出报告</h3>
+        <p>后端对过去 30 天（最长 12 个月）每条隔离连接实时核验、每 5 分钟主动巡检出口状态，量化展示核验连接数 / 巡检数 / 0 次意外直连 / 拦截数，支持直接导出合规核验报告。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⛨</div>
+        <h3>双向 MAC↔IP 防漂移锁</h3>
+        <p>绑定设备自动固定专属内网 IP；接入网络时做双向核验——已绑定设备私自修改地址直接拦截，未绑定设备冒用地址同样拦截，不同业务分组间互不相通。</p>
+      </div>
+      <div class="card">
+        <div class="ico">△</div>
+        <h3>精细化内外分流，双重白名单</h3>
+        <p>境内域名 + 境内 IP 段两份白名单精准匹配直连，办公内网与常规业务直连高速通行，受管业务流量严格按策略路由，互不拖累。</p>
+      </div>
+      <div class="card">
+        <div class="ico">◈</div>
+        <h3>指定域名分流，快速加规则</h3>
+        <p>在 WebUI 勾选目标域名与对应线路，根域名与全部子域名自动匹配；发现访问异常的域名，可在诊断卡片上直接加入分流规则，或交由 AI 助手辅助配置。</p>
+      </div>
+      <div class="card">
+        <div class="ico">◉</div>
+        <h3>域名解析加密，防止劫持</h3>
+        <p>支持加密 DNS 解析与多节点测速择优，有效防范局域网或上级链路中的解析劫持与污染，保障业务访问准确性。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⊘</div>
+        <h3>全维度防泄漏保护</h3>
+        <p>针对加密解析旁路、新型传输协议、IPv6 旁路、局域网扫描等常见泄漏面提供开机级自动防护，无需管理员逐项手动排查。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⚡</div>
+        <h3>故障应急 + 3 秒自愈</h3>
+        <p>核心防护异常时自动触发应急恢复机制，3 秒内恢复受控状态；开机自动关闭可能绕过策略的旁路通道，确保每台受管设备始终处于保护之内。</p>
+      </div>
+      <div class="card">
+        <div class="ico">◇</div>
+        <h3>三档访问模式 + 只读令牌</h3>
+        <p>标准口令（本机记住 30 天，磁盘仅存 SHA-256 摘要）/ 信任设备免密 / 个人局域网免密三档自由切换；另提供只读访客口令、MCP 只读模式与独立只读 API 令牌。</p>
+      </div>
+      <div class="card">
+        <div class="ico">↺</div>
+        <h3>待配置防漏 + 忘密无损找回</h3>
+        <p>支持开启待配置防漏守卫：出厂或重装尚未配置线路时自动阻断非预期外联，完成首条线路配置后自动解除；忘记密码可凭商业授权码无损重置，配置零丢失。</p>
+      </div>
+      <div class="card">
+        <div class="ico">▤</div>
+        <h3>办公设备共存 + 长连接保活</h3>
+        <p>未绑定的办公电脑、打印机、企业微信 / 钉钉 / 财务网银 100% 走原宽带满速直连；支持多环境开发工具共存分流，AI 流式长连接稳定保活。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⟲</div>
+        <h3>快照撤回修改，换机快速迁移</h3>
+        <p>每次配置变更自动留存快照，改错了点击“快照恢复”即可撤回；加密备份完整保存配置与绑定关系，换新机一次导入即可复用。</p>
+      </div>
+      <div class="card">
+        <div class="ico">✓</div>
+        <h3>脱敏诊断，日志可自主清理</h3>
+        <p>远程排障支持直接导出脱敏诊断包，敏感地址与凭据自动打码；支持自主清理近期访问日志并自定义留存周期，排障与隐私兼得。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⊘</div>
+        <h3>严格隔离模式<span class="pill">安全准入</span></h3>
+        <p>支持开启“未绑定设备禁止联网”：尚未登记和绑定的新设备接入网络后无法外联，从源头杜绝误走本地宽带。</p>
+      </div>
+      <div class="card">
+        <div class="ico">✓</div>
+        <h3>新设备入网审批<span class="pill">权限管控</span></h3>
+        <p>新接入的手机、电脑先进入待审批列表，管理员确认后再放行或拦截；仅对指定业务设备实施隔离，其余办公设备照常直连。</p>
+      </div>
+      <div class="card">
+        <div class="ico">▣</div>
+        <h3>封闭交付模式<span class="pill">企业交付</span></h3>
+        <p>交付后自动隐藏底层系统入口，仅保留专用 WebUI 管理界面；防止误操作改乱底层配置，关闭模式时自动恢复原状。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⇪</div>
+        <h3>策略模板快速迁移<span class="pill">批量复用</span></h3>
+        <p>可将防漏开关、隔离策略、分流预设打包导出，同型号设备直接导入生效；模板不含敏感账号密码，多机部署无需重复配置。</p>
+      </div>
+    </div>
+    <div class="quote" style="margin-top:36px">
+      “安全这条线上的原则只有一条：<span style="color:var(--amber)">宁可阻断，绝不泄漏；宁可暂停，绝不漂移。</span>”
+      <span class="who">—— 成蹊 研发团队</span>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <span class="sec-tag">WHY 成蹊</span>
+    <h2>同一种需求，三种方案，差距很明显</h2>
+    <p class="sec-sub">家用路由装插件、电脑装软件客户端，还是用一台真正的企业级 AI 网关？关键差别不在价格，在安全边界与可维护性。</p>
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>对比维度</th>
+            <th>家用路由装插件</th>
+            <th>电脑装软件客户端</th>
+            <th class="hl-col">成蹊 · 企业级</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>终端配置</td><td>每台设备单独设置</td><td>每台设备装客户端、改代理</td><td class="hl-col"><span class="yes">✓</span> 透明接管，连上网络即生效</td></tr>
+          <tr><td>专属通道 IP 策略</td><td>共享出口，易漂移</td><td class="no">软件层难做 1 对 1 绑定</td><td class="hl-col"><span class="yes">✓</span> 终端 1 对 1 绑定 + 异常秒级阻断</td></tr>
+          <tr><td>防泄漏能力</td><td class="no">IPv6 / DNS 泄漏常见</td><td>看软件实现，不可量化</td><td class="hl-col"><span class="yes">✓</span> 零泄漏核验 + 可导出合规报告</td></tr>
+          <tr><td>办公设备共存</td><td>全局代理，办公也受影响</td><td>只覆盖安装客户端的机器</td><td class="hl-col"><span class="yes">✓</span> 未绑定设备 100% 原宽带直连</td></tr>
+          <tr><td>AI 能力</td><td class="no">无</td><td class="no">基本没有</td><td class="hl-col"><span class="yes">✓</span> 费用精算 + 四大异常雷达 + MCP 助手</td></tr>
+          <tr><td>日常运维</td><td>改错难恢复</td><td>逐台维护</td><td class="hl-col"><span class="yes">✓</span> WebUI 白盒管理、自动备份、快照恢复</td></tr>
+          <tr><td>扩展方式</td><td class="no">单机叠加，故障易牵连</td><td class="no">逐台部署运维</td><td class="hl-col"><span class="yes">✓</span> 平级并联、单机独立故障域，维护零波及</td></tr>
+          <tr><td>适用规模</td><td class="no">几台设备</td><td class="no">单人 / 小团队</td><td class="hl-col"><span class="yes">✓</span> 单机至多机并联扩展，支持企业批量交付</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="synergy">
+      <h3>微内核透明底座，与现有企业办公网络无缝协同</h3>
+      <p>成蹊定位于底层网络路由与隔离治理层，不改变现有办公终端与业务系统的使用习惯。无论是有线工作站、无线移动终端还是云端研发环境，都能在统一的可视化 WebUI 与 MCP 协议下实现透明托管与安全隔离。</p>
+      <div class="synergy-grid">
+        <div class="synergy-item"><b>研发工作站 + 网关</b><p>IDE 与 AI 工具流量自动识别分流，配合费用精算账本与异常雷达，研发效率与成本可控兼得。</p></div>
+        <div class="synergy-item"><b>多终端办公网 + 网关</b><p>物理设备固定专属地址与分组隔离，未绑定办公电脑与打印机走本地宽带直连，互不干扰。</p></div>
+        <div class="synergy-item"><b>多机并联 + 白盒托管</b><p>每台网关独立运行、支持配置模板迁移与快照恢复，WebUI 界面与 AI 助手操作 1:1 透明可核验。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tiers" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <span class="sec-tag">WHO IT'S FOR</span>
+    <h2>从个人极客到企业批量交付，都有对应的形态</h2>
+    <p class="sec-sub">同一套核心能力，三种采购与部署方式。</p>
+    <div class="tiers">
+      <div class="tier">
+        <div class="t-tag">INDIVIDUAL</div>
+        <h3>个人开发者 / 技术极客</h3>
+        <div class="t-price">单台设备 · 自主配置</div>
+        <ul>
+          <li>个人电脑 / IDE 自动补 Prompt Cache，输入费最高省 90%</li>
+          <li>信任设备免密，常用电脑手机无需反复输入密码</li>
+          <li>MCP 只读模式，AI 助手辅助查看账本与网络诊断</li>
+          <li>AI 网关用量与配额一屏看清，剩余额度随时可查</li>
+          <li>多环境开发工具同机共存分流，办公与研发互不干扰</li>
+        </ul>
+        <div class="t-spec">单台交付 · 适合 1~5 台终端</div>
+        <a class="t-btn" href="#buy" data-open-contact>查看配置与报价 →</a>
+      </div>
+      <div class="tier hl">
+        <div class="t-tag">TEAM · 主推</div>
+        <h3>研发与多业务团队</h3>
+        <div class="t-price">批量部署 · 本地集中管控</div>
+        <ul>
+          <li>多业务分组独立专属通道锁定，终端间严格网络隔离</li>
+          <li>零泄漏核验报告，支持定期自查与合规审计交付</li>
+          <li>四大异常消费雷达，团队 token 花费透明可控</li>
+          <li>专属出口 Wi-Fi：不同业务组独立网段，连上即锁定对应出口</li>
+          <li>只读访客口令与白盒变更回执，权限清晰、操作可追溯</li>
+        </ul>
+        <div class="t-spec">多机采购 · 支持数十台终端集中管控</div>
+        <a class="t-btn" href="#buy" data-open-contact>获取团队方案与报价 →</a>
+      </div>
+      <div class="tier">
+        <div class="t-tag">OEM / BULK</div>
+        <h3>企业集成与批量交付</h3>
+        <div class="t-price">离线商业授权 · 定制部署</div>
+        <ul>
+          <li>专属通道凭据与账本 100% 本机加密保存、零云端回传</li>
+          <li>支持联网一键激活与云端路由特征库持续同步（政企封闭环境可选离线定制交付）</li>
+          <li>出厂硬件绑定唯一设备码，默认启用管理口令保护</li>
+          <li>中 / 繁 / 英三语界面，手机 / Pad / 电脑自适应</li>
+          <li>升级前自动检查与备份，异常自动恢复，始终稳定可用</li>
+          <li>规则包按需更新，系统更新管控与访问策略可统一配置</li>
+          <li>封闭交付模式：底层系统入口自动隐藏，只留专用管理界面</li>
+          <li>策略模板导出 / 导入，不含敏感凭据，同型号设备直接复用</li>
+        </ul>
+        <div class="t-spec">批量授权 · 可申请离线商业授权与专属定制</div>
+        <a class="t-btn" href="#buy" data-open-contact>申请批量报价 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap">
+    <span class="sec-tag">OUR ARCHITECTURE</span>
+    <h2>从一线复杂网络痛点出发，<br>打磨纯粹的企业级 AI 路由底座</h2>
+    <div class="story-grid">
+      <div class="step">
+        <span class="num">STEP 1</span>
+        <h3>直面多端网络管理痛点</h3>
+        <p>多业务团队同时管理数十台有线与无线终端时，常面临配置繁琐、出口混乱、排障困难与 AI 费用不透明等现实难题。</p>
+      </div>
+      <div class="step">
+        <span class="num">STEP 2</span>
+        <h3>坚持微内核与纯净架构</h3>
+        <p>拒绝堆砌冗余插件，围绕核心数据面、网络隔离、安全防线与标准化管理界面从底层打磨，保持系统精简、稳定、高可维护。</p>
+      </div>
+      <div class="step">
+        <span class="num">STEP 3</span>
+        <h3>白盒透明与可视化核验</h3>
+        <p>每一项策略配置与 AI 助手操作都在 WebUI 后台拥有 1:1 对应的可视控件与变更记录，随时可查、可核验、可快照恢复。</p>
+      </div>
+      <div class="step">
+        <span class="num">STEP 4</span>
+        <h3>原生融合 AI 智能运维</h3>
+        <p>通过 MCP 标准协议与 AI 费用精算能力，把复杂的网络诊断、分流优化与成本治理交给智能助手，让企业网络运维更轻松。</p>
+      </div>
+    </div>
+    <div class="quote">
+      “好用的企业级网络设备，不该把复杂度留给管理员。稳定隔离、透明可控、开箱即用，才是网络底座应有的样子。”
+      <span class="who">—— 成蹊 研发团队</span>
+    </div>
+  </div>
+</section>
+
+<section class="audience" id="audience">
+  <div class="wrap">
+    <span class="sec-tag">USE CASES</span>
+    <h2>面向多样化企业场景，<br>提供稳定、隔离、可核验的网络底座</h2>
+    <div class="quote" style="margin-top:32px">
+      “无论是研发团队的 AI 工具调用、多部门的独立网段隔离，还是分支机构的统一运维，底层网络的稳定性与透明度都是业务高效运转的前提。”
+      <span class="who">—— 成蹊 产品架构团队</span>
+    </div>
+    <div class="aud-grid aud-3" style="margin-top:32px">
+      <div class="aud">
+        <h3>AI 研发与技术团队 <span class="tag">核心场景</span></h3>
+        <ul>
+          <li>主流 AI 开发工具自动分流，长连接静默保活不中断</li>
+          <li>多模型用量与费用实时精算，异常调用及时告警</li>
+          <li>逐设备消费账本清晰可查，支持按需导出对账</li>
+          <li>支持 MCP 协议接入，自然语言完成网络诊断与排障</li>
+        </ul>
+      </div>
+      <div class="aud">
+        <h3>多业务分支与办公团队 <span class="tag">高频场景</span></h3>
+        <ul>
+          <li>按业务组划分专属 Wi-Fi 与独立网段，组间互不相通</li>
+          <li>新设备入网先审批，未绑定办公设备默认本地宽带直连</li>
+          <li>核心站点与云服务智能分流，国内外办公互不拖累</li>
+          <li>WebUI 白盒可视化管理，权限分级保障配置安全</li>
+        </ul>
+      </div>
+      <div class="aud">
+        <h3>多终端集中运维场景 <span class="tag">扩展场景</span></h3>
+        <ul>
+          <li>单台网关集中管控多台有线与无线终端，状态一屏总览</li>
+          <li>终端专属地址固定与双向核验，杜绝地址冲突与误连</li>
+          <li>支持多台网关并联扩展与配置模板快速迁移</li>
+          <li>7×24 小时稳定运行，自动备份与快照恢复省心可靠</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <span class="sec-tag">FAQ</span>
+    <h2>部署之前，大家最关心的几个问题</h2>
+    <p class="sec-sub">把边界和机制提前讲清楚，比事后解释更有价值。</p>
+    <div class="faq-list">
+      <details class="faq">
+        <summary>网速变慢时会不会自动切换到别的专属通道 IP？</summary>
+        <p>不会。系统严格执行终端 1 对 1 专属通道锁定策略，全程锁定不漂移。遇到异常漂移会秒级阻断，避免静默切换引发业务中断。如果问题出在上级路由器，AI 助手会给出优化建议，但不会擅自变更出口策略。</p>
+      </details>
+      <details class="faq">
+        <summary>未绑定的办公电脑、打印机、财务网银会受影响吗？</summary>
+        <p>不会。未绑定设备 100% 走原宽带满速直连，企业微信、钉钉、网银、共享打印机、NAS 照常使用，业务网络和办公网络互不干扰。需要特定分流的网站可在“指定网站域名”里单独添加。</p>
+      </details>
+      <details class="faq">
+        <summary>断电重启、升级或设备刚出厂时，会不会漏真实 IP？</summary>
+        <p>不会。隔离保护开机即生效，断电重开、升级重启时网络一接通保护就已经就位；支持开启待配置防漏守卫，出厂或重装未完成配置时仅放行白名单并阻断非预期外联，配好首条线路后自动解除；万一保护出现异常，3 秒内自动切换到应急方案。</p>
+      </details>
+      <details class="faq">
+        <summary>忘记管理密码，要不要恢复出厂清空配置？</summary>
+        <p>不用。凭本机商业授权码即可无损重置管理口令，原有线路、设备绑定与规则零丢失。日常也支持标准口令 / 信任设备免密 / 个人局域网免密三档自由切换，随时快速锁定。</p>
+      </details>
+      <details class="faq">
+        <summary>网关会不会篡改我的 AI 请求、偷偷降级模型？</summary>
+        <p>不会。成蹊是零篡改、字节级透传的原生接口网关，不改写请求体、不替换模型。系统把多厂商官方刊例价算清楚、峰谷与 Batch 半价精确计账、在途预扣防超支，并用四大异常雷达帮你抓出跑飞的脚本；个人研发端自动补 Prompt Cache 也严格不改写企业生产业务机请求体。</p>
+      </details>
+      <details class="faq">
+        <summary>手机、电脑、工作站需要每台装客户端吗？</summary>
+        <p>不需要。成蹊采用标准多协议透明接管架构——手机、电脑、平板与办公工作站连上网络即生效，终端零配置。</p>
+      </details>
+      <details class="faq">
+        <summary>如何核验网络隔离策略确实没有发生泄漏？</summary>
+        <p>可在 WebUI 后台直接导出零泄漏核验报告。后端对过去 30 天（最长 12 个月）每条隔离连接实时核验、每 5 分钟主动巡检出口状态，报告量化展示核验连接数 / 主动巡检数 / 0 次意外直连 / 安全拦截数，可直接用于团队自查或审计留档。</p>
+      </details>
+      <details class="faq">
+        <summary>新手机或新电脑连进 Wi-Fi 会怎样？</summary>
+        <p>新设备会先进入待审批列表，由管理员决定放行还是拦截。也可以开启严格隔离模式，未绑定设备一律禁止上网，避免新设备误走直连。如需终端长期固定识别，只需在设备 Wi-Fi 设置中关闭“私有地址 / 随机地址”。</p>
+      </details>
+      <details class="faq">
+        <summary>我们已经有上级网络链路了，能接上这台网关吗？</summary>
+        <p>可以。网关支持上级链路对接叠加在已有网络链路上，不改原有拓扑结构；也能自动识别上级路由环境，生成不含账号密码的规则清单，直接复制或订阅即可配合使用，上级设备无需安装任何插件。</p>
+      </details>
+      <details class="faq">
+        <summary>多台设备批量改配置，改错了怎么办？</summary>
+        <p>批量编排会先生成预览计划，确认后才一次性生效；所有写操作均提供白盒变更回执与历史快照，改错了点击“撤回修改 / 快照恢复”即可还原。策略模板也支持导出导入，不含敏感账号密码，换机或复制到同型号设备无需重配。</p>
+      </details>
+      <details class="faq">
+        <summary>AI 助手会看到我们的专属通道凭据吗？</summary>
+        <p>不会。AI 助手看不到专属通道凭据，也无法关闭防漏保护；只读模式下只能查状态、读账本、做诊断。诊断导出包里的敏感地址与凭据会自动脱敏。</p>
+      </details>
+      <details class="faq">
+        <summary>网关会记录或上传我们的业务数据吗？</summary>
+        <p>不会。所有配置、专属通道凭据与统计账本均保存在本地设备中，零云端回传；远程排障导出的诊断包会自动对敏感信息脱敏，并支持自主清理近期访问日志。</p>
+      </details>
+    </div>
+  </div>
+</section>
+<section class="cta-band" id="buy">
+  <div class="wrap">
+    <h2>为你的团队部署更透明、更稳定的 AI 智能网关</h2>
+    <p>多终端隔离分流、AI 费用精算与 WebUI 白盒托管，助力企业网络高效运维。</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#buy" data-open-contact>立即选购 / 获取报价</a>
+      <a class="btn btn-ghost" href="#buy" data-open-contact>预约演示 / 批量咨询</a>
+    </div>
+  </div>
+</section>
+</div>
+<!-- ============ 视图3：使用指南与博客 ============ -->
+<div class="view" id="view-docs">
+<section>
+  <div class="wrap">
+    <span class="sec-tag">GUIDES &amp; BLOG</span>
+    <h2>使用指南与产品博客</h2>
+    <p class="sec-sub">遇到常规问题先在这里搜一搜——每一步都写清楚，看完就能自己动手。找不到答案？文章末尾可以直接提交求助。</p>
+    <div class="docs-toolbar">
+      <div class="search-row"><input type="text" id="docSearch" placeholder="搜索关键词，如：网速慢、忘记密码、AI 费用、Wi-Fi…" aria-label="搜索指南"></div>
+      <div class="cat-tabs" id="docCats">
+        <button class="cat-tab active" data-cat="all">全部</button>
+        <button class="cat-tab" data-cat="new">新手 3 分钟上手</button>
+        <button class="cat-tab" data-cat="pro">进阶功能与扩展</button>
+        <button class="cat-tab" data-cat="fix">常见排障百科</button>
+        <button class="cat-tab" data-cat="blog">产品更新日志</button>
+      </div>
+      <div class="docs-count" id="docsCount"></div>
+    </div>
+    <div class="doc-list" id="docList"><!-- JS 渲染 --></div>
+    <div class="doc-empty" id="docEmpty">没有找到匹配的指南，试试其它关键词，或在文章末尾提交你的问题。</div>
+
+    <!-- 动态更新日志（由官方公开 Changelog 自动同步） -->
+    <div class="cl-section" id="changelogSection">
+      <div class="cl-head">
+        <div>
+          <span class="sec-tag">CHANGELOG</span>
+          <h3>版本更新日志</h3>
+          <p>记录成蹊（Cairn）面向用户的核心能力演进与纯白体验优化，自动同步自官方公开更新日志。</p>
+        </div>
+        <div class="hub-sync-bar" id="changelogSyncBar"><i></i><span>加载中…</span></div>
+      </div>
+      <div class="cl-list" id="changelogList"><!-- JS 渲染 --></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ============ 视图4：软件与扩展下载 ============ -->
+<div class="view" id="view-download">
+<section>
+  <div class="wrap">
+    <span class="sec-tag">DOWNLOAD CENTER</span>
+    <h2>软件与官方扩展下载中心</h2>
+    <p class="sec-sub">从 AI 管家分离出来的周边工具与合规扩展包，统一在这里提供透明下载——版本、更新日期、适用平台与校验说明一目了然。</p>
+    <div class="dl-grid">
+      <div class="dl-card">
+        <div class="dl-ico">▣</div>
+        <h3>成蹊多合一桌面连接助手</h3>
+        <p>自动检测并辅助配置本地开发环境与常用效率工具，一键指向成蹊智能入口，连上就能用。</p>
+        <div class="dl-specs">
+          <div><span>版本</span><b class="dl-ver">v1.2.0</b></div>
+          <div><span>更新日期</span><b>2026-12-08</b></div>
+          <div><span>适用平台</span><b>Windows / macOS</b></div>
+          <div><span>校验说明</span><b>SHA-256 校验值随包附带</b></div>
+        </div>
+        <div class="dl-actions">
+          <button class="dl-btn primary" type="button" data-dl="桌面连接助手" data-dl-key="assistant">下载客户端</button>
+          <button class="dl-btn" type="button" data-view="docs" data-doc-open="g2">使用说明</button>
+        </div>
+      </div>
+      <div class="dl-card">
+        <div class="dl-ico">◇</div>
+        <h3>成蹊 AI 助手扩展包</h3>
+        <p>支持路由器后台在线自动热更新，也提供离线包手动导入。用大白话就能完成诊断、绑定与费用核对。</p>
+        <div class="dl-specs">
+          <div><span>版本</span><b class="dl-ver">v2.1.2</b></div>
+          <div><span>更新日期</span><b>2026-12-10</b></div>
+          <div><span>适用平台</span><b>路由器离线扩展包 / 桌面</b></div>
+          <div><span>校验说明</span><b>后台在线校验 + 离线包签名</b></div>
+        </div>
+        <div class="dl-actions">
+          <button class="dl-btn primary" type="button" data-dl="AI 助手扩展包" data-dl-key="ai_plugin">下载扩展包</button>
+          <button class="dl-btn" type="button" data-view="docs" data-doc-open="g2">安装指南</button>
+        </div>
+      </div>
+      <div class="dl-card">
+        <div class="dl-ico">▤</div>
+        <h3>企业策略模板与合规增强规则包</h3>
+        <p>不含任何敏感凭据，支持多台设备快速导入复用——系统更新管控、应用升级策略与访问规则一次配好。</p>
+        <div class="dl-specs">
+          <div><span>版本</span><b class="dl-ver">v1.0.6</b></div>
+          <div><span>更新日期</span><b>2026-12-05</b></div>
+          <div><span>适用平台</span><b>路由器离线扩展包</b></div>
+          <div><span>校验说明</span><b>模板不含账号密码，可安全导入</b></div>
+        </div>
+        <div class="dl-actions">
+          <button class="dl-btn primary" type="button" data-dl="企业策略模板包" data-dl-key="policy_pack">下载规则包</button>
+          <button class="dl-btn" type="button" data-view="feedback" data-feedback-type="商务采购咨询">批量定制</button>
+        </div>
+      </div>
+    </div>
+    <!-- 官方纯白应用市场（自动同步自 CairnOS Official Apps） -->
+    <div class="apps-section" id="officialAppsSection">
+      <div class="apps-head">
+        <div>
+          <span class="sec-tag">OFFICIAL APP MARKET</span>
+          <h3>官方纯白应用市场</h3>
+          <p>全部采用独立原创实现的 100% 纯白官方插件，支持在成蹊路由器管理后台「应用市场」一键在线安装与热升级，也支持在此直接下载离线包（含 SHA-256 校验值）。</p>
+        </div>
+        <a class="apps-repo-link" id="appsRepoLink" href="https://github.com/getcairnos/apps" target="_blank" rel="noopener noreferrer">GitHub 官方应用源 ↗</a>
+      </div>
+      <div class="apps-toolbar">
+        <div class="search-row"><input type="text" id="appSearch" placeholder="搜索官方插件，如：AI 服务、异地组网、DDNS、测速、双线…" aria-label="搜索官方插件"></div>
+        <div class="cat-tabs" id="appCats">
+          <button class="cat-tab active" data-app-cat="all">全部插件</button>
+        </div>
+        <div class="docs-count" id="appsCount"></div>
+      </div>
+      <div class="apps-grid" id="appsGrid"><!-- JS 渲染 --></div>
+      <div class="apps-empty" id="appsEmpty">没有找到匹配的官方插件，换个关键词试试。</div>
+    </div>
+    <div class="dl-note">没有找到您需要的插件或软件工具？<a data-view="feedback" data-feedback-type="新功能或插件需求">点这里提交插件许愿单</a>，我们评估后优先开发。</div>
+  </div>
+</section>
+</div>
+
+<!-- ============ 视图5：需求与问题反馈 ============ -->
+<div class="view" id="view-feedback">
+<section>
+  <div class="wrap">
+    <span class="sec-tag">FEEDBACK</span>
+    <h2>需求与问题反馈</h2>
+    <p class="sec-sub">问题、想法、采购，都可以在这里告诉我们。提交后会直接进入我们的记录系统，团队会尽快跟进。</p>
+    <div class="fb-layout">
+      <div class="fb-intro">
+        <h3>不止一种方式找到我们</h3>
+        <p>如果你更习惯即时沟通，可以先扫码加客服；如果想把问题描述得更完整，右侧表单更合适——它会随消息一起送达团队。</p>
+        <div class="fb-channels">
+          <div class="fb-channel"><div class="ci">微</div><div><b>微信 / 企业微信客服</b><span>扫码添加，或直接复制微信号</span></div></div>
+          <div class="fb-channel"><div class="ci">表</div><div><b>在线表单留言</b><span>问题、需求、采购咨询均可提交</span></div></div>
+          <div class="fb-channel"><div class="ci">书</div><div><b>先看使用指南</b><span>常见问题往往已有现成答案</span></div></div>
+        </div>
+        <p style="margin-top:20px;font-size:12.5px;color:var(--txt-3)">从路由器管理后台跳转进来的用户，设备型号与固件版本会自动填好，无需手动输入。</p>
+      </div>
+      <div class="fb-form-wrap">
+        <h3>提交你的问题或需求</h3>
+        <div class="fh-sub">带 <span style="color:var(--amber)">*</span> 为必填项。提交成功后会显示确认信息。</div>
+        <form class="fb-form" id="fbForm">
+          <div class="form-grid">
+            <div class="form-field full">
+              <label>反馈类型 <span class="req">*</span></label>
+              <select name="ftype" required>
+                <option value="">请选择</option>
+                <option value="使用问题求助">使用问题求助</option>
+                <option value="新功能或插件需求">新功能或插件需求</option>
+                <option value="商务采购咨询">商务采购咨询</option>
+                <option value="故障报修">故障报修</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label>标题 / 遇到的具体场景或网址 <span class="req">*</span></label>
+              <input type="text" name="title" placeholder="例如：打开某个站点很慢 / 想要一个 XX 插件" required>
+            </div>
+            <div class="form-field full">
+              <label>详细描述</label>
+              <textarea name="detail" placeholder="尽可能描述清楚：什么情况下出现、做了什么、期望的结果是什么…"></textarea>
+            </div>
+            <div class="form-field">
+              <label>您的称呼</label>
+              <input type="text" name="contact_name" placeholder="怎么称呼你">
+            </div>
+            <div class="form-field">
+              <label>联系方式（微信号 / 手机号 / 邮箱）</label>
+              <input type="text" name="contact_main" placeholder="便于我们回复你">
+            </div>
+            <div class="form-field">
+              <label>设备型号 <span class="autofill-hint" id="modelHint"></span></label>
+              <input type="text" name="device_model" id="fModel" placeholder="选填，如 EasePi-R1">
+            </div>
+            <div class="form-field">
+              <label>固件版本 <span class="autofill-hint" id="verHint"></span></label>
+              <input type="text" name="firmware_ver" id="fVer" placeholder="选填，如 0.9.3">
+            </div>
+          </div>
+          <div class="form-submit">
+            <button type="submit" id="fbSubmit">提交反馈</button>
+            <span class="form-status" id="fbStatus"></span>
+          </div>
+          <p class="form-privacy">你提交的称呼与联系方式仅用于本次问题跟进，不会公开显示。设备型号与版本用于更快定位问题，可留空。</p>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+<footer id="footer">
+  <div class="wrap">
+    <div class="foot-in">
+      <span>© 2026 成蹊（Cairn）</span>
+      <div class="foot-links">
+        <a href="#product" data-view="product">常见问题</a>
+        <a href="#docs" data-view="docs">使用指南 / 帮助中心</a>
+        <a href="#changelog" data-anchor="changelogSection" data-view="docs">更新日志</a>
+        <a href="#apps" data-anchor="officialAppsSection" data-view="download">官方应用市场</a>
+        <a href="#docs" data-modal="terms">服务条款</a>
+        <a href="#docs" data-modal="privacy">隐私政策</a>
+        <a href="#docs" data-modal="compliance">合规使用声明</a>
+      </div>
+    </div>
+    <p class="foot-note" style="margin-top:16px">备案号占位：正式上线时补充 ICP 备案信息。本产品用于合法合规的企业网络隔离、多终端分流与智能运维管理，用户须遵守所在地区法律法规。</p>
+  </div>
+</footer>
+<button class="float-support" type="button" data-open-contact>💬 在线咨询</button>
+<div class="modal-mask" id="contactModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="联系我们">
+    <button class="modal-close" type="button" data-close-modal>×</button>
+    <h3>聊聊你的网络方案</h3>
+    <p class="m-sub">告诉我你的业务场景和设备规模，我们帮你配方案、报价格。</p>
+    <div class="qr-row">
+      <div class="qr-box"><!-- 替换：&lt;img src="wechat-qr.png" alt="微信二维码"&gt; --><span>微信 / 企微<br>二维码<br>待替换</span></div>
+      <div class="qr-info">
+        <p>扫码添加客服，或直接复制微信号：</p>
+        <button class="copy-btn" type="button" data-copy="客服微信号待替换">⧉ 复制微信号</button>
+      </div>
+    </div>
+    <form class="lead-form" id="leadForm">
+      <h4>或者留个信息，我们联系你</h4>
+      <input type="text" name="name" placeholder="怎么称呼你" required>
+      <input type="text" name="wechat" placeholder="你的微信号" required>
+      <input type="text" name="scale" placeholder="预计设备台数（如 20 台终端 / 3 台网关）">
+      <div class="ld"><input type="text" name="model" placeholder="设备型号（选填）"><input type="text" name="ver" placeholder="固件版本（选填）"></div>
+      <textarea name="detail" placeholder="补充说明你的场景或需求（选填）"></textarea>
+      <p class="form-status" id="leadStatus"></p>
+      <button class="btn btn-primary" type="submit">提交咨询</button>
+      <p class="form-tip">提交后信息会进入团队记录系统，我们会尽快与你联系。</p>
+    </form>
+  </div>
+</div>
+
+<!-- 合规/条款弹窗：正式发布前替换为真实法律文本 -->
+<div class="modal-mask" id="textModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="站点条款">
+    <button class="modal-close" type="button" data-close-modal>×</button>
+    <h3 id="textModalTitle">条款说明</h3>
+    <p class="m-sub" id="textModalBody">正式发布前请替换为真实法律文本。</p>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script src="data/hub-data.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* ================= 云服务：初始化（真实持久化） ================= */
+  /* ================= 下载直链配置 =================
+    填入真实安装包 URL 即直接下载；留空则跳转反馈页预填「领取：XXX」。 */
+  var DOWNLOAD_LINKS = { assistant: '', ai_plugin: '', policy_pack: '' };
+
+  var CLOUD_OK = false, cloud = null;
+  try {
+    if (window.WorkBuddyCloud && WorkBuddyCloud.createWorkBuddyCloud) {
+      cloud = WorkBuddyCloud.createWorkBuddyCloud({
+        endpoint: 'https://ai-gateway-landing.app.workbuddy.host',
+        publishableKey: 'wbpk_J5CtFK1WK481x4UKnR57f0_Z9kAGl099aP2Wbqhppa3j06X3in0qGlI'
+      });
+      CLOUD_OK = !!(cloud && cloud.database);
+    }
+  } catch (e) { CLOUD_OK = false; }
+
+  /* ================= 视图切换 + URL 参数联动 ================= */
+  var VIEWS = ['home','product','docs','download','feedback'];
+  function switchView(name, push){
+    if (VIEWS.indexOf(name) < 0) name = 'home';
+    document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('active', v.id === 'view-'+name); });
+    document.querySelectorAll('[data-view]').forEach(function(a){
+      if (a.classList.contains('nav-links')||a.parentElement.id==='navLinks'||a.parentElement.id==='mobileNav'||a.classList.contains('nav-links')) {
+        a.classList.toggle('active', a.getAttribute('data-view')===name);
+      }
+    });
+    if (push !== false) {
+      var url = location.pathname + '#' + name;
+      history.replaceState(null,'',url);
+    }
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.querySelectorAll('[data-view]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      switchView(el.getAttribute('data-view'));
+      var anchorId = el.getAttribute('data-anchor');
+      if (anchorId) {
+        setTimeout(function(){
+          var target = document.getElementById(anchorId);
+          if (target) target.scrollIntoView({behavior:'smooth',block:'start'});
+        }, 120);
+      }
+    });
+  });
+  // 从 URL 读取 tab / hash / 参数
+  function navigateHash(hash){
+    if (hash === 'changelog') {
+      switchView('docs', false);
+      setTimeout(function(){ var el = document.getElementById('changelogSection'); if (el) el.scrollIntoView({behavior:'smooth',block:'start'}); }, 120);
+      return true;
+    }
+    if (hash === 'apps') {
+      switchView('download', false);
+      setTimeout(function(){ var el = document.getElementById('officialAppsSection'); if (el) el.scrollIntoView({behavior:'smooth',block:'start'}); }, 120);
+      return true;
+    }
+    if (VIEWS.indexOf(hash) >= 0) { switchView(hash, false); return true; }
+    return false;
+  }
+  function readURL(){
+    var q = new URLSearchParams(location.search);
+    var tab = q.get('tab') || location.hash.replace('#','');
+    navigateHash(tab);
+    // 路由器后台参数预填
+    var model = q.get('model'), ver = q.get('ver');
+    var fModel = document.getElementById('fModel'), fVer = document.getElementById('fVer');
+    if (model && fModel) { fModel.value = model; document.getElementById('modelHint').textContent='（已自动填入）'; }
+    if (ver && fVer) { fVer.value = ver; document.getElementById('verHint').textContent='（已自动填入）'; }
+    var ftype = q.get('type');
+    if (ftype) { var sel = document.querySelector('#fbForm select[name=ftype]'); if(sel) sel.value = ftype; }
+    // 指定打开文章
+    var doc = q.get('doc') || q.get('article');
+    if (doc) { switchView('docs', false); setTimeout(function(){ openDoc(doc); }, 60); }
+  }
+  window.addEventListener('hashchange', function(){ navigateHash(location.hash.replace('#','')); });
+  readURL();
+
+  /* ================= 设备控制台场景切换 ================= */
+  var scenes = {
+    ai: '<div class="dim">WebUI 实时状态 · 100 分 AI 智能守护</div>'+
+      '<div class="term-line"><span class="k">守护总览</span><span>100 分 <span class="dim">· 全部正常</span></span></div>'+
+      '<div class="term-line"><span class="k">专属通道</span><span>1 对 1 锁定 <span class="amber">· 禁止静默变更</span></span></div>'+
+      '<div class="term-sec">── 逐设备流量 / AI 消费账本 ──</div>'+
+      '<div class="term-line"><span class="k">claude.ai</span><span>消费 $86.20 · 流量 3.2GB</span></div>'+
+      '<div class="term-line"><span class="k">chatgpt.com</span><span>消费 $12.75 · 流量 1.1GB</span></div>'+
+      '<div class="term-line"><span class="k">剩余配额</span><span>¥ 1,240 · 账本可导出</span></div>'+
+      '<div class="term-line"><span class="k">深度长连</span><span>静默 65s 保活 <span class="dim">· 零重连断流</span></span></div>'+
+      '<div class="dim" style="margin-top:6px">云端路由库：特征库已同步至最新版本</div>',
+    live: '<div class="dim">WebUI 实时状态 · 跨区域云办公智能分流</div>'+
+      '<div class="term-line"><span class="k">场景</span><span>跨区域云办公 <span class="dim">· 已调优</span></span></div>'+
+      '<div class="term-line"><span class="k">分流规则</span><span>云服务优化 · 本地办公直连加速</span></div>'+
+      '<div class="term-line"><span class="k">上级链路</span><span>已对接现有链路 <span class="dim">· 上级免插件</span></span></div>'+
+      '<div class="term-sec">── 专属通道巡检（每 5 分钟） ──</div>'+
+      '<div class="term-line"><span class="k">核验连接</span><span>18,420 条 · 0 次意外直连</span></div>'+
+      '<div class="term-line"><span class="k">主动巡检</span><span>216 次 · 通道全部匹配</span></div>'+
+      '<div class="term-line"><span class="k">异常处置</span><span><span class="amber">秒级阻断</span> · 未静默变更</span></div>'+
+      '<div class="dim" style="margin-top:6px">合规核验报告：可导出 ✓</div>',
+    shop: '<div class="dim">WebUI 实时状态 · 多终端独立隔离</div>'+
+      '<div class="term-line"><span class="k">场景</span><span>多端独立通道隔离 <span class="dim">· 24 台在线</span></span></div>'+
+      '<div class="term-line"><span class="k">通道锁定</span><span>24 条独享通道 · 逐台锁定</span></div>'+
+      '<div class="term-sec">── 分组隔离 / 入网审批 ──</div>'+
+      '<div class="term-line"><span class="k">专属 Wi-Fi</span><span>3 组业务网段 · 组间互不相通</span></div>'+
+      '<div class="term-line"><span class="k">新设备</span><span>2 台待审批 <span class="amber">· 未放行不上网</span></span></div>'+
+      '<div class="term-line"><span class="k">防泄漏</span><span>旁路通道全面封堵</span></div>'+
+      '<div class="term-line"><span class="k">未绑定设备</span><span>原宽带直连 · 不受影响</span></div>'+
+      '<div class="dim" style="margin-top:6px">隔离状态正常 · 30 天核验日志已就绪</div>',
+    mcp: '<div class="dim">WebUI 实时状态 · MCP 智能运维</div>'+
+      '<div class="term-line"><span class="k">场景</span><span>高并发低抖动 <span class="dim">· 一机一线</span></span></div>'+
+      '<div class="term-line"><span class="k">活动连接</span><span>128 条 · 实时速率 84 MB/s</span></div>'+
+      '<div class="term-line"><span class="k">逐线状态</span><span>12/12 通道正常 · 出口独立</span></div>'+
+      '<div class="term-sec">── AI 助手只读诊断 ──</div>'+
+      '<div class="term-line"><span class="k">助手状态</span><span>已连接 <span class="dim">· 只读模式</span></span></div>'+
+      '<div class="term-line"><span class="k">上次诊断</span><span><span class="amber">上级路由带宽瓶颈</span></span></div>'+
+      '<div class="term-line"><span class="k">通道变更</span><span>未执行 <span class="dim">· 遵守锁定策略</span></span></div>'+
+      '<div class="dim" style="margin-top:6px">AI 提供建议与回执，关键配置牢牢在你手里</div>'
+  };
+  var screen = document.getElementById('termScreen');
+  document.querySelectorAll('.scene').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.scene').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      if (screen && scenes[btn.dataset.scene]) screen.innerHTML = scenes[btn.dataset.scene];
+    });
+  });
+
+  /* ================= 移动端汉堡菜单 ================= */
+  var menuBtn = document.getElementById('menuBtn'), mobileNav = document.getElementById('mobileNav');
+  if(menuBtn && mobileNav){
+    menuBtn.addEventListener('click', function(){
+      var open = mobileNav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open?'true':'false');
+      menuBtn.textContent = open?'✕':'☰';
+    });
+    mobileNav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){
+      mobileNav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.textContent='☰';
+    });});
+  }
+
+  /* ================= 咨询弹窗 / 条款弹窗 ================= */
+  var contactModal = document.getElementById('contactModal'), textModal = document.getElementById('textModal');
+  function openModal(m){ if(m){ m.classList.add('open'); document.body.style.overflow='hidden'; } }
+  function closeModal(m){ if(m) m.classList.remove('open'); if(!document.querySelector('.modal-mask.open')) document.body.style.overflow=''; }
+  document.querySelectorAll('[data-open-contact]').forEach(function(el){ el.addEventListener('click', function(e){ e.preventDefault(); openModal(contactModal); }); });
+  document.querySelectorAll('[data-close-modal]').forEach(function(el){ el.addEventListener('click', function(){ closeModal(el.closest('.modal-mask')); }); });
+  document.querySelectorAll('.modal-mask').forEach(function(mask){ mask.addEventListener('click', function(e){ if(e.target===mask) closeModal(mask); }); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeModal(contactModal); closeModal(textModal); } });
+  var legalText = {
+    terms:['服务条款','本站内容仅供产品了解与商务评估。购买、部署与使用本产品前，请与销售确认具体型号、授权范围、服务支持与交付条款；产品规格与功能以实际交付版本为准。'],
+    privacy:['隐私政策','本站表单（咨询、求助、需求与报价）提交的信息仅用于问题跟进与商务沟通，保存于云端记录系统，不会公开披露。你可在提交时说明删除诉求。设备型号与固件版本用于更快定位问题。'],
+    compliance:['合规使用声明','本产品用于合法合规的企业网络隔离、多终端分流、智能运维与成本治理。使用者须遵守所在国家/地区法律法规，不得用于任何违法违规用途。']
+  };
+  document.querySelectorAll('[data-modal]').forEach(function(el){ el.addEventListener('click', function(e){
+    e.preventDefault(); var cfg=legalText[el.getAttribute('data-modal')];
+    if(cfg && textModal){ document.getElementById('textModalTitle').textContent=cfg[0]; document.getElementById('textModalBody').textContent=cfg[1]; openModal(textModal); }
+  });});
+
+  /* ================= 复制 ================= */
+  function copyText(txt, btn, doneLabel){
+    function done(){ var old=btn.textContent; btn.textContent=doneLabel||'已复制 ✓'; setTimeout(function(){ btn.textContent=old; },1600); }
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(txt).then(done).catch(fallback); }
+    else fallback();
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');done();}catch(err){btn.textContent='复制失败';setTimeout(function(){btn.textContent='复制';},1600);} document.body.removeChild(ta); }
+  }
+  document.querySelectorAll('.cmd-copy').forEach(function(btn){ btn.addEventListener('click', function(){ var c=btn.parentElement.querySelector('code'); if(c) copyText(c.textContent,btn,'已复制 ✓'); }); });
+  document.querySelectorAll('[data-copy]').forEach(function(btn){ btn.addEventListener('click', function(){ copyText(btn.getAttribute('data-copy'),btn,'已复制 ✓'); }); });
+
+  /* ================= 文章数据（后续增删只需改这个数组） ================= */
+  var DOCS = [
+    {id:'g1',cat:'new',catName:'新手 3 分钟上手',ico:'▣',title:'新手必读：3 分钟完成成蹊路由器连线、上网与首次向导配置',
+     summary:'第一次拿到成蹊路由器？这篇带你从接线到上网，一步步走完首次配置。',
+     body:'<h4>1. 接线与通电</h4><p>把光猫（或上级路由器）的网线插到成蹊路由器的 WAN 口，给设备通电。等指示灯稳定后，用手机或电脑连接成蹊的默认 Wi-Fi，或插上网线。</p>'+
+          '<h4>2. 打开管理后台</h4><p>浏览器访问路由器背面的管理地址（默认 <b>http://192.168.101.1</b>），按提示设置管理口令，进入「100 分 AI 智能守护」首页看板。</p>'+
+          '<h4>3. 跟随首次向导</h4><p>跟着向导完成三步：确认本地宽带已通 → 选择你的使用场景 → 按需添加专属通道。全程大白话提示，不用理解网络参数。</p>'+
+          '<div class="note">提示：主系统出厂保持极简纯净，联网与基础防护不依赖额外安装；应用市场与成蹊 AI 助手作为解耦的默认插件已随系统启用、开箱即用。如需停用，可前往「设置 → 密码与升级 → 访问与安全 → 默认核心插件管理」。</div>'+
+          '<h4>4. 确认一切正常</h4><p>看板上的三盏绿灯（本地宽带 / 专属通道 / AI 服务）全绿即表示状态正常。想深入核对，可在「运维 → 核验报告」导出零泄漏核验记录。</p>'},
+    {id:'g2',cat:'pro',catName:'进阶功能与扩展',ico:'◇',title:'为什么应用市场与 AI 助手默认启用？如何按需停用、保持主系统纯净',
+     summary:'解释成蹊"微内核底座 + 解耦独立默认插件"的设计理念，以及如何按需停用不需要的插件。',
+     body:'<h4>为什么要解耦</h4><p>传统软路由预装一堆用不上的插件，既占资源又容易互相干扰。成蹊把 <b>应用市场</b> 与 <b>成蹊 AI 助手</b> 做成与微内核系统底座解耦的独立默认插件——出厂默认启用、开箱即用；主系统本体只保留网络底座与基础防护，稳定、省资源、好排查。</p>'+
+          '<h4>免刷固件，实时在线热更新</h4><p>两个插件支持免刷固件实时在线自动热更新，新能力持续下发、无需刷机折腾；也提供离线包手动导入（见下载中心）。</p>'+
+          '<h4>不想要就随时停用</h4><p>进入「设置 → 密码与升级 → 访问与安全 → 默认核心插件管理」，即可随时按需停用，保持主系统纯净零负担。默认好用，也能随时做减法。</p>'+
+          '<div class="note">这正是"想要就能用、不要就清清爽爽"的设计初衷——默认插件开箱即用，主动权始终在你手里。</div>'+
+          '<h4>能解锁什么</h4><p>终端 1 对 1 专属通道锁定、多业务组 Wi-Fi 隔离、AI 费用精算与四大异常消费雷达、MCP 自然语言运维、白盒快照撤回等能力，都可以逐步启用。</p>'},
+    {id:'g3',cat:'blog',catName:'产品更新日志',ico:'◈',title:'成蹊智能路由库揭秘：像实时路况一样，让路由器自动避开网络拥堵',
+     summary:'云端路由特征库是怎么工作的？为什么设备会"越用越稳"？',
+     body:'<h4>一个类比</h4><p>导航软件靠实时路况帮你绕开堵车，杀毒软件靠病毒库识别新威胁。成蹊把同样的思路用在网络分流上——维护一份云端「路由特征库」，记录哪些站点该走哪条路、哪些链路此刻更通畅。</p>'+
+          '<h4>它做了什么</h4><ul><li>实时感知链路拥堵与域名解析异常；</li><li>把最优路径规则自动下发到每台设备；</li><li>新站点、新服务上线后，特征库持续更新识别能力。</li></ul>'+
+          '<div class="note">整个过程零感知——你不需要手动加规则，设备自己会越用越顺。</div>'+
+          '<h4>路由库在哪看</h4><p>在管理后台进入「设置 → 防护与分流 → 通道分配与规则库」，即可查看当前已下发的路由特征、通道分配与规则命中情况。</p><h4>如何获得更新</h4><p>支持联网领取试用与按年订阅持续更新服务。订阅后特征库在后台自动同步，始终保持最新。</p>'},
+    {id:'g4',cat:'fix',catName:'常见排障百科',ico:'⚡',title:'网页打开慢怎么查？教你用内置"三段网速诊断"一眼定位宽带还是链路瓶颈',
+     summary:'网速慢不一定是宽带问题。三段诊断帮你分清是本地、上级还是专属通道慢。',
+     body:'<h4>为什么要分段测</h4><p>「网页慢」可能是本地宽带、上级路由器，也可能是专属通道的问题。笼统测一次看不出根因，成蹊把链路分成三段分别实测。</p>'+
+          '<h4>三段分别是什么</h4><ul><li><b>局域网段</b>：设备到路由器的连接；</li><li><b>上级宽带段</b>：路由器到本地宽带出口；</li><li><b>专属通道段</b>：通道链路本身。</li></ul>'+
+          '<h4>怎么看结果</h4><p>哪一段速率明显偏低，瓶颈就在那里。比如局域网和宽带都正常、只有通道段慢，那就是通道问题，而不是你家宽带的问题。</p>'+
+          '<div class="note">如果是上级路由器瓶颈，成蹊不会擅自变更你的专属通道，只会给出优化建议（如双频分流、QoS 优先级），由你决定要不要动手。</div>'},
+    {id:'g5',cat:'pro',catName:'进阶功能与扩展',ico:'¥',title:'研发团队指南：开启 AI 网关费用精算与限额止损，防止脚本跑飞超支',
+     summary:'给 AI 研发团队看的省钱指南：账本、缓存、异常雷达、硬预算一起上。',
+     body:'<h4>先开费用精算</h4><p>在扩展里开启「AI 费用精算」后，系统会按多厂商官方刊例价核算，峰谷与 Batch 半价精确计账，实时汇率换算，并在途预扣防止并发超支。</p>'+
+          '<h4>四大异常消费雷达</h4><ul><li>小时花费突增告警：对比基线与滚动窗口，脚本跑飞第一时间发现；</li><li>重复请求死循环捕捉：按请求体摘要识别重复调用；</li><li>长思考占比异常：揪出误开高耗费推理的配置；</li><li>Cache 漏失榜：列出未命中缓存、可优化的大上下文调用。</li></ul>'+
+          '<h4>设硬预算止损</h4><p>给全局和单个调用方设置日/月硬预算与熔断器，触及阈值自动拦截，避免一夜跑飞。个人研发端还会自动补 Prompt Cache 标记，输入费用最高省 90%。</p>'+
+          '<div class="note">成蹊是零篡改、字节级透传——只算清楚成本、拦住异常，绝不替换模型或改写你的请求。</div>'},
+    {id:'g6',cat:'fix',catName:'常见排障百科',ico:'↺',title:'忘记管理后台密码或改错配置怎么办？快照撤回与无损重置指南',
+     summary:'忘记口令不用恢复出厂，改错配置也有后悔药。',
+     body:'<h4>忘记管理口令</h4><p>凭本机商业授权码即可无损重置管理口令——原有线路、设备绑定与规则全部保留，不需要恢复出厂清空配置。</p>'+
+          '<h4>改错配置想撤回</h4><p>每次修改后的白盒变更回执卡片都提供一键「撤回修改」，点一下即可回退该次变更；也可以前往「设置 → 密码与升级 → 备份与恢复」进行快照恢复。批量策略变更前还会先生成预览计划，确认后才生效。</p>'+
+          '<div class="note">快照恢复只回退配置与绑定关系，不会影响设备正常联网，也不会清除你的日志与账本。</div>'+
+          '<h4>换机迁移</h4><p>加密备份完整保存配置与绑定关系，同型号新机一次导入即可复用；策略模板导出不含敏感凭据，可安全在多机间复制。</p>'}
+  ];
+
+  /* ================= 博客与官方知识库联动渲染 + 搜索 + 分类 ================= */
+  var BASE_DOCS = DOCS.slice();
+  function mergeSyncedDocs(hubDocs){
+    if (!hubDocs || !Array.isArray(hubDocs.items)) return;
+    var synced = hubDocs.items
+      .filter(function(item){ return item && item.visibility === 'public'; })
+      .map(function(item){
+        return {
+          id: item.id,
+          cat: item.site_cat || 'new',
+          catName: item.cat_name || '官方帮助中心',
+          ico: item.ico || '▣',
+          title: item.title,
+          summary: item.summary,
+          body: item.body_html,
+          keywords: Array.isArray(item.keywords) ? item.keywords : [],
+          updated_at: item.updated_at || '',
+          fromHub: true
+        };
+      });
+    var seen = {};
+    synced.forEach(function(d){ seen[d.id] = true; });
+    DOCS = synced.concat(BASE_DOCS.filter(function(d){ return !seen[d.id]; }));
+  }
+
+  var docList = document.getElementById('docList'), docsCount = document.getElementById('docsCount');
+  var curCat = 'all', curKw = '';
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function renderDocs(){
+    var list = DOCS.filter(function(d){
+      var catOk = curCat==='all' || d.cat===curCat;
+      var hay = (d.title+' '+d.summary+' '+d.body+' '+(d.keywords?d.keywords.join(' '):'')).toLowerCase();
+      var kwOk = !curKw || hay.indexOf(curKw.toLowerCase())>=0;
+      return catOk && kwOk;
+    });
+    var hubCount = list.filter(function(d){ return d.fromHub; }).length;
+    docsCount.textContent = '共 ' + list.length + ' 篇' +
+      (hubCount ? '（含官方公开知识库同步 ' + hubCount + ' 篇）' : '') +
+      (curCat!=='all' ? ' · '+({new:'新手 3 分钟上手',pro:'进阶功能与扩展',fix:'常见排障百科',blog:'产品更新日志'}[curCat]) : '');
+    document.getElementById('docEmpty').style.display = list.length? 'none':'block';
+    docList.innerHTML = list.map(function(d){
+      var metaExtra = (d.fromHub ? '<span class="doc-sync-pill">官方知识库</span>' : '') +
+        (d.updated_at ? '<span class="doc-date">更新于 '+esc(d.updated_at)+'</span>' : '');
+      var tagsHtml = (d.keywords && d.keywords.length)
+        ? '<div class="doc-tags">'+d.keywords.slice(0,5).map(function(k){ return '<span class="doc-tag">#'+esc(k)+'</span>'; }).join('')+'</div>'
+        : '';
+      return '<article class="doc-item" data-cat="'+d.cat+'" id="doc-'+d.id+'">'+
+        '<div class="doc-head" data-doc-toggle="'+d.id+'">'+
+          '<div class="doc-ico">'+d.ico+'</div>'+
+          '<div class="doc-meta"><div class="doc-meta-row"><span class="doc-cat">'+esc(d.catName)+'</span>'+metaExtra+'</div><h3>'+esc(d.title)+'</h3><p>'+esc(d.summary)+'</p>'+tagsHtml+'</div>'+
+          '<div class="doc-arrow">›</div>'+
+        '</div>'+
+        '<div class="doc-body"><div class="doc-article">'+d.body+'</div>'+
+          '<div class="doc-interact">'+
+            '<div class="vote-box"><div class="vq">这篇指南解决您的问题了吗？</div>'+
+              '<div class="vote-btns"><button type="button" class="vote-btn" data-vote="yes" data-doc="'+d.id+'">👍 已解决</button><button type="button" class="vote-btn" data-vote="no" data-doc="'+d.id+'">🙋 还有疑问或有新需求</button></div>'+
+              '<div class="vote-done" id="vote-done-'+d.id+'">感谢反馈！还有问题的话，直接在下面提交，我们会尽快跟进。</div>'+
+            '</div>'+
+            '<form class="doc-help-form" data-help-doc="'+d.id+'">'+
+              '<div class="form-grid">'+
+                '<div class="form-field full"><label>你的问题或新想法 <span class="req">*</span></label><textarea name="detail" placeholder="看完文档没解决？或想要新功能？写在这里…" required></textarea></div>'+
+                '<div class="form-field"><label>称呼</label><input type="text" name="contact_name" placeholder="怎么称呼你"></div>'+
+                '<div class="form-field"><label>联系方式（微信 / 手机 / 邮箱）</label><input type="text" name="contact_main" placeholder="便于我们回复"></div>'+
+              '</div>'+
+              '<div class="form-submit"><button type="submit">提交求助 / 许愿</button><span class="form-status"></span></div>'+
+            '</form>'+
+          '</div>'+
+        '</div>'+
+      '</article>';
+    }).join('');
+    // 展开
+    docList.querySelectorAll('[data-doc-toggle]').forEach(function(h){
+      h.addEventListener('click', function(){ document.getElementById('doc-'+h.getAttribute('data-doc-toggle')).classList.toggle('open'); });
+    });
+    // 投票
+    docList.querySelectorAll('.vote-btn').forEach(function(b){
+      b.addEventListener('click', function(){
+        var group = b.parentElement;
+        group.querySelectorAll('.vote-btn').forEach(function(x){ x.classList.remove('voted'); });
+        b.classList.add('voted');
+        document.getElementById('vote-done-'+b.getAttribute('data-doc')).style.display='block';
+      });
+    });
+    // 文末表单
+    docList.querySelectorAll('.doc-help-form').forEach(function(f){
+      f.addEventListener('submit', function(e){
+        e.preventDefault();
+        var fd = new FormData(f), st = f.querySelector('.form-status');
+        var d = DOCS.filter(function(x){return x.id===f.getAttribute('data-help-doc');})[0];
+        var mEl=document.getElementById('fModel'), vEl=document.getElementById('fVer');
+        submitFeedback({ftype: fd.get('detail').indexOf('需求')>=0?'新功能或插件需求':'使用问题求助', title:'[文章求助] '+(d?d.title:''), detail:fd.get('detail'), contact_name:fd.get('contact_name'), contact_main:fd.get('contact_main'), device_model:mEl?mEl.value:'', firmware_ver:vEl?vEl.value:'', article_ref:f.getAttribute('data-help-doc')}, st, f);
+      });
+    });
+  }
+  function openDoc(id){
+    var el = document.getElementById('doc-'+id);
+    if(el){ el.classList.add('open'); setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); },80); }
+    else { curKw=''; curCat='all'; document.getElementById('docSearch').value=''; document.querySelectorAll('#docCats .cat-tab').forEach(function(b){b.classList.toggle('active',b.dataset.cat==='all');}); renderDocs(); var el2=document.getElementById('doc-'+id); if(el2){el2.classList.add('open'); setTimeout(function(){el2.scrollIntoView({behavior:'smooth',block:'start'});},80);} }
+  }
+  window.openDoc = openDoc;
+  document.getElementById('docSearch').addEventListener('input', function(e){ curKw=e.target.value.trim(); renderDocs(); });
+  document.getElementById('docCats').addEventListener('click', function(e){
+    var b=e.target.closest('.cat-tab'); if(!b) return;
+    document.querySelectorAll('#docCats .cat-tab').forEach(function(x){x.classList.remove('active');}); b.classList.add('active'); curCat=b.dataset.cat; renderDocs();
+  });
+  document.querySelectorAll('[data-doc-open]').forEach(function(el){ el.addEventListener('click', function(e){ e.preventDefault(); switchView('docs'); setTimeout(function(){openDoc(el.getAttribute('data-doc-open'));},120); }); });
+
+  /* ================= 更新日志渲染（Changelog） ================= */
+  function renderChangelog(clData){
+    var listEl = document.getElementById('changelogList');
+    var barEl = document.getElementById('changelogSyncBar');
+    if (!listEl) return;
+    var entries = (clData && Array.isArray(clData.entries)) ? clData.entries : [];
+    if (barEl) {
+      var dateStr = clData && clData.generated_at ? String(clData.generated_at).slice(0, 10) : '';
+      barEl.innerHTML = '<i></i><span>已同步 ' + entries.length + ' 条版本记录' + (dateStr ? ' · ' + esc(dateStr) : '') + '</span>';
+    }
+    if (!entries.length) {
+      listEl.innerHTML = '<div class="cl-card"><p style="font-size:13.5px;color:var(--txt-3)">暂无公开更新日志记录。</p></div>';
+      return;
+    }
+    listEl.innerHTML = entries.map(function(entry){
+      var statusLabel = entry.date ? entry.date : (entry.status || '开发中');
+      var metaHtml = entry.meta ? '<div class="cl-meta">'+esc(entry.meta)+'</div>' : '';
+      var itemsHtml = (entry.items || []).map(function(it){
+        var tagCls = /规划/.test(it.tag) ? ' plan' : (/修复|优化/.test(it.tag) ? ' fix' : '');
+        return '<li><span class="cl-tag'+tagCls+'">'+esc(it.tag)+'</span><span>'+esc(it.text)+'</span></li>';
+      }).join('');
+      return '<div class="cl-card">'+
+        '<div class="cl-card-top"><span class="cl-ver">'+esc(entry.version)+'</span><span class="cl-status">'+esc(statusLabel)+'</span></div>'+
+        metaHtml +
+        '<ul class="cl-items">'+itemsHtml+'</ul>'+
+      '</div>';
+    }).join('');
+  }
+
+  /* ================= 官方纯白应用市场渲染（Apps） ================= */
+  var APPS_DATA = { plugins: [], categories: [], updated_at: '', homepage: 'https://github.com/getcairnos/apps' };
+  var curAppCat = 'all', curAppKw = '';
+  function initAppsCats(){
+    var wrap = document.getElementById('appCats');
+    if (!wrap) return;
+    var cats = APPS_DATA.categories || [];
+    wrap.innerHTML = '<button class="cat-tab active" data-app-cat="all">全部插件 ('+APPS_DATA.plugins.length+')</button>' +
+      cats.map(function(c){
+        return '<button class="cat-tab" data-app-cat="'+esc(c.id)+'">'+esc(c.label)+' ('+c.count+')</button>';
+      }).join('');
+  }
+  function renderApps(){
+    var grid = document.getElementById('appsGrid');
+    var countEl = document.getElementById('appsCount');
+    var emptyEl = document.getElementById('appsEmpty');
+    if (!grid) return;
+    var list = (APPS_DATA.plugins || []).filter(function(p){
+      var catOk = curAppCat === 'all' || p.category === curAppCat;
+      var hay = (p.name + ' ' + p.id + ' ' + p.description + ' ' + p.category_label).toLowerCase();
+      var kwOk = !curAppKw || hay.indexOf(curAppKw.toLowerCase()) >= 0;
+      return catOk && kwOk;
+    });
+    if (countEl) {
+      var upd = APPS_DATA.updated_at ? String(APPS_DATA.updated_at).slice(0, 10) : '';
+      countEl.textContent = '共 ' + list.length + ' 款官方纯白插件' + (upd ? ' · 源更新于 ' + upd : '');
+    }
+    if (emptyEl) emptyEl.style.display = list.length ? 'none' : 'block';
+    grid.innerHTML = list.map(function(p){
+      var shaShort = p.sha256 ? p.sha256.slice(0, 12) + '…' : '-';
+      return '<article class="app-card">'+
+        '<div class="app-top">'+
+          '<span class="app-cat" data-app-cat="'+esc(p.category)+'">'+esc(p.category_label)+'</span>'+
+          '<span class="app-ver">v'+esc(p.version)+' · '+esc(p.arch)+'</span>'+
+        '</div>'+
+        '<h4>'+esc(p.name)+'</h4>'+
+        '<div class="app-id">'+esc(p.id)+'</div>'+
+        '<p class="app-desc">'+esc(p.description)+'</p>'+
+        '<div class="app-specs">'+
+          '<div><span>包体积 / 协议</span><b>'+esc(p.size_human)+' · '+esc(p.license)+'</b></div>'+
+          '<div><span>最低系统</span><b>CairnOS '+esc(p.min_cairnos_version)+'+</b></div>'+
+          '<div><span>SHA-256</span><button type="button" class="app-sha-btn" data-app-sha="'+esc(p.sha256)+'" title="点击复制完整 SHA-256">'+esc(shaShort)+' ⧉</button></div>'+
+        '</div>'+
+        '<div class="app-actions">'+
+          '<a class="dl-btn primary" href="'+esc(p.download_url)+'" target="_blank" rel="noopener noreferrer">下载离线包</a>'+
+          '<button class="dl-btn" type="button" data-app-guide="kb-004-install-ai-service">安装指南</button>'+
+        '</div>'+
+      '</article>';
+    }).join('');
+    grid.querySelectorAll('[data-app-sha]').forEach(function(btn){
+      btn.addEventListener('click', function(){ copyText(btn.getAttribute('data-app-sha'), btn, '已复制 ✓'); });
+    });
+    grid.querySelectorAll('[data-app-guide]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var docId = btn.getAttribute('data-app-guide');
+        switchView('docs');
+        setTimeout(function(){ openDoc(docId); }, 120);
+      });
+    });
+  }
+  var appSearchEl = document.getElementById('appSearch');
+  if (appSearchEl) appSearchEl.addEventListener('input', function(e){ curAppKw = e.target.value.trim(); renderApps(); });
+  var appCatsEl = document.getElementById('appCats');
+  if (appCatsEl) appCatsEl.addEventListener('click', function(e){
+    var b = e.target.closest('.cat-tab'); if (!b) return;
+    appCatsEl.querySelectorAll('.cat-tab').forEach(function(x){ x.classList.remove('active'); });
+    b.classList.add('active'); curAppCat = b.getAttribute('data-app-cat') || 'all'; renderApps();
+  });
+
+  function applyHubData(bundle){
+    if (!bundle) return;
+    if (bundle.docs) mergeSyncedDocs(bundle.docs);
+    renderDocs();
+    if (bundle.changelog) renderChangelog(bundle.changelog);
+    if (bundle.apps) {
+      APPS_DATA = bundle.apps;
+      var repoLink = document.getElementById('appsRepoLink');
+      if (repoLink && APPS_DATA.homepage) repoLink.href = APPS_DATA.homepage;
+      initAppsCats();
+      renderApps();
+    }
+  }
+
+  if (window.CAIRN_HUB_DATA) {
+    applyHubData(window.CAIRN_HUB_DATA);
+  } else {
+    renderDocs();
+    Promise.all([
+      fetch('data/docs.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
+      fetch('data/changelog.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
+      fetch('data/apps.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+    ]).then(function(res){
+      applyHubData({ docs: res[0], changelog: res[1], apps: res[2] });
+    });
+  }
+
+  /* ================= 提交反馈（真实写入云数据库） ================= */
+  // 联系方式统一解析：@ → 邮箱；电话 → 手机；其余一律兜底微信，绝不丢弃
+  function parseContact(raw){
+    var v = String(raw==null?'':raw).trim();
+    if(!v) return {contact_wechat:'',contact_phone:'',contact_email:''};
+    if(v.indexOf('@') >= 0) return {contact_wechat:'',contact_phone:'',contact_email:v};
+    if(/^\+?\d[\d\s-]{6,}$/.test(v)) return {contact_wechat:'',contact_phone:v,contact_email:''};
+    return {contact_wechat:v,contact_phone:'',contact_email:''};
+  }
+  function submitFeedback(payload, statusEl, form){
+    if(statusEl){ statusEl.className='form-status'; statusEl.textContent='提交中…'; }
+    var btn = form ? form.querySelector('button[type=submit]') : null;
+    if(btn) btn.disabled = true;
+    var parsed = parseContact(payload.contact_main);
+    var mEl = document.getElementById('fModel'), vEl = document.getElementById('fVer');
+    var row = {
+      ftype: payload.ftype||'使用问题求助',
+      title: payload.title||'',
+      detail: payload.detail||'',
+      contact_name: payload.contact_name||'',
+      contact_wechat: payload.contact_wechat || parsed.contact_wechat,
+      contact_phone: payload.contact_phone || parsed.contact_phone,
+      contact_email: payload.contact_email || parsed.contact_email,
+      device_model: payload.device_model || (mEl?mEl.value:'') || '',
+      firmware_ver: payload.firmware_ver || (vEl?vEl.value:'') || '',
+      source_page: payload.source_page||VIEWS.find(function(v){return document.getElementById('view-'+v) && document.getElementById('view-'+v).classList.contains('active');})||'',
+      article_ref: payload.article_ref||'',
+      status:'new'
+    };
+    function fail(msg){ if(statusEl){ statusEl.className='form-status err'; statusEl.textContent=msg; } if(btn) btn.disabled=false; }
+    function ok(){ if(statusEl){ statusEl.className='form-status ok'; statusEl.textContent='已提交，感谢反馈！'; } if(form) form.reset(); if(btn) btn.disabled=false; }
+    if(!CLOUD_OK){ fail('提交服务暂不可用，请稍后重试或通过微信客服反馈。'); return; }
+    // 仅 INSERT：RLS 已禁止匿名 SELECT，不能再链式 .select()
+    cloud.database.from('site_feedback').insert(row).then(function(res){
+      if(res && res.error){ fail('提交失败：'+ (res.error.message||'请稍后重试')); return; }
+      ok();
+      notifyWebhook(row);
+    }).catch(function(){ fail('提交失败，请稍后重试或通过微信客服反馈。'); });
+  }
+  // Webhook 提醒：由服务端 /api/notify 读取 WEBHOOK_URL 推送，前端不接触任何地址
+  function notifyWebhook(row){
+    try{
+      fetch('/api/notify',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          type:row.ftype, title:row.title, detail:row.detail,
+          name:row.contact_name,
+          contact:row.contact_wechat||row.contact_phone||row.contact_email||'',
+          device:row.device_model, ver:row.firmware_ver,
+          source:row.source_page, article:row.article_ref
+        }),
+        keepalive:true
+      }).catch(function(){});
+    }catch(e){}
+  }
+  window.submitFeedback = submitFeedback;
+
+  // 反馈门户主表单
+  var fbForm = document.getElementById('fbForm');
+  if(fbForm){
+    fbForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var fd = new FormData(fbForm), st=document.getElementById('fbStatus');
+      var payload = {
+        ftype: fd.get('ftype'), title: fd.get('title'), detail: fd.get('detail'),
+        contact_name: fd.get('contact_name'), contact_main: fd.get('contact_main')||'',
+        device_model: fd.get('device_model')||'', firmware_ver: fd.get('firmware_ver')||'',
+        source_page:'feedback'
+      };
+      submitFeedback(payload, st, fbForm);
+    });
+  }
+  // 下载页许愿单 / 类型预选
+  document.querySelectorAll('[data-feedback-type]').forEach(function(el){ el.addEventListener('click', function(e){ e.preventDefault(); var t=el.getAttribute('data-feedback-type'); switchView('feedback'); setTimeout(function(){ var s=document.querySelector('#fbForm select[name=ftype]'); if(s) s.value=t; },100); }); });
+
+  // 咨询弹窗留资表单 → 云数据库
+  var leadForm = document.getElementById('leadForm');
+  if(leadForm){
+    leadForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var fd=new FormData(leadForm), st=document.getElementById('leadStatus');
+      submitFeedback({ftype:'商务采购咨询', title:'[咨询] '+(fd.get('scale')||'商务咨询'), detail:fd.get('detail')||'', contact_name:fd.get('name'), contact_wechat:fd.get('wechat'), device_model:fd.get('model')||'', firmware_ver:fd.get('ver')||'', source_page:'contact-modal'}, st, leadForm);
+    });
+  }
+  // 下载按钮提示
+  document.querySelectorAll('[data-dl]').forEach(function(b){
+    var originalText = b.textContent;
+    b.addEventListener('click', function(){
+      var n = b.getAttribute('data-dl')||'官方扩展';
+      var key = b.getAttribute('data-dl-key')||'';
+      var url = DOWNLOAD_LINKS[key]||'';
+      b.textContent = originalText;
+      if(url){
+        var a = document.createElement('a');
+        a.href = url; a.rel = 'noopener';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        return;
+      }
+      switchView('feedback');
+      setTimeout(function(){
+        var t = document.querySelector('#fbForm input[name=title]');
+        if(t){ t.value = '领取：'+n; t.scrollIntoView({behavior:'smooth',block:'center'}); }
+        var sel = document.querySelector('#fbForm select[name=ftype]');
+        if(sel) sel.value = '新功能或插件需求';
+      }, 120);
+    });
+  });
+
+
+})();
+</script>
+</body>
+</html>

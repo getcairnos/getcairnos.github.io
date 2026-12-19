@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+  <linearGradient id="cover-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A0E1C"/><stop offset="1" stop-color="#111d2e"/></linearGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#cover-bg)"/>
+<defs>
+  <linearGradient id="cover-g" gradientUnits="userSpaceOnUse" x1="89.2" y1="0" x2="148.8" y2="0">
+    <stop offset="0" stop-color="#35E3D6"/>
+    <stop offset="1" stop-color="#3B82FF"/>
+  </linearGradient>
+  <radialGradient id="cover-g-halo" gradientUnits="userSpaceOnUse" cx="119.0" cy="119.0" r="41.0">
+    <stop offset="0" stop-color="#35E3D6" stop-opacity="0.34"/>
+    <stop offset="0.55" stop-color="#3B82FF" stop-opacity="0.13"/>
+    <stop offset="1" stop-color="#3B82FF" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<circle cx="119.0" cy="119.0" r="41.0" fill="url(#cover-g-halo)"/>
+<g stroke="url(#cover-g)">
+  <path d="M 114.8 90.0 A 8.3 8.3 0 0 1 123.2 90.0 L 142.0 100.9 A 8.3 8.3 0 0 1 146.2 108.1 L 146.2 129.9 A 8.3 8.3 0 0 1 142.0 137.1 L 123.2 148.0 A 8.3 8.3 0 0 1 114.8 148.0 L 96.0 137.1 A 8.3 8.3 0 0 1 91.8 129.9 L 91.8 108.1 A 8.3 8.3 0 0 1 96.0 100.9 Z" fill="none" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M 105.2 103.3 L 114.7 107.5 L 114.7 120.9 L 105.2 125.1 Z" fill="none" stroke-width="2.9" stroke-linejoin="round"/>
+  <path d="M 132.8 103.3 L 123.3 107.5 L 123.3 120.9 L 132.8 125.1 Z" fill="none" stroke-width="2.9" stroke-linejoin="round"/>
+</g>
+<g>
+  <circle cx="118.5" cy="110.0" r="1.0" fill="url(#cover-g)"/>
+  <circle cx="118.5" cy="113.1" r="1.2" fill="url(#cover-g)"/>
+  <circle cx="117.8" cy="116.1" r="1.5" fill="url(#cover-g)"/>
+  <circle cx="120.2" cy="119.2" r="1.7" fill="url(#cover-g)"/>
+  <circle cx="118.4" cy="122.2" r="2.0" fill="url(#cover-g)"/>
+  <circle cx="119.2" cy="130.8" r="1.7" fill="url(#cover-g)"/>
+  <circle cx="118.8" cy="133.8" r="1.4" fill="url(#cover-g)"/>
+  <circle cx="119.2" cy="137.9" r="1.2" fill="url(#cover-g)"/>
+  <circle cx="114.6" cy="129.1" r="1.7" fill="url(#cover-g)"/>
+  <circle cx="112.0" cy="131.1" r="1.4" fill="url(#cover-g)"/>
+  <circle cx="108.5" cy="133.6" r="1.2" fill="url(#cover-g)"/>
+  <circle cx="123.4" cy="129.5" r="1.7" fill="url(#cover-g)"/>
+  <circle cx="126.0" cy="131.4" r="1.4" fill="url(#cover-g)"/>
+  <circle cx="129.8" cy="133.5" r="1.2" fill="url(#cover-g)"/>
+</g>
+<g>
+  <circle cx="120.2" cy="119.2" r="0.8" fill="#FFFFFF"/>
+  <circle cx="118.4" cy="122.2" r="0.9" fill="#FFFFFF"/>
+  <circle cx="119.2" cy="130.8" r="0.8" fill="#FFFFFF"/>
+  <circle cx="114.6" cy="129.1" r="0.8" fill="#FFFFFF"/>
+  <circle cx="123.4" cy="129.5" r="0.8" fill="#FFFFFF"/>
+</g>
+<circle cx="119.0" cy="126.4" r="2.4" fill="#F2F6FF"/>
+<text x="170" y="132" fill="#F2F6FF" font-family="sans-serif" font-size="44" font-weight="bold">成蹊（Cairn）</text>
+<text x="80" y="300" fill="#F2F6FF" font-family="sans-serif" font-size="66" font-weight="bold">专为 AI 打造的<tspan fill="#35E3D6">智能路由系统</tspan></text>
+<text x="80" y="380" fill="#9aa8bb" font-family="sans-serif" font-size="32">企业级多设备网络分流 · 终端隔离 · AI 智能运维网关</text>
+<text x="80" y="440" fill="#35E3D6" font-family="sans-serif" font-size="28">1对1出口绑定 · 零泄漏核验 · AI费用精算 · MCP助手运维</text>
+<line x1="80" y1="520" x2="1120" y2="520" stroke="#1e2836" stroke-width="2"/>
+<text x="80" y="570" fill="#7D8CA8" font-family="sans-serif" font-size="24">可视化 WebUI 白盒托管 · 为多终端办公与研发团队打造</text>
+</svg>

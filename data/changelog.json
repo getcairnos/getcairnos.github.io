@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "visibility_filter": "public",
+  "generated_at": "2026-12-19T06:46:13.092Z",
+  "count": 1,
+  "entries": [
+    {
+      "version": "Unreleased",
+      "date": "",
+      "status": "开发中",
+      "meta": "",
+      "items": [
+        {
+          "tag": "新增",
+          "group": "新增",
+          "text": "启动「成蹊（Cairn）」一源三用结构化帮助知识库与端侧离线自救切片建设。"
+        },
+        {
+          "tag": "规划",
+          "group": "规划",
+          "text": "一键脱敏诊断码与机房在线 AI 客服联动能力。"
+        }
+      ]
+    }
+  ]
+}
