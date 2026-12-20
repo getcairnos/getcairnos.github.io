@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "visibility_filter": "public",
-  "generated_at": "2026-12-20T12:14:24.309Z",
-  "count": 9,
+  "generated_at": "2026-12-20T12:27:41.586Z",
+  "count": 10,
   "entries": [
     {
       "version": "Unreleased",
@@ -19,6 +19,29 @@
           "tag": "优化",
           "group": "优化",
           "text": "持续完善多机型（EasePi R1 / Cudy TR3600 v1 / Cudy TR3000 v1）双层签名 OTA 灰度发布与快速回滚体验。"
+        }
+      ]
+    },
+    {
+      "version": "Desktop v1.8.1",
+      "date": "2026-12-20",
+      "status": "released",
+      "meta": "适用通道：stable ｜ 适用产品：AI 电脑助手（CairnHelper · Windows x64）｜ 官方发布页：[getcairnos/desktop v1.8.1](https://github.com/getcairnos/desktop/releases/tag/v1.8.1)",
+      "items": [
+        {
+          "tag": "路由器漫游配置一键同步",
+          "group": "新增功能（Added）",
+          "text": "支持一键从已配对的成蹊 CairnOS 路由器同步最新漫游参数与加密通道配置，免去手工复制或重复配置。"
+        },
+        {
+          "tag": "离线/外出网络快速感知",
+          "group": "新增功能（Added）",
+          "text": "大幅缩短从办公局域网切换至外出网络时的状态探测耗时，更快触发随身 AI 护航衔接提示与自动恢复。"
+        },
+        {
+          "tag": "重复配对自动去重与在线升级支持",
+          "group": "体验优化（Improved）",
+          "text": "优化局域网设备配对流程并自动清理重复配对条目，避免状态列表冗余；`CairnHelper-Setup-v1.8.1-windows-amd64.exe`、`CairnHelper-v1.8.1-windows-amd64.zip`、`SHA256SUMS.txt` 与 `latest.json` 已同步发布至官方纯白仓库 `getcairnos/desktop`，支持旧版直接点击「检查更新」在线升级。"
         }
       ]
     },
