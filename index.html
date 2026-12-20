@@ -37,6 +37,17 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo/svg/gateway-favicon.svg">
 <link rel="alternate icon" type="image/png" href="assets/logo/png/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/logo/png/apple-touch-icon-180.png">
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('cairn-site-theme');
+    if(t !== 'light' && t !== 'dark') t = 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  }catch(e){
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+})();
+</script>
 <style>
 :root{
   --bg:#0a0e14;
@@ -52,6 +63,19 @@
   --amber:#f0a93c;
   --radius:14px;
   --maxw:1120px;
+}
+html[data-theme="light"]{
+  --bg:#f6f8fc;
+  --bg-2:#edf2f8;
+  --panel:#ffffff;
+  --line:#d8e1ee;
+  --line-2:#c0cde0;
+  --txt:#0f172a;
+  --txt-2:#475569;
+  --txt-3:#64748b;
+  --accent:#2563eb;
+  --accent-2:#059669;
+  --amber:#d97706;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{overflow-x:hidden;max-width:100vw}
@@ -410,7 +434,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;font-size:13px;color:var(
 .view{display:none}
 .view.active{display:block}
 .nav-links a.active{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:2px}
-.mobile-nav a.active{color:var(--accent)}
+.mobile-nav a.active:not(.m-nav-cta){color:var(--accent)}
 
 /* 产品首页 hero 双层 */
 .hero-lead{font-size:16.5px;color:var(--txt-2);max-width:620px;margin-top:16px;line-height:1.85}
@@ -650,28 +674,190 @@ footer{border-top:1px solid var(--line);padding:36px 0;font-size:13px;color:var(
 @media(max-width:1024px){.apps-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:680px){.apps-grid{grid-template-columns:1fr}}
 
+/* ============ 双主题切换 + 浅色模式全面适配 ============ */
+.nav-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.theme-toggle{
+  width:36px;height:36px;border-radius:8px;border:1px solid var(--line-2);
+  background:var(--panel);color:var(--txt-2);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;font-size:15px;
+  transition:border-color .15s,color .15s,background .15s;flex:0 0 auto;
+}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+html[data-theme="light"] nav{background:rgba(246,248,252,.9)}
+html[data-theme="light"] .mobile-nav{background:rgba(246,248,252,.98);box-shadow:0 14px 30px rgba(15,23,42,.12)}
+html[data-theme="light"] .stats{background:rgba(255,255,255,.9)}
+html[data-theme="light"] .device{background:linear-gradient(180deg,#ffffff,#f1f5f9);box-shadow:0 20px 60px rgba(15,23,42,.12)}
+html[data-theme="light"] .device .screen{background:#0f172a;color:#34d399;border-color:#1e293b}
+html[data-theme="light"] .device .screen .dim{color:#94a3b8}
+html[data-theme="light"] .device .screen .amber{color:#fbbf24}
+html[data-theme="light"] .device .screen .white{color:#f8fafc}
+html[data-theme="light"] .device .screen .term-line .k,
+html[data-theme="light"] .device .screen .term-sec{color:#94a3b8}
+html[data-theme="light"] .led{background:#cbd5e1}
+html[data-theme="light"] .scene{background:#f8fafc}
+html[data-theme="light"] .scene.active{background:rgba(37,99,235,.1)}
+html[data-theme="light"] .cmd code{background:#f1f5f9;color:#047857}
+html[data-theme="light"] .ui-shot{box-shadow:0 14px 36px rgba(15,23,42,.08)}
+html[data-theme="light"] .chat{box-shadow:0 14px 36px rgba(15,23,42,.08)}
+html[data-theme="light"] .modal-mask{background:rgba(15,23,42,.45)}
+html[data-theme="light"] .modal{box-shadow:0 24px 60px rgba(15,23,42,.2)}
+html[data-theme="light"] .qr-box{background:repeating-linear-gradient(45deg,#f8fafc,#f8fafc 6px,#eef2f7 6px,#eef2f7 12px)}
+html[data-theme="light"] .lead-form input,
+html[data-theme="light"] .lead-form textarea,
+html[data-theme="light"] .lead-form select{background:#f8fafc}
+html[data-theme="light"] .sha-code{background:#f1f5f9;color:#047857}
+html[data-theme="light"] .plan-card.hl{background:linear-gradient(180deg,rgba(37,99,235,.07),#ffffff)}
+html[data-theme="light"] .promise-card.primary{background:linear-gradient(135deg,rgba(5,150,105,.09),rgba(37,99,235,.06))}
+
+/* ============ 严选硬件 & 3 分钟刷机 & 四档授权转化页 ============ */
+.byoh-strip{margin-top:32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.byoh-pill{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.byoh-pill b{display:block;font-size:14px;color:var(--txt);margin-bottom:4px}
+.byoh-pill span{font-size:12.5px;color:var(--txt-2);line-height:1.6}
+
+.hw-grid{margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.hw-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px;display:flex;flex-direction:column;transition:border-color .18s ease,transform .18s ease;
+}
+.hw-card:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.hw-card.featured{border-color:rgba(61,139,253,.48);background:linear-gradient(180deg,rgba(61,139,253,.06),var(--panel))}
+.hw-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.hw-badge{font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(61,139,253,.13);color:var(--accent);border:1px solid rgba(61,139,253,.28)}
+.hw-badge.wired{background:rgba(34,211,165,.12);color:var(--accent-2);border-color:rgba(34,211,165,.28)}
+.hw-arch{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--txt-3)}
+.hw-card h3{font-size:21px;font-weight:700;margin-bottom:6px;color:var(--txt)}
+.hw-tagline{font-size:13.5px;color:var(--txt-2);margin-bottom:18px;line-height:1.7}
+.hw-specs{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;flex:1}
+.hw-specs div{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:12.8px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.hw-specs span{color:var(--txt-3);flex:0 0 88px}
+.hw-specs b{color:var(--txt-2);font-weight:500;text-align:right;word-break:break-word}
+.hw-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.hw-actions .dl-btn{flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+
+.flash-steps{margin-top:36px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.flash-step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column}
+.flash-step .f-num{font-family:ui-monospace,monospace;font-size:12px;font-weight:700;color:var(--accent);background:rgba(61,139,253,.12);border:1px solid rgba(61,139,253,.28);border-radius:999px;padding:3px 11px;align-self:flex-start;margin-bottom:12px}
+.flash-step h3{font-size:15.5px;font-weight:600;margin-bottom:8px;color:var(--txt)}
+.flash-step p{font-size:13px;color:var(--txt-2);line-height:1.7;flex:1}
+.flash-step .f-tip{margin-top:12px;font-size:12px;color:var(--accent-2);background:var(--bg-2);border-radius:8px;padding:8px 10px;border:1px solid var(--line)}
+
+.sha-box{margin-top:24px;background:var(--panel);border:1px solid var(--line-2);border-radius:var(--radius);padding:22px 24px}
+.sha-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sha-head h4{font-size:15.5px;font-weight:600;color:var(--txt)}
+.sha-head span{font-size:12px;color:var(--txt-3)}
+.sha-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sha-item{display:flex;flex-direction:column;gap:6px}
+.sha-item-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--txt-2)}
+.sha-code{
+  display:block;font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:11.5px;
+  color:var(--accent-2);background:#0b1017;border:1px solid var(--line);border-radius:8px;
+  padding:10px 12px;line-height:1.6;word-break:break-all;
+}
+.sha-copy{font-size:11px;color:var(--accent);border:1px solid rgba(61,139,253,.35);background:rgba(61,139,253,.08);border-radius:6px;padding:3px 9px;cursor:pointer;flex:0 0 auto}
+.sha-copy:hover{background:rgba(61,139,253,.18)}
+
+.safety-grid{margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.safety-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.safety-card b{display:block;font-size:14px;color:var(--txt);margin-bottom:6px}
+.safety-card p{font-size:12.5px;color:var(--txt-2);line-height:1.65}
+
+/* 核心承诺 + 四档授权 */
+.promise-grid{margin-top:32px;display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.promise-card{background:var(--panel);border:1px solid var(--line-2);border-radius:var(--radius);padding:24px 26px}
+.promise-card.primary{border-color:rgba(34,211,165,.45);background:linear-gradient(135deg,rgba(34,211,165,.09),rgba(61,139,253,.06))}
+.promise-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.8px;color:var(--accent-2);background:rgba(34,211,165,.12);border:1px solid rgba(34,211,165,.3);border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.promise-card h3{font-size:18px;font-weight:700;color:var(--txt);margin-bottom:8px;line-height:1.45}
+.promise-card p{font-size:13.5px;color:var(--txt-2);line-height:1.75}
+.promise-list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.promise-list div{font-size:13px;color:var(--txt-2);padding-left:18px;position:relative;line-height:1.65}
+.promise-list div::before{content:"✓";position:absolute;left:0;color:var(--accent-2);font-weight:700}
+
+.plan-grid{margin-top:36px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.plan-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 22px;display:flex;flex-direction:column;transition:border-color .18s ease,transform .18s ease;
+}
+.plan-card:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.plan-card.hl{border-color:rgba(61,139,253,.55);background:linear-gradient(180deg,rgba(61,139,253,.09),var(--panel))}
+.plan-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.plan-code{font-family:ui-monospace,monospace;font-size:11px;color:var(--accent);letter-spacing:1px;font-weight:700}
+.plan-pill{font-size:10.5px;padding:2px 8px;border-radius:999px;background:rgba(61,139,253,.14);color:var(--accent);font-weight:600}
+.plan-card h3{font-size:19px;font-weight:700;color:var(--txt);margin-bottom:4px}
+.plan-target{font-size:12.5px;color:var(--txt-3);margin-bottom:14px}
+.plan-price{font-size:21px;font-weight:700;color:var(--txt);line-height:1.3}
+.plan-price-sub{font-size:12px;color:var(--amber);margin-top:4px;margin-bottom:16px;min-height:18px}
+.plan-list{list-style:none;margin:0 0 18px;padding:0;flex:1;display:flex;flex-direction:column;gap:8px}
+.plan-list li{font-size:12.8px;color:var(--txt-2);padding-left:18px;position:relative;line-height:1.55}
+.plan-list li::before{content:"✓";position:absolute;left:0;color:var(--accent-2);font-weight:700}
+.plan-btn{
+  display:block;text-align:center;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:600;
+  border:1px solid var(--line-2);color:var(--txt);transition:all .15s;cursor:pointer;background:transparent;
+}
+.plan-btn:hover{border-color:var(--accent);color:var(--accent)}
+.plan-card.hl .plan-btn{background:var(--accent);border-color:var(--accent);color:#fff}
+.plan-card.hl .plan-btn:hover{background:#2f7ae8;color:#fff}
+
+.matrix-wrap{margin-top:36px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+table.matrix{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:13px}
+table.matrix th,table.matrix td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle;word-break:break-word}
+table.matrix thead th{background:var(--bg-2);font-weight:600;color:var(--txt);font-size:13.5px}
+table.matrix tbody tr:last-child td{border-bottom:none}
+table.matrix th.hl-col{color:var(--accent);background:rgba(61,139,253,.09)}
+table.matrix td.hl-col{background:rgba(61,139,253,.045)}
+table.matrix td:first-child{color:var(--txt);font-weight:500}
+table.matrix td .yes{color:var(--accent-2);font-weight:600}
+table.matrix td .no{color:var(--txt-3)}
+.pricing-footnote{margin-top:16px;font-size:12.5px;color:var(--txt-3);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* 首页轻资产硬件与授权导引带 */
+.home-byoh-band{margin-top:40px;border:1px solid rgba(61,139,253,.35);background:linear-gradient(135deg,rgba(61,139,253,.08),rgba(34,211,165,.06));border-radius:var(--radius);padding:26px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.home-byoh-band h3{font-size:19px;font-weight:700;color:var(--txt);margin-bottom:6px}
+.home-byoh-band p{font-size:13.5px;color:var(--txt-2);max-width:680px;line-height:1.7}
+.home-byoh-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+@media(max-width:1080px){
+  .plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flash-steps,.byoh-strip,.safety-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  .hw-grid,.promise-grid,.sha-grid{grid-template-columns:1fr}
+  .matrix-wrap{overflow-x:auto}
+  table.matrix{min-width:640px}
+}
+@media(max-width:560px){
+  .plan-grid,.flash-steps,.byoh-strip,.safety-grid{grid-template-columns:1fr}
+  .home-byoh-band{padding:20px}
+}
+
 </style>
+</head>
 <body>
 <nav>
   <div class="nav-in">
     <a class="logo" href="#" data-view="home"><img class="mark" src="assets/logo/svg/gateway-mark.svg" alt="成蹊 CairnOS" width="30"><span>成蹊</span><small>OS</small></a>
     <div class="nav-links" id="navLinks">
       <a href="#home" data-view="home" class="active">产品首页</a>
+      <a href="#pricing" data-view="pricing">硬件与授权</a>
       <a href="#product" data-view="product">核心技术与方案</a>
       <a href="#docs" data-view="docs">使用指南与博客</a>
       <a href="#download" data-view="download">软件与扩展下载</a>
       <a href="#feedback" data-view="feedback">需求与反馈</a>
     </div>
-    <a class="nav-cta" href="#feedback" data-view="feedback">立即体验 / 咨询选购</a>
-    <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false">☰</button>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换浅色或深色主题" title="切换深浅主题">☀</button>
+      <a class="nav-cta" href="#pricing" data-view="pricing">严选硬件 / 授权方案</a>
+      <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false">☰</button>
+    </div>
   </div>
   <div class="mobile-nav" id="mobileNav">
     <a href="#home" data-view="home">产品首页</a>
+    <a href="#pricing" data-view="pricing">硬件与授权</a>
     <a href="#product" data-view="product">核心技术与方案</a>
     <a href="#docs" data-view="docs">使用指南与博客</a>
     <a href="#download" data-view="download">软件与扩展下载</a>
     <a href="#feedback" data-view="feedback">需求与反馈</a>
-    <a href="#feedback" data-view="feedback" class="m-nav-cta">立即体验 / 咨询选购 →</a>
+    <a href="#pricing" data-view="pricing" class="m-nav-cta">严选硬件 & 四档授权 →</a>
   </div>
 </nav>
 
@@ -690,10 +876,10 @@ footer{border-top:1px solid var(--line);padding:36px 0;font-size:13px;color:var(
         <span class="tier-chip"><b>03</b> 微内核扩展 · 想要就能长出来</span>
       </div>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#feedback" data-view="feedback" style="cursor:pointer">获取方案与报价</a>
-        <a class="btn btn-ghost" href="#docs" data-view="docs" data-doc-open="g1" style="cursor:pointer">3 分钟上手指南</a>
+        <a class="btn btn-primary" href="#hardware" data-view="pricing" data-anchor="hardwareSection" style="cursor:pointer">严选硬件与 3 分钟刷机</a>
+        <a class="btn btn-ghost" href="#pricing" data-view="pricing" data-anchor="pricingSection" style="cursor:pointer">查看四档软件授权</a>
       </div>
-      <p class="hero-note">出厂纯净形态 · WebUI 可视化管理 · 支持 MCP 标准协议 · 7×24 小时稳定运行</p>
+      <p class="hero-note">自购严选通用硬件 · 7 天全功能联网体验 · 基础底座永久免费、绝不变砖 · 本地化零云端留存</p>
     </div>
 
     <div class="device">
@@ -851,9 +1037,376 @@ footer{border-top:1px solid var(--line);padding:36px 0;font-size:13px;color:var(
         <div class="ui-cap">变更回执 · 每一次操作可追溯，改错支持快照撤回</div>
       </div>
     </div>
+    <div class="home-byoh-band">
+      <div>
+        <h3>自购严选硬件，3 分钟刷新为成蹊 CairnOS</h3>
+        <p>支持 <b>Cudy TR3600 v1</b>（双频 Wi-Fi 7 无线款）与 <b>LinkEase EasePi R1</b>（团队有线中枢款）。原厂硬件质保、不锁 Bootloader；基础网络底座永久免费可用，授权到期绝不变砖，支持联网领取 7 天全功能体验。</p>
+      </div>
+      <div class="home-byoh-actions">
+        <a class="btn btn-primary" href="#hardware" data-view="pricing" data-anchor="hardwareSection">看严选硬件与刷机步骤</a>
+        <a class="btn btn-ghost" href="#pricing" data-view="pricing" data-anchor="pricingSection">对比四档授权权益</a>
+      </div>
+    </div>
   </div>
 </section>
 </div><!-- /view-home -->
+
+<!-- ============ 视图1.5：严选认证硬件、3 分钟刷机与四档软件授权 ============ -->
+<div class="view" id="view-pricing">
+<section id="hardwareSection" style="background:var(--bg-2);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <span class="sec-tag">CERTIFIED HARDWARE · BYOH</span>
+    <h2>严选认证硬件 &amp; 3 分钟极简刷机指南</h2>
+    <p class="sec-sub">告别昂贵封闭的专有硬件与溢价捆绑。在主流电商平台自购高性价比通用硬件，享受原厂质保、不锁 Bootloader，按指引几分钟即可刷新为深度调优的成蹊 CairnOS 系统。</p>
+
+    <div class="byoh-strip">
+      <div class="byoh-pill">
+        <b>自购通用硬件 · 电商常年有货</b>
+        <span>无需等待专有硬件排期与加价，主流电商直接下单，硬件成本透明可控。</span>
+      </div>
+      <div class="byoh-pill">
+        <b>原厂质保 · 不锁 Bootloader</b>
+        <span>硬件质保归原厂/电商平台，系统分区开放，随时可无痛退回原厂固件。</span>
+      </div>
+      <div class="byoh-pill">
+        <b>严选白名单 · 深度底层调优</b>
+        <span>官方聚焦 2 款稳定易购机型做实机联调、驱动优化与长期 OTA 升级护航。</span>
+      </div>
+      <div class="byoh-pill">
+        <b>不想动手？支持渠道代刷预装</b>
+        <span>企业客户可通过合作渠道商直接采购预装成蹊系统的整机，通电即激活。</span>
+      </div>
+    </div>
+
+    <div class="hw-grid">
+      <article class="hw-card featured">
+        <div class="hw-top">
+          <span class="hw-badge">便携 / 双频 Wi-Fi 7 无线款 · 推荐</span>
+          <span class="hw-arch">ARM64 · MT7987B</span>
+        </div>
+        <h3>Cudy TR3600 v1</h3>
+        <p class="hw-tagline">双 2.5G 网口 + 双频 Wi-Fi 7，兼顾桌面/出差便携与无线办公，原生 A/B 双系统槽位防变砖，个人开发者与中小团队首选。</p>
+        <div class="hw-specs">
+          <div><span>认证硬件版本</span><b>HW: TR3600 V1.0（核对机身底部铭牌）</b></div>
+          <div><span>处理器与存储</span><b>MediaTek MT7987B 双核 2.0GHz · 512MB DDR4 / 256MB NAND</b></div>
+          <div><span>接口与无线</span><b>2.5G WAN + 2.5G LAN + 多千兆口 · BE3600 双频 Wi-Fi 7</b></div>
+          <div><span>防变砖架构</span><b>原生 A/B 双槽位自动回退 + 60 秒 OTA 上线自检</b></div>
+          <div><span>默认无线态</span><b>2.4G: OpenWrt / 5G: OpenWrt-5G / 默认密码: 12345678</b></div>
+          <div><span>适用场景</span><b>独立开发者、重度 AI 个人、无线 + 有线混合办公团队</b></div>
+        </div>
+        <div class="hw-actions">
+          <a class="dl-btn primary" href="#flash-guide" data-view="pricing" data-anchor="flashGuideSection">3 分钟刷机步骤 ↓</a>
+          <a class="dl-btn" href="https://github.com/getcairnos/router/blob/main/docs/guides/cudy-tr3600-flash/README.md" target="_blank" rel="noopener noreferrer">完整实机图文 ↗</a>
+          <a class="dl-btn" href="https://github.com/getcairnos/router/releases" target="_blank" rel="noopener noreferrer">固件 Releases ↗</a>
+        </div>
+      </article>
+
+      <article class="hw-card">
+        <div class="hw-top">
+          <span class="hw-badge wired">团队有线中枢款 · 纯有线架构</span>
+          <span class="hw-arch">ARM64 · 7×24 常驻</span>
+        </div>
+        <h3>LinkEase EasePi R1</h3>
+        <p class="hw-tagline">纯有线金属被动散热，无无线射频干扰，后台按硬件能力自动隐藏 Wi-Fi 菜单，专为多终端办公主路由与团队旁路中枢打造。</p>
+        <div class="hw-specs">
+          <div><span>认证硬件版本</span><b>LinkEase EasePi R1（ARM64 纯有线版）</b></div>
+          <div><span>硬件形态</span><b>纯有线无 Wi-Fi 射频干扰 · 金属被动散热静音常驻</b></div>
+          <div><span>界面自适应</span><b>自动识别硬件能力，WebUI 隐藏无线菜单，专注有线网关治理</b></div>
+          <div><span>防变砖架构</span><b>独立看门狗 60 秒自检回滚 + 连续 3 次异常进安全模式</b></div>
+          <div><span>扩展与存储</span><b>大容量持久化存储空间，轻松承载多款纯白官方插件</b></div>
+          <div><span>适用场景</span><b>跨境出海工作室、AI 研发团队、多业务分组有线集中管控</b></div>
+        </div>
+        <div class="hw-actions">
+          <a class="dl-btn primary" href="#flash-guide" data-view="pricing" data-anchor="flashGuideSection">查看部署步骤 ↓</a>
+          <a class="dl-btn" href="https://github.com/getcairnos/router/blob/main/docs/QUICK_START.md" target="_blank" rel="noopener noreferrer">快速上手指南 ↗</a>
+          <a class="dl-btn" href="https://github.com/getcairnos/router/releases" target="_blank" rel="noopener noreferrer">固件 Releases ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="flashGuideSection">
+  <div class="wrap">
+    <span class="sec-tag">3-MINUTE FLASH GUIDE</span>
+    <h2>3 分钟极简刷机流程 &amp; 防变砖保障</h2>
+    <p class="sec-sub">全程推荐使用网线将电脑直连路由器 LAN 口（设为自动获取 IP），并保持供电稳定。核对 SHA-256 校验值后按 4 步即可完成刷新与初始化。</p>
+
+    <div class="flash-steps">
+      <div class="flash-step">
+        <span class="f-num">STEP 01</span>
+        <h3>核对硬件版本与下载固件</h3>
+        <p>确认设备铭牌为认证版本（如 <code>TR3600 V1.0</code> 或 <code>EasePi R1</code>）。从官方 Releases 下载对应 <code>linux/arm64</code> 固件；TR3600 原厂首次刷机需一并下载 Cudy 官方签名 OpenWrt 过渡包。</p>
+        <div class="f-tip">建议网线直连 LAN 口，避免刷机重启时 Wi-Fi 断开。</div>
+      </div>
+      <div class="flash-step">
+        <span class="f-num">STEP 02</span>
+        <h3>SHA-256 完整性校验</h3>
+        <p>刷入前务必运行下方校验命令核对固件哈希值，确认下载文件完整无损、未经篡改，从源头杜绝坏包写入风险。</p>
+        <div class="f-tip">支持 Windows PowerShell 与 macOS / Linux 一键复制校验。</div>
+      </div>
+      <div class="flash-step">
+        <span class="f-num">STEP 03</span>
+        <h3>上传刷入，等待 2~3 分钟</h3>
+        <p>TR3600 登录原厂后台 <code>http://192.168.10.1</code>（<code>General Settings → Firmware → Local Update</code>）刷入过渡包，重启进入 OpenWrt（<code>http://192.168.1.1</code>）后刷入 CairnOS 固件或安装核心服务。</p>
+        <div class="f-tip">刷写期间切勿断电或拔网线，静待设备自动重启。</div>
+      </div>
+      <div class="flash-step">
+        <span class="f-num">STEP 04</span>
+        <h3>首登向导 &amp; 领取 7 天体验</h3>
+        <p>打开成蹊管理台设置强密码并完成联网，确认《BYON 合规与数据零留存声明》后，在「系统与安全 → 设备授权」联网一键领取 <b>7 天全功能体验</b>。</p>
+        <div class="f-tip">无线机型首登后请及时修改默认 Wi-Fi 密码（12345678）。</div>
+      </div>
+    </div>
+
+    <div class="sha-box">
+      <div class="sha-head">
+        <h4>SHA-256 固件校验命令与 TR3600 官方过渡固件参考摘要</h4>
+        <span>核对哈希完全一致后再上传刷机 · 完整固件清单见 <a href="https://github.com/getcairnos/router/releases" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">GitHub Releases ↗</a></span>
+      </div>
+      <div class="sha-grid">
+        <div class="sha-item">
+          <div class="sha-item-top">
+            <span>Windows PowerShell 校验命令</span>
+            <button type="button" class="sha-copy" data-copy="Get-FileHash .\cudy_tr3600-v1-sysupgrade_260715.bin -Algorithm SHA256">复制命令</button>
+          </div>
+          <code class="sha-code">Get-FileHash .\cudy_tr3600-v1-sysupgrade_260715.bin -Algorithm SHA256</code>
+        </div>
+        <div class="sha-item">
+          <div class="sha-item-top">
+            <span>macOS / Linux 校验命令</span>
+            <button type="button" class="sha-copy" data-copy="sha256sum cudy_tr3600-v1-sysupgrade_260715.bin">复制命令</button>
+          </div>
+          <code class="sha-code">sha256sum cudy_tr3600-v1-sysupgrade_260715.bin</code>
+        </div>
+        <div class="sha-item" style="grid-column:1/-1">
+          <div class="sha-item-top">
+            <span>Cudy TR3600 v1 官方 OpenWrt 过渡固件（<code>cudy_tr3600-v1-sysupgrade_260715.bin</code>）SHA-256</span>
+            <button type="button" class="sha-copy" data-copy="ba259ec55c3bd8fcd4b34660e629ad9542c815ed2bb4ec57bef8ff977771df90">复制摘要</button>
+          </div>
+          <code class="sha-code">ba259ec55c3bd8fcd4b34660e629ad9542c815ed2bb4ec57bef8ff977771df90</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="safety-grid">
+      <div class="safety-card">
+        <b>① A/B 双槽位 + 60 秒上线自检</b>
+        <p>TR3600 原生双系统槽位防变砖；全机型 OTA 升级先验签名，上线 60 秒自检不健康自动回退至上一版本。</p>
+      </div>
+      <div class="safety-card">
+        <b>② 改网络 60 秒确认后悔期</b>
+        <p>修改局域网或关键网络配置后 60 秒内未确认自动还原，远程调参或误改参数也不会把自己锁在门外。</p>
+      </div>
+      <div class="safety-card">
+        <b>③ 3 次异常自动进安全模式</b>
+        <p>连续 3 次启动异常自动进入安全模式并暂停第三方插件；写入前强制预留 15% 闪存空间，杜绝写满变砖。</p>
+      </div>
+      <div class="safety-card">
+        <b>④ 随时无痛退回原厂固件</b>
+        <p>不锁 Bootloader，官方图文指南完整附带原厂固件恢复说明与链接，零厂商锁定顾虑。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricingSection" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <span class="sec-tag">LICENSING &amp; TIERS</span>
+    <h2>软件授权与四档权益对比</h2>
+    <p class="sec-sub">透明、轻资产的纯软件授权体系——不按流量、带宽或节点收费。基础网络底座永久免费可用，按需解锁安全规则热更、出差漫游、团队治理与企业定制。</p>
+
+    <div class="promise-grid">
+      <div class="promise-card primary">
+        <span class="promise-tag">核心铁律 · 绝不变砖</span>
+        <h3>基础网络底座永久免费可用，授权到期不影响基础网络与已有线路运行，绝不变砖</h3>
+        <p>无论是否续费，成蹊 CairnOS 永不锁死设备、永不中断宽带与已有配置。授权到期后系统自动优雅降级为基础版（Free）：WAN/LAN、Wi-Fi、基础设备管理与已有线路照常稳定运行，仅暂停高阶增值能力与云端规则热更新。</p>
+      </div>
+      <div class="promise-card">
+        <span class="promise-tag">双合规防火墙声明</span>
+        <h3>BYON 自带合法网络 + 本地化零云端留存</h3>
+        <div class="promise-list">
+          <div><b>BYON（自带合法网络）</b>：成蹊仅提供 100% 纯白中立的本地路由与安全固件软件，绝不提供、转售或推荐任何跨境网络通道；用户自行接入合法网络并承担主体责任。</div>
+          <div><b>本地化零云端留存</b>：所有配置、线路凭据与消费账本 100% 存储在本地路由器，成蹊云端不经手、不存储任何业务流量与对话数据。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="plan-grid">
+      <article class="plan-card">
+        <div class="plan-top">
+          <span class="plan-code">FREE</span>
+          <span class="plan-pill">含 7 天全功能体验</span>
+        </div>
+        <h3>基础版</h3>
+        <div class="plan-target">体验与基础网关用户</div>
+        <div class="plan-price">永久免费</div>
+        <div class="plan-price-sub">联网一键领取 7 天全功能体验</div>
+        <ul class="plan-list">
+          <li>深度调优纯净 CairnOS 固件底座</li>
+          <li>多 WAN 容灾与智能 DNS 极速缓存</li>
+          <li>基础设备管理与新设备入网审批</li>
+          <li>官方 100% 纯白应用市场一键安装</li>
+          <li>基础局域网连接与基础数量固定出口绑定</li>
+          <li>60 秒改网确认 + 快照恢复 + 绝不变砖</li>
+        </ul>
+        <a class="plan-btn" href="#flash-guide" data-view="pricing" data-anchor="flashGuideSection">查看 3 分钟刷机指南</a>
+      </article>
+
+      <article class="plan-card">
+        <div class="plan-top">
+          <span class="plan-code">PRO</span>
+          <span class="plan-pill">个人主力</span>
+        </div>
+        <h3>个人专业版</h3>
+        <div class="plan-target">独立开发者、重度 AI 个人、出差办公</div>
+        <div class="plan-price">¥199 ~ ¥299 / 年</div>
+        <div class="plan-price-sub">可选 3 年省心包 ¥499 ~ ¥599</div>
+        <ul class="plan-list">
+          <li>包含基础版全部能力</li>
+          <li>完整固定出口防漂移护栏 + 生态域名族签名热更</li>
+          <li>电脑助手出差漫游安全回连（0ms 防抢跑）</li>
+          <li>AI 大管家全量白盒诊断、修复与变更回执</li>
+          <li>个人研发端自动补齐 Prompt Cache 省费</li>
+          <li>轻量敏感词防误发本地提醒</li>
+        </ul>
+        <button type="button" class="plan-btn" data-open-contact>咨询 / 开通专业版</button>
+      </article>
+
+      <article class="plan-card hl">
+        <div class="plan-top">
+          <span class="plan-code">TEAM</span>
+          <span class="plan-pill">团队主推</span>
+        </div>
+        <h3>团队版</h3>
+        <div class="plan-target">跨境出海、外贸、研发与设计小团队</div>
+        <div class="plan-price">¥1,299 ~ ¥1,999 / 年</div>
+        <div class="plan-price-sub">含 10 席位，超额 ¥99 / 席 / 年</div>
+        <ul class="plan-list">
+          <li>包含个人专业版全部能力</li>
+          <li>RBAC 管理员 / 操作员 / 成员分级权限与 6 位码配对</li>
+          <li>团队级 AI 服务白名单（allowed_services）统一治理</li>
+          <li>1:1 局域网专属 SOCKS5 端口池（独立环境隔离）</li>
+          <li>多路由集中管理、策略模板迁移与离线插件推送</li>
+          <li>AI DLP 数据防泄密可选插件团队策略 + CRND 优先工单</li>
+        </ul>
+        <button type="button" class="plan-btn" data-open-contact>获取团队版方案与报价</button>
+      </article>
+
+      <article class="plan-card">
+        <div class="plan-top">
+          <span class="plan-code">ENTERPRISE</span>
+          <span class="plan-pill">政企 / 渠道</span>
+        </div>
+        <h3>企业 / 渠道定制版</h3>
+        <div class="plan-target">拥有正规专线的企业、渠道商与 OEM 集成</div>
+        <div class="plan-price">¥9,800+ / 年起</div>
+        <div class="plan-price-sub">支持项目制交付与渠道长期分润</div>
+        <ul class="plan-list">
+          <li>包含团队版全部能力</li>
+          <li>私有化规则库与离线商业授权封闭交付</li>
+          <li>飞书 / 企业微信 / 钉钉告警与审计深度集成</li>
+          <li>OEM 轻量白标与专属插件定制（基于 CairnOS SDK v1）</li>
+          <li>渠道代刷预装交付重置模式 + 续费持续分成</li>
+          <li>专属技术架构师与 SLA 响应保障</li>
+        </ul>
+        <button type="button" class="plan-btn" data-open-contact>联系企业 / 渠道合作</button>
+      </article>
+    </div>
+
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <colgroup>
+          <col style="width:28%">
+          <col style="width:18%">
+          <col style="width:18%">
+          <col style="width:18%">
+          <col style="width:18%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>核心能力维度</th>
+            <th>基础版 (Free)</th>
+            <th>个人专业版 (Pro)</th>
+            <th class="hl-col">团队版 (Team)</th>
+            <th>企业定制版 (Enterprise)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>基础网络底座与多 WAN 容灾</td>
+            <td><span class="yes">✓ 永久免费</span></td>
+            <td><span class="yes">✓ 包含</span></td>
+            <td class="hl-col"><span class="yes">✓ 包含</span></td>
+            <td><span class="yes">✓ 包含</span></td>
+          </tr>
+          <tr>
+            <td>授权到期绝不变砖 / 不断网</td>
+            <td><span class="yes">✓ 永久保障</span></td>
+            <td><span class="yes">✓ 优雅降级基础版</span></td>
+            <td class="hl-col"><span class="yes">✓ 优雅降级基础版</span></td>
+            <td><span class="yes">✓ 离线/私有化保障</span></td>
+          </tr>
+          <tr>
+            <td>7 天全功能联网体验</td>
+            <td><span class="yes">✓ 支持一键领取</span></td>
+            <td><span class="yes">✓ 体验无缝转正</span></td>
+            <td class="hl-col"><span class="yes">✓ 体验无缝转正</span></td>
+            <td><span class="yes">✓ 支持 PoC 评估</span></td>
+          </tr>
+          <tr>
+            <td>固定出口防漂移 + 签名规则热更</td>
+            <td>基础数量固定绑定</td>
+            <td><span class="yes">✓ 完整护栏 + 热更</span></td>
+            <td class="hl-col"><span class="yes">✓ 多分组 + 团队策略</span></td>
+            <td><span class="yes">✓ 支持私有化规则库</span></td>
+          </tr>
+          <tr>
+            <td>电脑助手出差漫游安全回连</td>
+            <td><span class="no">—</span></td>
+            <td><span class="yes">✓ 支持</span></td>
+            <td class="hl-col"><span class="yes">✓ 含 10 席位可扩展</span></td>
+            <td><span class="yes">✓ 不限席位定制</span></td>
+          </tr>
+          <tr>
+            <td>AI 大管家与白盒变更回执</td>
+            <td>基础只读诊断</td>
+            <td><span class="yes">✓ 全量白盒修复</span></td>
+            <td class="hl-col"><span class="yes">✓ 团队审计 + 优先工单</span></td>
+            <td><span class="yes">✓ 专属告警集成</span></td>
+          </tr>
+          <tr>
+            <td>RBAC 分级权限 &amp; 1:1 专属端口池</td>
+            <td><span class="no">—</span></td>
+            <td><span class="no">—</span></td>
+            <td class="hl-col"><span class="yes">✓ 完整支持</span></td>
+            <td><span class="yes">✓ 完整支持</span></td>
+          </tr>
+          <tr>
+            <td>AI DLP 可选插件 &amp; 服务白名单</td>
+            <td>单机可选安装</td>
+            <td>轻量防误发提醒</td>
+            <td class="hl-col"><span class="yes">✓ 团队白名单与策略</span></td>
+            <td><span class="yes">✓ 定制词库与合规审计</span></td>
+          </tr>
+          <tr>
+            <td>OEM 白标 / 渠道预装 / 专属 SLA</td>
+            <td><span class="no">—</span></td>
+            <td><span class="no">—</span></td>
+            <td class="hl-col"><span class="no">—</span></td>
+            <td><span class="yes">✓ 按需定制交付</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pricing-footnote">
+      <span>合规开票类目：<b>软件授权许可费 / 安全规则更新服务费</b>（绝不按流量/带宽/节点收费）。</span>
+      <span>Telegram 自助体验与社群：<a href="https://t.me/cairnos_bot" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">@cairnos_bot</a> · <a href="https://t.me/getcairnos" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">@getcairnos</a> · <a href="https://t.me/getcairnos_chat" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">@getcairnos_chat</a></span>
+    </div>
+  </div>
+</section>
+</div><!-- /view-pricing -->
 <!-- ============ 视图2：核心技术与企业方案 ============ -->
 <div class="view" id="view-product">
 <section class="features" id="features">
@@ -1338,6 +1891,9 @@ footer{border-top:1px solid var(--line);padding:36px 0;font-size:13px;color:var(
         <a class="t-btn" href="#buy" data-open-contact>申请批量报价 →</a>
       </div>
     </div>
+    <div style="margin-top:24px;text-align:center">
+      <a class="btn btn-ghost" href="#pricing" data-view="pricing" data-anchor="pricingSection">查看完整四档软件授权（Free / Pro / Team / Enterprise）与严选硬件清单 →</a>
+    </div>
   </div>
 </section>
 
@@ -1593,7 +2149,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;font-size:13px;color:var(
       <div class="apps-grid" id="appsGrid"><!-- JS 渲染 --></div>
       <div class="apps-empty" id="appsEmpty">没有找到匹配的官方插件，换个关键词试试。</div>
     </div>
-    <div class="dl-note">没有找到您需要的插件或软件工具？<a data-view="feedback" data-feedback-type="新功能或插件需求">点这里提交插件许愿单</a>，我们评估后优先开发。</div>
+    <div class="dl-note">没有找到您需要的插件或软件工具？<a href="#feedback" data-view="feedback" data-feedback-type="新功能或插件需求">点这里提交插件许愿单</a>，我们评估后优先开发。</div>
   </div>
 </section>
 </div>
@@ -1674,7 +2230,9 @@ footer{border-top:1px solid var(--line);padding:36px 0;font-size:13px;color:var(
     <div class="foot-in">
       <span>© 2026 成蹊 CairnOS · 稳定、高效的团队 AI 办公网络底座</span>
       <div class="foot-links">
-        <a href="#product" data-view="product">常见问题</a>
+        <a href="#hardware" data-view="pricing" data-anchor="hardwareSection">严选硬件与刷机</a>
+        <a href="#pricing" data-view="pricing" data-anchor="pricingSection">软件授权与定价</a>
+        <a href="#product" data-view="product">核心技术</a>
         <a href="#docs" data-view="docs">使用指南 / 帮助中心</a>
         <a href="#changelog" data-anchor="changelogSection" data-view="docs">更新日志</a>
         <a href="#apps" data-anchor="officialAppsSection" data-view="download">官方应用市场</a>
@@ -1747,37 +2305,73 @@ footer{border-top:1px solid var(--line);padding:36px 0;font-size:13px;color:var(
     }
   } catch (e) { CLOUD_OK = false; }
 
+  /* ================= 深浅双主题切换 ================= */
+  var themeToggle = document.getElementById('themeToggle');
+  function syncThemeBtn(){
+    if (!themeToggle) return;
+    var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    themeToggle.textContent = cur === 'light' ? '☾' : '☀';
+    themeToggle.setAttribute('aria-label', cur === 'light' ? '切换为深色主题' : '切换为浅色主题');
+    themeToggle.title = cur === 'light' ? '切换深色主题' : '切换浅色主题';
+  }
+  syncThemeBtn();
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function(){
+      var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      var next = cur === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('cairn-site-theme', next); } catch (e) {}
+      syncThemeBtn();
+    });
+  }
+
   /* ================= 视图切换 + URL 参数联动 ================= */
-  var VIEWS = ['home','product','docs','download','feedback'];
-  function switchView(name, push){
+  var VIEWS = ['home','pricing','product','docs','download','feedback'];
+  function switchView(name, push, skipScroll){
     if (VIEWS.indexOf(name) < 0) name = 'home';
     document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('active', v.id === 'view-'+name); });
     document.querySelectorAll('[data-view]').forEach(function(a){
-      if (a.classList.contains('nav-links')||a.parentElement.id==='navLinks'||a.parentElement.id==='mobileNav'||a.classList.contains('nav-links')) {
+      if ((a.parentElement.id==='navLinks' || a.parentElement.id==='mobileNav') && !a.classList.contains('m-nav-cta')) {
         a.classList.toggle('active', a.getAttribute('data-view')===name);
       }
     });
     if (push !== false) {
-      var url = location.pathname + '#' + name;
+      var hashStr = typeof push === 'string' && push ? push : ('#' + name);
+      var url = location.pathname + hashStr;
       history.replaceState(null,'',url);
     }
-    window.scrollTo({top:0,behavior:'smooth'});
+    if (!skipScroll) {
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
   }
   document.querySelectorAll('[data-view]').forEach(function(el){
     el.addEventListener('click', function(e){
       e.preventDefault();
-      switchView(el.getAttribute('data-view'));
+      var viewName = el.getAttribute('data-view');
       var anchorId = el.getAttribute('data-anchor');
+      var hrefHash = el.getAttribute('href');
+      var pushArg = (anchorId && hrefHash && hrefHash.charAt(0) === '#') ? hrefHash : true;
+      switchView(viewName, pushArg, !!anchorId);
       if (anchorId) {
         setTimeout(function(){
           var target = document.getElementById(anchorId);
           if (target) target.scrollIntoView({behavior:'smooth',block:'start'});
-        }, 120);
+        }, 80);
       }
     });
   });
   // 从 URL 读取 tab / hash / 参数
   function navigateHash(hash){
+    if (hash === 'hardware') {
+      switchView('pricing', false);
+      setTimeout(function(){ var el = document.getElementById('hardwareSection'); if (el) el.scrollIntoView({behavior:'smooth',block:'start'}); }, 120);
+      return true;
+    }
+    if (hash === 'flash-guide') {
+      switchView('pricing', false);
+      setTimeout(function(){ var el = document.getElementById('flashGuideSection'); if (el) el.scrollIntoView({behavior:'smooth',block:'start'}); }, 120);
+      return true;
+    }
     if (hash === 'changelog') {
       switchView('docs', false);
       setTimeout(function(){ var el = document.getElementById('changelogSection'); if (el) el.scrollIntoView({behavior:'smooth',block:'start'}); }, 120);
