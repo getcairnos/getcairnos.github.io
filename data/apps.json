@@ -3,9 +3,9 @@
   "registry_id": "cairnos-official",
   "name": "CairnOS Official Apps",
   "homepage": "https://github.com/getcairnos/apps",
-  "updated_at": "2026-12-20T06:37:54Z",
-  "generated_at": "2026-12-20T06:44:19.910Z",
-  "count": 29,
+  "updated_at": "2026-12-20T10:06:03Z",
+  "generated_at": "2026-12-20T12:14:24.310Z",
+  "count": 30,
   "categories": [
     {
       "id": "system",
@@ -20,7 +20,7 @@
     {
       "id": "automation",
       "label": "自动化与巡检",
-      "count": 6
+      "count": 7
     },
     {
       "id": "security",
@@ -32,15 +32,15 @@
     {
       "id": "ai-service",
       "name": "AI 服务",
-      "version": "2.2.0",
+      "version": "2.2.1",
       "category": "system",
       "category_label": "系统核心",
       "arch": "arm64",
       "min_cairnos_version": "0.9.0",
-      "download_url": "https://github.com/getcairnos/apps/releases/download/ai-service-v2.2.0/ai-service-2.2.0-arm64.tar.gz",
-      "sha256": "0ffa6d14b95ac5ea1c822330bde0e0cb2d931b4c5a851155f55316ef8d1ab97a",
-      "size_bytes": 4274711,
-      "size_human": "4.08 MB",
+      "download_url": "https://github.com/getcairnos/apps/releases/download/ai-service-v2.2.1/ai-service-2.2.1-arm64.tar.gz",
+      "sha256": "d396b4f1420af8d73dfa75e1520ddc098073fc29b16715c6c7676e03727b1149",
+      "size_bytes": 4339372,
+      "size_human": "4.14 MB",
       "license": "MIT",
       "description": "统一 AI 服务核心插件：集多厂商加密上游模型池、局域网子 Key 分发、混合模型省钱路由与月度省钱看板、去重回放、会话粘性及统一 FinOps 账本于一体。",
       "homepage": "https://github.com/getcairnos/apps"
@@ -480,17 +480,33 @@
     {
       "id": "native-web-monitor",
       "name": "统一网页监控",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "category": "automation",
       "category_label": "自动化与巡检",
       "arch": "arm64",
       "min_cairnos_version": "0.9.0",
-      "download_url": "https://github.com/getcairnos/apps/releases/download/native-web-monitor-v1.2.0/native-web-monitor-1.2.0-arm64.tar.gz",
-      "sha256": "189205e5610f621f75c08d175dc2f905014fe0335093348933556ffecb958b8f",
-      "size_bytes": 3807152,
+      "download_url": "https://github.com/getcairnos/apps/releases/download/native-web-monitor-v1.2.1/native-web-monitor-1.2.1-arm64.tar.gz",
+      "sha256": "76ab020f9ad15876a2c52839ac7bbfac41e3f2f50a1318b30213f450a8d2d1d8",
+      "size_bytes": 3811146,
       "size_human": "3.63 MB",
       "license": "MIT",
-      "description": "纯 Go 原生双轨网页内容与用量监控中枢：支持公开页 HTML/JSON/RSS 定时直采、浏览器协同任务调度、零 Token 阈值告警、变更后按需 AI 中文摘要与多通道通知推送；仅用于公开合规页面及用户已授权数据的变更监控与通知。",
+      "description": "纯 Go 原生双轨网页内容与用量监控中枢：支持公开页 HTML/JSON/RSS 直采、浏览器协同调度、零 Token 阈值告警、统一 AI 总线按需中文摘要与多通道通知；仅用于公开合规页面及已授权数据变更监控。",
+      "homepage": "https://github.com/getcairnos/apps"
+    },
+    {
+      "id": "native-web-monitor",
+      "name": "统一网页监控",
+      "version": "1.2.1",
+      "category": "automation",
+      "category_label": "自动化与巡检",
+      "arch": "amd64",
+      "min_cairnos_version": "0.9.0",
+      "download_url": "https://github.com/getcairnos/apps/releases/download/native-web-monitor-v1.2.1/native-web-monitor-1.2.1-amd64.tar.gz",
+      "sha256": "25fccbd064b1d5f6e97b07346fa8a138b580a1878fe6110f2ceb847904145a97",
+      "size_bytes": 4221594,
+      "size_human": "4.03 MB",
+      "license": "MIT",
+      "description": "纯 Go 原生双轨网页内容与用量监控中枢：支持公开页 HTML/JSON/RSS 直采、浏览器协同调度、零 Token 阈值告警、统一 AI 总线按需中文摘要与多通道通知；仅用于公开合规页面及已授权数据变更监控。",
       "homepage": "https://github.com/getcairnos/apps"
     }
   ]
