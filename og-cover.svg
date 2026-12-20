@@ -44,10 +44,10 @@
   <circle cx="123.4" cy="129.5" r="0.8" fill="#FFFFFF"/>
 </g>
 <circle cx="119.0" cy="126.4" r="2.4" fill="#F2F6FF"/>
-<text x="170" y="132" fill="#F2F6FF" font-family="sans-serif" font-size="44" font-weight="bold">成蹊（Cairn）</text>
-<text x="80" y="300" fill="#F2F6FF" font-family="sans-serif" font-size="66" font-weight="bold">专为 AI 打造的<tspan fill="#35E3D6">智能路由系统</tspan></text>
-<text x="80" y="380" fill="#9aa8bb" font-family="sans-serif" font-size="32">企业级多设备网络分流 · 终端隔离 · AI 智能运维网关</text>
+<text x="170" y="132" fill="#F2F6FF" font-family="sans-serif" font-size="44" font-weight="bold">成蹊 <tspan fill="#3B82FF" font-size="36">CairnOS</tspan></text>
+<text x="80" y="300" fill="#F2F6FF" font-family="sans-serif" font-size="62" font-weight="bold">让 AI 与跨境办公<tspan fill="#35E3D6">更稳、更快、更安全</tspan></text>
+<text x="80" y="380" fill="#9aa8bb" font-family="sans-serif" font-size="32">面向 AI 与出海团队的稳定办公路由系统</text>
 <text x="80" y="440" fill="#35E3D6" font-family="sans-serif" font-size="28">1对1出口绑定 · 零泄漏核验 · AI费用精算 · MCP助手运维</text>
 <line x1="80" y1="520" x2="1120" y2="520" stroke="#1e2836" stroke-width="2"/>
-<text x="80" y="570" fill="#7D8CA8" font-family="sans-serif" font-size="24">可视化 WebUI 白盒托管 · 为多终端办公与研发团队打造</text>
+<text x="80" y="570" fill="#7D8CA8" font-family="sans-serif" font-size="24">成蹊 CairnOS · 稳定、高效的团队 AI 办公网络底座</text>
 </svg>
