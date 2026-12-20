@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "visibility_filter": "public",
-  "generated_at": "2026-12-20T12:27:41.586Z",
-  "count": 10,
+  "generated_at": "2026-12-20T16:04:20.711Z",
+  "count": 15,
   "entries": [
     {
       "version": "Unreleased",
@@ -19,6 +19,121 @@
           "tag": "优化",
           "group": "优化",
           "text": "持续完善多机型（EasePi R1 / Cudy TR3600 v1 / Cudy TR3000 v1）双层签名 OTA 灰度发布与快速回滚体验。"
+        }
+      ]
+    },
+    {
+      "version": "Desktop v1.8.6",
+      "date": "2026-12-20",
+      "status": "released",
+      "meta": "适用通道：stable ｜ 适用产品：AI 电脑助手（CairnHelper · Windows x64）｜ 官方发布页：[getcairnos/desktop v1.8.6](https://github.com/getcairnos/desktop/releases/tag/v1.8.6)",
+      "items": [
+        {
+          "tag": "彻底根治 `wintun.dll` 缺失与一键开启完整安全通道",
+          "group": "新增功能与核心修复（Added & Fixed）",
+          "text": "支持从路由器直连、路由器绿色包及 EasyTier 官方 Windows 发行包（含国内镜像回退）自动提取并补齐 `wintun.dll`（根/子目录大小写不敏感匹配、优先 `amd64`、`MZ` PE 头校验防错误页污染、原子写入）；在「随身 AI 护航」卡片处于轻量回退态时提供「一键开启完整通道」按钮，按序自动完成补齐 `wintun.dll` → 安装/同步 `CairnRoamingSvc` 系统服务 → 切换完整 TUN 通道，用户取消 UAC 授权时优雅保持轻量隧道可用。"
+        },
+        {
+          "tag": "零驱动轻量模式（`--no-tun`）新增远程桌面（RDP）本地端口桥接",
+          "group": "新增功能与核心修复（Added & Fixed）",
+          "text": "轻量模式下通过仅监听 `127.0.0.1` 的受控本地 SOCKS5 通道，点击「局域网效率工具 → 远程桌面」自动建立受控 RFC1918 内网地址本地端口映射并拉起系统 `mstsc.exe`（具备连接上限、空闲超时自动回收与隧道停止自动清理），无需管理员权限也能安全远程内网电脑。"
+        }
+      ]
+    },
+    {
+      "version": "Desktop v1.8.5",
+      "date": "2026-12-20",
+      "status": "released",
+      "meta": "适用通道：stable ｜ 适用产品：AI 电脑助手（CairnHelper · Windows x64）｜ 官方发布页：[getcairnos/desktop v1.8.5](https://github.com/getcairnos/desktop/releases/tag/v1.8.5)",
+      "items": [
+        {
+          "tag": "随身 AI 护航状态唯一真源收口，彻底消灭离网假绿灯",
+          "group": "核心修复与架构收口（Fixed & Improved）",
+          "text": "离网心跳连续不可达或离开路由器局域网时自动清空缓存的连接态、延迟与陈旧提示，回网心跳恢复后自动自愈；移除卡片内重复的假绿灯列表项，同一屏不再出现状态冲突。"
+        },
+        {
+          "tag": "连接页全面瘦身与防误导优化",
+          "group": "核心修复与架构收口（Fixed & Improved）",
+          "text": "已配对设备离线时主按钮明确显示「立即重连」而非重复引导申请接入，将「重新配对 / 切换路由器」收至次级折叠项；「随身 AI 护航」主卡收敛为核心状态与策略开关，将工程详情、快捷直达与手动接入码统一收进可折叠「高级 / 接入码」区，输入时自动清空旧错误提示；「智能环境守护」平时保持单行简洁摘要，不再重复刷屏告警。"
+        },
+        {
+          "tag": "局域网效率工具离线自动收起与报错脱敏",
+          "group": "核心修复与架构收口（Fixed & Improved）",
+          "text": "路由器未连通时自动收起并置灰提示「连上路由器后可用」，不发起必然超时的探测请求，界面不再暴露原始底层网络报错串。"
+        },
+        {
+          "tag": "多中转参数拆分与官方免费中转池离线兜底热更",
+          "group": "核心修复与架构收口（Fixed & Improved）",
+          "text": "支持多中转 URI 自动拆分与协议白名单校验；外网连接缓存中转超时（≥7 秒）时自动从官方中转池清单（含国内镜像与离线保底种子）拉取可用中转汇合，降低单点中转失效风险。"
+        }
+      ]
+    },
+    {
+      "version": "Desktop v1.8.4",
+      "date": "2026-12-20",
+      "status": "released",
+      "meta": "适用通道：stable ｜ 适用产品：AI 电脑助手（CairnHelper · Windows x64）｜ 官方发布页：[getcairnos/desktop v1.8.4](https://github.com/getcairnos/desktop/releases/tag/v1.8.4)",
+      "items": [
+        {
+          "tag": "修复 420px 窄窗托盘面板卡片标题栏按钮重叠问题",
+          "group": "体验优化与修复（Improved & Fixed）",
+          "text": "为所有卡片标题栏（含「随身 AI 护航」「智能环境守护」「当前连接」「AI 共享中枢」「局域网效率工具」等）启用自适应换行排布与防折行按钮约束，在 420px 与 380px 窄窗下标题状态胶囊与右侧操作按钮自动分行、零重叠、零横向溢出。"
+        },
+        {
+          "tag": "消除路由器内核未运行异常文案重复展示",
+          "group": "体验优化与修复（Improved & Fixed）",
+          "text": "当检测到路由器异地组网配置已开启但底层隧道内核未运行时，仅在卡片顶部提示栏完整展示一次可操作排查说明，下方「无感自动漫游」行改为简洁状态提示「待路由器内核恢复后自动启用」，并在内核恢复后自动清除告警条。"
+        }
+      ]
+    },
+    {
+      "version": "Desktop v1.8.3",
+      "date": "2026-12-20",
+      "status": "released",
+      "meta": "适用通道：stable ｜ 适用产品：AI 电脑助手（CairnHelper · Windows x64）｜ 官方发布页：[getcairnos/desktop v1.8.3](https://github.com/getcairnos/desktop/releases/tag/v1.8.3)",
+      "items": [
+        {
+          "tag": "恢复 WebUI 管理通道转发优先级与代理端口隔离",
+          "group": "问题修复（Fixed）",
+          "text": "无论是全隧道 TUN 模式还是零驱动 `--no-tun` 模式，路由器管理入口 `--port-forward` 均优先转发至路由器局域网管理地址（如 `192.168.101.1:80`），仅当局域网 IP 不可用时才回退至 `RouterMeshIP`，彻底杜绝出口代理转发端口覆盖管理后台通道。"
+        },
+        {
+          "tag": "新增路由器异地组网数据面存活校验门禁",
+          "group": "问题修复（Fixed）",
+          "text": "同步路由器漫游配置（含手动一键同步与局域网后台自动同步）时，支持识别路由器上报的内核运行状态（`data_plane_ready` / `child_running` / `mesh_ready` 与降级原因）；若路由器配置已开启但底层隧道内核未运行，将诚实提示「路由器内核未运行」并引导前往路由器插件页排查，同时完整向后兼容旧版路由器固件。"
+        },
+        {
+          "tag": "移除失效默认公共中继域名并细化超时诊断提示",
+          "group": "问题修复（Fixed）",
+          "text": "清理国内 DNS 下已失效的默认兜底域名；未配置有效中转节点时直接提示同步路由器配置；连接超过 10 秒时自动区分「中转节点不可达」与「已连上中转节点、等待路由器对端响应超时」，定位排障更精准。"
+        }
+      ]
+    },
+    {
+      "version": "Desktop v1.8.2",
+      "date": "2026-12-20",
+      "status": "released",
+      "meta": "适用通道：stable ｜ 适用产品：AI 电脑助手（CairnHelper · Windows x64）｜ 官方发布页：[getcairnos/desktop v1.8.2](https://github.com/getcairnos/desktop/releases/tag/v1.8.2)",
+      "items": [
+        {
+          "tag": "局域网接入零感自动同步漫游配置",
+          "group": "新增功能（Added）",
+          "text": "电脑在办公/家庭局域网直连已配对的成蹊 CairnOS 路由器时（启动、配对完成或重连局域网），后台自动按频率静默同步最新漫游参数与转发端口配置，离网切手机热点即可直接无感回连；同时保留「一键同步配置」按钮供随时手动强制刷新。"
+        },
+        {
+          "tag": "手机热点 / CGNAT 弱网容错与可操作诊断提示",
+          "group": "新增功能（Added）",
+          "text": "内置多组高可用公共中继节点兜底，放宽蜂窝热点与中转链路的连通探测超时阈值；连接超过 10 秒或缺少配置时，漫游卡片将清晰展示具体原因与恢复建议，告别长时间只显示「连接中」。"
+        },
+        {
+          "tag": "修复 Windows 系统服务（`CairnRoamingSvc`）路径白名单 403 问题",
+          "group": "问题修复（Fixed）",
+          "text": "安装或修复护航服务时，在严守 `SYSTEM/Administrators` 专属 ACL 与 PE/SHA-256 完整性校验前提下，将引擎受控部署至系统级 `%PROGRAMDATA%\\Cairn\\bin`，消除 `LocalSystem` 账号下 `%LOCALAPPDATA%` 路径不一致导致的通道降级。"
+        },
+        {
+          "tag": "修复轻量回连模式（`--no-tun`）转发目标与漫游配对路由",
+          "group": "问题修复（Fixed）",
+          "text": "轻量回连模式优先直连路由器显式转发端点或 `RouterMeshIP`，规避局域网回环转发失败；在漫游隧道已连通状态下发起配对请求时，自动经本机统一入口安全转发。"
         }
       ]
     },
