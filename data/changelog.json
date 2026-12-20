@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "visibility_filter": "public",
-  "generated_at": "2026-12-20T04:21:12.283Z",
-  "count": 5,
+  "generated_at": "2026-12-20T04:26:48.441Z",
+  "count": 6,
   "entries": [
     {
       "version": "Unreleased",
@@ -13,12 +13,35 @@
         {
           "tag": "新增",
           "group": "新增",
-          "text": "持续扩充「成蹊（Cairn）」官方帮助中心文档库，打通一键脱敏诊断码与在线自助排障联动体验。"
+          "text": "持续扩充「成蹊 CairnOS」官方帮助中心文档库，打通一键脱敏诊断码与在线自助排障联动体验。"
         },
         {
           "tag": "优化",
           "group": "优化",
           "text": "持续完善多机型（EasePi R1 / Cudy TR3600 v1 / Cudy TR3000 v1）双层签名 OTA 灰度发布与快速回滚体验。"
+        }
+      ]
+    },
+    {
+      "version": "Apps v1.1.0",
+      "date": "2026-12-20",
+      "status": "released",
+      "meta": "适用通道：stable ｜ 适用产品：成蹊 CairnOS 官方应用市场（getcairnos/apps）与核心插件生态",
+      "items": [
+        {
+          "tag": "28 款官方插件全面升级至协议 v1 与脱敏诊断增强",
+          "group": "新增功能（Added）",
+          "text": "完成包含 AI 服务（`v2.1.7`）在内的 28 款官方纯白自研插件全量升级，统一运行态状态规范与脱敏诊断摘要输出，全市场 30 款插件均经官方 Ed25519 数字签名校验。"
+        },
+        {
+          "tag": "`fastly.jsdelivr.net` 静态容灾加速上线",
+          "group": "新增功能（Added）",
+          "text": "官方静态规则库与核心内置插件清单全面接入 `fastly.jsdelivr.net` 全球边缘加速与数字签名双校验，进一步提升复杂网络下的清单拉取稳定性与可达性。"
+        },
+        {
+          "tag": "插件管理页操作列防溢出优化",
+          "group": "体验优化（Improved）",
+          "text": "升级应用市场核心插件基线并优化插件列表操作按钮紧凑排布，解决多按钮并列场景下的局部裁切问题，桌面三档宽度与多语言界面保持单行清爽无横向滚动条。"
         }
       ]
     },
