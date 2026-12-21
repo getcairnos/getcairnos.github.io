@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "visibility_filter": "public",
-  "generated_at": "2026-12-20T21:59:48.069Z",
-  "count": 21,
-  "skipped_non_public": 3,
+  "generated_at": "2026-12-21T01:36:32.827Z",
+  "count": 23,
+  "skipped_non_public": 4,
   "items": [
     {
       "id": "kb-001-first-time-setup",
@@ -593,6 +593,63 @@
       "summary": "新购或首次启用成蹊 CairnOS 路由器时，随设备或服务交付拿到了一张 开箱配置二维码卡片、一个 .cairn-pack 配置文件，或一段 cairn-start:v1:... 开箱配置口令，希望在 30 秒内完成初始化，免去逐项手填参数。 担心直接导入外部配置包会看不清到底…",
       "body_html": "<h4>1. 用户现象</h4><ul><li>新购或首次启用成蹊 CairnOS 路由器时，随设备或服务交付拿到了一张 <b>开箱配置二维码卡片</b>、一个 <b><code>.cairn-pack</code> 配置文件</b>，或一段 <b><code>cairn-start:v1:...</code> 开箱配置口令</b>，希望在 30 秒内完成初始化，免去逐项手填参数。</li><li>担心直接导入外部配置包会看不清到底改了哪些设置，或导入后想反悔恢复原状。</li><li>体验阶段结束后，已经准备好自己的长期固定网络线路或自有 AI 算力凭证，希望知道如何安全、平滑地替换掉开箱体验配置。</li></ul><h4>2. 快速自救步骤</h4><ol><li><b>选择任意一种载体，30 秒进入白盒导入</b>：</li></ol><ul><li><b>扫码直达</b>：用连接在同一局域网内的手机或电脑扫描开箱配置卡片上的二维码，浏览器会自动打开路由器管理后台并直接弹出 <b>「导入开箱配置包」</b> 白盒预览窗口（系统随后会自动清理浏览器地址栏中的临时参数）。</li><li><b>文件或口令导入</b>：登录成蹊 CairnOS 管理后台后，点击 <b>「我的网络」</b> 首页顶部高亮的 <b>「导入开箱配置」</b> 入口（或在 <b>「设置 → 备份与升级」</b> 唯一真源入口），拖入/上传 <code>.cairn-pack</code> 文件，或直接粘贴 <code>cairn-start:v1:...</code> 短口令。</li></ul><ol start=\"2\"><li><b>先看白盒预览，确认无误再执行写入</b>：</li></ol><ul><li>系统会先对配置包做格式与安全校验，并在弹窗中逐项展示脱敏后的预览清单（包含签发方备注、待写入的 AI 体验通道或网络参数、密钥仅显示掩码片段，绝不黑盒静默修改）。</li><li>核对无误后点击 <b>「确认导入」</b>，系统自动完成配置写入（若包含 AI 体验兑换码，将自动向网关兑换当前设备专属临时凭证并写入「AI 服务」共享总线）。</li></ul><ol start=\"3\"><li><b>查看白盒变更回执与随时一键撤回</b>：</li></ol><ul><li>导入完成后，界面立即展示结构化 <b>白盒变更回执</b>（明确列出变更前后摘要、生效位置与本次写入前自动创建的配置快照编号）。</li><li>如果导入后发现不符合预期，或只是想恢复导入前的干净状态，只需在回执提示中点击 <b>「撤回修改」</b>（或前往 <b>「设置 → 备份与升级」</b> 选择对应快照恢复），即可一键无损回退。</li></ul><ol start=\"4\"><li><b>体验态安全提示与平滑「毕业替换」</b>：</li></ol><ul><li>若本次导入包含临时过渡网络通道，管理后台顶部会显示 <b>体验态安全提醒条</b>——请勿将您的主力长期办公账号绑定在临时过渡通道上，仅用于首日验证连通与功能体验。</li><li>当您准备好自己的长期固定线路与自有 AI 算力配置并在后台完成配置后，点击顶部提醒条中的 <b>「已换正式配置，完成毕业」</b> 按钮，即可退出体验态并关闭提醒条，原有正式配置 100% 保留、业务不中断。</li></ul><h4>3. 一句话快速总结</h4><p>“您好，成蹊 CairnOS 支持二维码、<code>.cairn-pack</code> 文件和 <code>cairn-start:v1:</code> 口令三合一白盒开箱导入：您在「我的网络」首页或「设置 → 备份与升级」上传文件/粘贴口令（或局域网直接扫码），系统都会先展示脱敏预览，经您确认后才写入并自动生成快照，随时可一键撤回；后续换成您自己的长期固定配置后，点顶部提示条里的「已换正式配置，完成毕业」即可平滑切换。”</p><h4>4. 底层原理</h4><ul><li><b>三合一统一校验与零黑盒写入</b>：无论通过文件、口令还是扫码链接导入，路由器端均解码为同一套标准 <code>cairn-start/v1</code> 纯白 JSON 载荷，执行严格字段校验、体积上限防护与敏感凭据掩码预览；所有写操作均先落盘原子快照并返回 <code>WhiteBoxActionReceipt</code>，保障任何时候都可一键无损回退。</li><li><b>匿名设备绑定与体验态护栏</b>：官方云端 AI 体验兑换码在激活时仅提交兑换码与路由器本机匿名设备指纹哈希（不上传用户本地网络配置），兑换获得的临时额度独立隔离、不串号；体验态横幅在首屏第 0 帧静态占位渲染（无页面抖动），明确提醒长期主力账号与临时体验通道分离。</li><li><b>纯白中立扩展能力解耦</b>：若配置包附带可选的扩展配置项，路由器仅按已运行扩展声明的标准本地回环能力安全透传；未安装对应扩展时自动中性跳过，不强制变更系统架构。</li></ul><h4>5. 关联诊断项</h4><ul><li><code>diag.starter_provisioning_status</code>：核验当前是否处于开箱体验态、最近一次导入包标识及可回退快照状态</li><li><code>diag.ai_service_providers</code>：检查通过开箱体验兑换码写入的 AI 通道是否已在「AI 服务」共享总线正常上线</li><li>关联菜单定位（白盒跳页参考）：</li><li>开箱配置包导入唯一真源：<code>tab: &quot;settings&quot;</code>, <code>sub: &quot;backup&quot;</code>, <code>selector: &quot;#starterImportCard&quot;</code></li><li>首页快捷导入入口：<code>tab: &quot;overview&quot;</code>, <code>selector: &quot;#overviewStarterImportBtn&quot;</code></li></ul>",
       "sha256": "1ee26485a1cdd4fb3074741460a54f19c68e3b20eba0599019ac2ecc3dff1828"
+    },
+    {
+      "id": "kb-025-linux-compute-agent",
+      "title": "Linux 无头 VPS / 服务器一行命令接入成蹊路由器 L0 订阅 CLI 算力池（cairn-compute-agent）",
+      "category": "guides",
+      "site_cat": "pro",
+      "cat_name": "操作指南 · 进阶扩展",
+      "ico": "◇",
+      "visibility": "public",
+      "models": [
+        "all",
+        "easepi-r1",
+        "tr3600"
+      ],
+      "keywords": [
+        "cairn-compute-agent",
+        "Linux",
+        "无头算力节点",
+        "VPS",
+        "Claude Code",
+        "Gemini CLI",
+        "Codex CLI",
+        "systemd",
+        "L0 订阅算力池",
+        "异地组网"
+      ],
+      "updated_at": "2026-12-21",
+      "summary": "希望在 24×7 在线的 Linux 服务器或轻量 VPS（无需图形桌面）上运行官方 claude / gemini / codex / codebuddy CLI 或本地 Ollama，将其作为 L0 订阅算力节点并入成蹊 CairnOS 路由器。 接入后，局域网内的路由器 …",
+      "body_html": "<h4>1. 适用场景</h4><ul><li>希望在 24×7 在线的 Linux 服务器或轻量 VPS（无需图形桌面）上运行官方 <code>claude</code> / <code>gemini</code> / <code>codex</code> / <code>codebuddy</code> CLI 或本地 Ollama，将其作为 <b>L0 订阅算力节点</b>并入成蹊 CairnOS 路由器。</li><li>接入后，局域网内的路由器 AI 大管家、AI 浏览器助手、电脑助手以及支持 OpenAI 协议的客户端均可按策略共享调用，电脑关机或休眠也不影响算力在线。</li></ul><h4>2. 一行命令快速部署</h4><ol><li>先在 Linux 服务器上安装并登录所需官方 CLI（例如 <code>claude</code> / <code>gemini</code> / <code>codex</code>）。</li><li>在成蹊路由器后台生成 8 位配对码，并在 Linux 服务器上通过局域网或异地组网虚拟内网地址执行：</li></ol><pre class=\"doc-code\"><code>curl -fsSL https://raw.githubusercontent.com/getcairnos/desktop/main/scripts/install-compute-agent.sh | bash -s -- \\\n  --router http://&lt;路由器内网或异地组网IP&gt; \\\n  --pair-code &lt;8位配对码&gt; \\\n  --node-name linux-vps-01</code></pre><ul><li>安装脚本会自动识别 <code>amd64</code> / <code>arm64</code> 架构、校验 <code>SHA-256</code>、完成配对初始化、运行 <code>doctor</code> 体检并注册为 <code>systemd</code> 常驻服务（自动识别 root 系统级或非 root 用户级，内置 <code>Restart=always</code>、<code>RestartSec=3</code> 与内存/句柄保护）。</li><li>如需从自定义镜像下载，可附加 <code>--mirror &lt;镜像URL&gt;</code> 参数。</li></ul><h4>3. 常用运维命令</h4><ul><li><b>一键体检</b>：<code>cairn-compute-agent doctor</code>（检查 CLI 探测、登录态、监听绑定安全、路由器连通性，所有密钥自动脱敏）。</li><li><b>热重载引擎扫描</b>：新安装或登录后发送 <code>SIGHUP</code>（<code>systemctl reload cairn-compute-agent</code>）即可实时刷新引擎列表，无需断连重启。</li><li><b>0 秒优雅下线</b>：执行 <code>systemctl stop cairn-compute-agent</code>（<code>SIGTERM</code>）时，节点会同步向路由器发送 <code>/api/ai-butler/compute-node/offline</code>，路由器 0 秒摘除并回退备选算力，无需等待 60 秒超时。</li><li><b>彻底卸载服务</b>：<code>cairn-compute-agent uninstall-service</code>（零残留）。</li></ul><h4>4. 默认安全边界（Fail-Closed）</h4><ul><li><b>严禁公网裸奔监听</b>：网关默认仅自动绑定至异地组网虚拟网卡（<code>100.64.0.0/10</code> / <code>10.x</code>）或 RFC1918 内网 IP；显式传入 <code>0.0.0.0</code> 或公网 IP 会直接拒绝启动；若机器无任何私网/组网地址，则自动降级为纯出站长轮询模式，不开放任何入站监听端口。</li><li><b>物理锁死纯推理模式（<code>inference_only</code>）</b>：无论上游请求参数如何，无头节点永久锁定 <code>disable_tools=true</code>，禁止任何 <code>agentic_action</code>、本地 Shell 执行或文件写入；外部不可信文本统一经围栏封装。</li><li><b>凭据最小权限</b>：配置文件与随机 32 字节网关 Token 强制 <code>0600</code> 原子落盘，日志与体检输出全量脱敏。</li></ul>",
+      "sha256": "16710ed4c99777d91c80d66d5ad4fb67e010f40b7d4fb5e71e4069dfd6171329"
+    },
+    {
+      "id": "kb-025-workbuddy-auto-setup-linux-compute-node",
+      "title": "把一行指令发给 WorkBuddy，全自动将自有 Linux 云服务器并入成蹊路由器算力池",
+      "category": "guides",
+      "site_cat": "pro",
+      "cat_name": "操作指南 · 进阶扩展",
+      "ico": "◇",
+      "visibility": "public",
+      "models": [
+        "all",
+        "easepi-r1",
+        "tr3600"
+      ],
+      "keywords": [
+        "WorkBuddy",
+        "cairn-compute-agent",
+        "远端算力节点",
+        "自动配置",
+        "Linux VPS",
+        "EasyTier",
+        "无头算力池"
+      ],
+      "updated_at": "2026-12-20",
+      "summary": "> **纯白合规声明（ADR-051）**：本指南 100% 中立纯白，适用于任意用户自主采购的合法 Linux 云服务器（如阿里云、腾讯云、华为云或任意合规云厂商的 Ubuntu/Debian 实例）。云服务器与 AI 账号均由用户自行采购与登录，成蹊仅提供标准化的本地与远端…",
+      "body_html": "<div class=\"note\"><b>纯白合规声明（ADR-051）</b>：本指南 100% 中立纯白，适用于任意用户自主采购的合法 Linux 云服务器（如阿里云、腾讯云、华为云或任意合规云厂商的 Ubuntu/Debian 实例）。云服务器与 AI 账号均由用户自行采购与登录，成蹊仅提供标准化的本地与远端算力接入工具。</div><p>---</p><h4>1. 用户真正需要做的事（仅 1~2 步）</h4><ol><li><b>打开 WorkBuddy</b>，把下方「标准代办指令」复制发给它，并附上<b>你自己选定的云厂商控制台网址</b>（或者先自己打开云厂商后台页面留在浏览器里）；</li><li><b>全程在旁边看着即可</b>：WorkBuddy 会在涉及<b>登录、验证码、扫码付款、点击「允许授权」</b>的画面自动停下来请你亲手操作，其余所有配置、终端命令、组网、安全加固与本机对接 100% 由 WorkBuddy 自动完成。</li></ol><p>---</p><h4>2. 直接复制发给 WorkBuddy 的标准代办指令</h4><pre class=\"doc-code\"><code>请作为我的桌面自动化助手，帮我把一台我自有的 Linux（Ubuntu/Debian）云服务器安全接入我家里的「成蹊 CairnOS 路由器」L0 算力池，并帮我把本机 AI 工具对接到路由器。\n\n【最高安全红线（严禁违反）】\n1. 资金、账号密码、验证码、实名认证、点击「允许授权」这 5 类操作，你必须立即暂停并明确提示我亲手完成，严禁代我点击支付/确认扣费，严禁记录或复述我的任何明文密码与密钥。\n2. 全程不修改我路由器上已有的主力网络配置；路由器侧所有变更必须经白盒确认（保留快照可撤回）。\n3. 每完成一个阶段，用 1 句话告诉我当前结果，确认无误再进入下一阶段。\n\n【分步执行流程】\n\n### 阶段 0：确认我的云厂商后台与服务器就绪\n- 请先问我两句话：① 我要用的云厂商控制台网址是什么（或者是否已在当前浏览器打开）；② 我是否已经买好并开机了 Ubuntu 22.04/24.04（推荐 ≥2核2G）服务器。\n- 如果我还没买或还没登录：帮我打开我给你的网址，在我选配置时提醒我选择「Ubuntu 22.04/24.04 原生系统、≥2核2G 内存」，遇到登录/验证码/扫码付款时立刻暂停等我操作完成后通知你继续。\n\n### 阶段 1：从成蹊路由器获取 1 行纯白并网命令（全自动）\n1. 在浏览器新开标签页访问我家成蹊路由器管理后台（优先 http://cairn.lan，若不通则向我确认路由器局域网 IP）；若提示登录管理员密码，请暂停让我输入。\n2. 进入「AI 服务 → 算力源与 Key」，点击「接入远端 Linux 算力节点」，自动生成一次性 6 位配对码并点击「一键复制并网命令」。\n\n### 阶段 2：在我的 Linux 云服务器一键执行并网（全自动）\n1. 切回我的云厂商控制台标签页，找到我刚确认的目标 Linux 实例，点击云厂商自带的「网页终端 / VNC / 远程连接」（若需要输入服务器密码或二次验证，暂停让我输入）。\n2. 在网页终端里粘贴阶段 1 复制的那 1 行并网命令并回车（若 Ctrl+V 无效，改用右键粘贴或 Shift+Insert）。\n3. 盯着终端日志执行完成（脚本会自动处理：低内存自动补 2GB Swap + 接入路由器异地组网内网 + 安装并配对 cairn-compute-agent + 仅监听虚拟内网 IP 防公网暴露 + 配置 systemd 开机自启 + 运行 doctor 体检），直到出现「✅ 已成功并入成蹊路由器」。\n\n### 阶段 3：绑定我自己的 AI CLI 订阅账号（按需，仅需我点 1 下授权）\n1. 询问我是否需要在这台服务器上登录我的 AI 命令行工具（如 Claude CLI / Gemini CLI / Codex CLI）。\n2. 如需要，协助在服务器终端确认对应官方 CLI 已安装后，执行 `cairn-compute-agent auth &lt;对应工具&gt;` 获取官方授权链接。\n3. 打开我指定的浏览器访问该授权链接（如涉及海外账号，请先帮我确认该浏览器已连接到正确的固定出口 IP），然后暂停请我亲手登录并点击「允许授权」。\n4. 等待路由器后台显示该引擎变为「已就绪」。\n\n### 阶段 4：全自动验收与本机工具一键接管\n1. 切回成蹊路由器「AI 服务 → 算力源与 Key」，确认该远端 Linux 节点在线，点击「一键实测」验证连通性返回正常。\n2. 打开本机的「成蹊电脑助手」，协助我一键将本机常用的 AI 客户端（如 WorkBuddy / Chatbox / Cursor / 浏览器助手）接入路由器共享 AI 总线。\n3. 发一条简单测试消息确认端到端通畅后，给我输出一份 4 行简洁的完工汇总（节点名、就绪引擎、实测耗时、后续如需撤回的位置）。</code></pre><p>---</p><h4>3. 常见问题（小白防呆）</h4><ul><li><b>问：网页终端里按 <code>Ctrl+V</code> 贴不进去命令怎么办？</b>  </li></ul><p>答：多数云厂商的 VNC 网页终端不支持 <code>Ctrl+V</code>，在终端窗口内点鼠标右键选择「粘贴」，或按 <code>Shift+Insert</code> 即可。</p><ul><li><b>问：如果我买的是 1G 或 2G 内存的小机器，跑 AI CLI 会卡死吗？</b>  </li></ul><p>答：一键安装脚本检测到物理内存 ≤ 2GB 且未开启 Swap 时，会自动创建 2GB 虚拟内存兜底，避免内存不足崩溃。</p><ul><li><b>问：配置完以后，我的电脑关机了，手机或其他同事还能用吗？</b>  </li></ul><p>答：可以。算力代理运行在你自己的 Linux 云服务器上并由成蹊路由器统一调度，电脑关机不影响 24×7 在线使用。</p>",
+      "sha256": "72d1fa0b97c7c037b4ae585a5a21bed82dbf3e32b3f18da4275820f83b53efff"
     }
   ]
 }
