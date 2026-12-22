@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>成蹊 CairnOS — 面向 AI 与出海团队的稳定办公路由系统</title>
+<title>成蹊 Cairn OS — 面向 AI 与出海团队的稳定办公路由系统</title>
 <meta name="description" content="成蹊 CairnOS · 面向 AI 与出海团队的稳定办公路由系统。提供终端级 1 对 1 专属通道锁定、多网段独立 Wi-Fi、新设备入网审批、零泄漏核验与透明接管；内置 AI 用量配额精算、异常消费雷达与 MCP 智能运维助手，全量配置 1:1 可视化白盒托管。">
 <meta name="keywords" content="成蹊,Cairn,CairnOS,成蹊CairnOS,AI办公路由系统,企业级AI网关,多设备网络分流,终端网络隔离,独立网段WiFi,新设备入网审批,AI费用精算,AI网关用量配额,防泄漏网关,MCP智能运维,白盒托管路由器">
 <meta property="og:type" content="website">
@@ -99,8 +99,12 @@ nav{
 }
 .nav-in{max-width:var(--maxw);margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:0;flex:0 0 auto}
-.logo .mark{width:30px;height:auto;flex:0 0 auto;object-fit:contain}
-.logo small{font-size:1em;font-weight:600;letter-spacing:.8px;line-height:1;margin-left:-4px;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.logo .mark{width:30px;height:30px;flex:0 0 auto;object-fit:contain}
+.logo .mark-light{display:none}
+html[data-theme="light"] .logo .mark-dark{display:none}
+html[data-theme="light"] .logo .mark-light{display:block}
+.logo small{font-size:1em;font-weight:700;letter-spacing:.8px;line-height:1;margin-left:-4px;background:linear-gradient(135deg,#FEF08A,#FBBF24 50%,#F59E0B);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+html[data-theme="light"] .logo small{background:linear-gradient(135deg,#F59E0B,#D97706);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .nav-links{display:flex;gap:18px;font-size:13px;color:var(--txt-2);white-space:nowrap}
 .nav-links a:hover{color:var(--txt)}
 .nav-cta{
@@ -835,7 +839,7 @@ table.matrix td .no{color:var(--txt-3)}
 <body>
 <nav>
   <div class="nav-in">
-    <a class="logo" href="#" data-view="home"><img class="mark" src="assets/logo/svg/gateway-mark.svg" alt="成蹊 CairnOS" width="30"><span>成蹊</span><small>OS</small></a>
+    <a class="logo" href="#" data-view="home"><img class="mark mark-dark" src="assets/logo/svg/gateway-mark.svg" alt="成蹊 Cairn OS" width="30" height="30"><img class="mark mark-light" src="assets/logo/svg/gateway-mark-flat.svg" alt="成蹊 Cairn OS" width="30" height="30"><span>成蹊</span><small>OS</small></a>
     <div class="nav-links" id="navLinks">
       <a href="#home" data-view="home" class="active">产品首页</a>
       <a href="#pricing" data-view="pricing">硬件与授权</a>
