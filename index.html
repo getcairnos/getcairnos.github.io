@@ -2088,10 +2088,10 @@ table.matrix td .no{color:var(--txt-3)}
         <h3>电脑助手 · 随身 AI 护航</h3>
         <p>自动检测并辅助配置本地开发环境与常用效率工具，支持出差漫游智能回连与随身 AI 护航，连上就能用。</p>
         <div class="dl-specs">
-          <div><span>版本</span><b class="dl-ver">v1.2.0</b></div>
-          <div><span>更新日期</span><b>2026-12-08</b></div>
-          <div><span>适用平台</span><b>Windows / macOS</b></div>
-          <div><span>校验说明</span><b>SHA-256 校验值随包附带</b></div>
+          <div><span>版本</span><b class="dl-ver">v1.9.12</b></div>
+          <div><span>更新日期</span><b>2026-12-22</b></div>
+          <div><span>适用平台</span><b>Windows 64 位（.zip 安装包）</b></div>
+          <div><span>校验说明</span><b>解压后双击安装 · 如遇提示点保留/仍要运行</b></div>
         </div>
         <div class="dl-actions">
           <button class="dl-btn primary" type="button" data-dl="桌面连接助手" data-dl-key="assistant">下载客户端</button>
@@ -2292,7 +2292,7 @@ table.matrix td .no{color:var(--txt-3)}
   /* ================= 云服务：初始化（真实持久化） ================= */
   /* ================= 下载直链配置 =================
     填入真实安装包 URL 即直接下载；留空则跳转反馈页预填「领取：XXX」。 */
-  var DOWNLOAD_LINKS = { assistant: '', ai_plugin: '', policy_pack: '' };
+  var DOWNLOAD_LINKS = { assistant: 'https://github.com/getcairnos/desktop/releases/download/v1.9.12/CairnHelper-Setup-v1.9.12-windows-amd64.zip', ai_plugin: '', policy_pack: '' };
 
   var CLOUD_OK = false, cloud = null;
   try {
@@ -2861,7 +2861,7 @@ table.matrix td .no{color:var(--txt-3)}
       b.textContent = originalText;
       if(url){
         var a = document.createElement('a');
-        a.href = url; a.rel = 'noopener';
+        a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
         return;
       }
