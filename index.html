@@ -79,7 +79,7 @@ html[data-theme="light"]{
   --amber:#d97706;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{overflow-x:hidden;max-width:100vw}
+html,body{overflow-x:clip;max-width:100vw}
 html{scroll-behavior:smooth}
 body{
   background:var(--bg);
@@ -94,9 +94,11 @@ a{color:inherit;text-decoration:none}
 /* ---------- nav ---------- */
 nav{
   position:sticky;top:0;z-index:50;
-  background:rgba(10,14,20,.82);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
+  background:rgba(10,14,20,.86);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(240,169,60,.24);
+  box-shadow:0 4px 20px rgba(0,0,0,.22);
 }
 .nav-in{max-width:var(--maxw);margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:0;flex:0 0 auto}
@@ -418,9 +420,46 @@ html[data-theme="light"] .tg-channel-card{background:rgba(37,99,235,.05);border-
 .copy-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--accent);border:1px solid rgba(61,139,253,.4);background:rgba(61,139,253,.08);border-radius:7px;padding:7px 12px;cursor:pointer}
 .copy-btn:hover{background:rgba(61,139,253,.18)}
 .form-tip{font-size:11.5px;color:var(--txt-3);margin-top:8px}
-.float-support{position:fixed;right:22px;bottom:22px;z-index:60;background:var(--accent);color:#fff;border:none;border-radius:50px;padding:12px 18px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 8px 30px rgba(61,139,253,.4);display:flex;align-items:center;gap:8px}
-.float-support:hover{background:#2f7ae8}
-@media(max-width:560px){.float-support{right:14px;bottom:14px;padding:10px 14px;font-size:13px}}
+.float-dock{
+  position:fixed;right:22px;bottom:24px;z-index:60;
+  width:58px;display:flex;flex-direction:column;
+  background:rgba(13,19,27,.88);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border:1px solid rgba(240,169,60,.42);border-radius:16px;
+  box-shadow:0 12px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(254,240,138,.12);
+  overflow:hidden;
+}
+.float-dock-btn{
+  appearance:none;background:transparent;border:none;width:100%;
+  color:var(--txt);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:11px 4px;font-size:11px;font-weight:600;line-height:1.1;
+  transition:background .18s ease,color .18s ease;
+}
+.float-dock-btn svg{width:18px;height:18px;flex:0 0 auto;stroke:var(--amber);transition:transform .18s ease,stroke .18s ease}
+.float-dock-btn:hover{background:rgba(240,169,60,.14);color:#fef08a}
+.float-dock-btn:hover svg{transform:translateY(-1px);stroke:#fef08a}
+.float-dock-top{
+  max-height:0;opacity:0;padding-top:0;padding-bottom:0;
+  border-top:0 solid transparent;pointer-events:none;overflow:hidden;
+  transition:max-height .24s ease,opacity .22s ease,padding .22s ease,border-color .22s ease,background .18s ease,color .18s ease;
+}
+.float-dock-top.show{
+  max-height:60px;opacity:1;padding:10px 4px;
+  border-top:1px solid rgba(240,169,60,.22);pointer-events:auto;
+}
+html[data-theme="light"] .float-dock{
+  background:rgba(255,255,255,.92);border-color:rgba(217,119,6,.38);
+  box-shadow:0 10px 28px rgba(15,23,42,.12);
+}
+html[data-theme="light"] .float-dock-btn{color:#0f172a}
+html[data-theme="light"] .float-dock-btn:hover{background:rgba(217,119,6,.1);color:#b45309}
+html[data-theme="light"] .float-dock-btn:hover svg{stroke:#b45309}
+@media(max-width:560px){
+  .float-dock{right:14px;bottom:16px;width:52px;border-radius:14px}
+  .float-dock-btn{padding:9px 4px;font-size:10.5px}
+  .float-dock-btn svg{width:16px;height:16px}
+}
 
 /* ---------- 移动端汉堡菜单 ---------- */
 .menu-btn{display:none;background:none;border:1px solid var(--line-2);border-radius:8px;width:40px;height:40px;color:var(--txt);font-size:20px;cursor:pointer;line-height:1}
@@ -743,7 +782,7 @@ html[data-theme="light"] .tg-channel-card{background:rgba(37,99,235,.05);border-
   transition:border-color .15s,color .15s,background .15s;flex:0 0 auto;
 }
 .theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
-html[data-theme="light"] nav{background:rgba(246,248,252,.9)}
+html[data-theme="light"] nav{background:rgba(246,248,252,.92);border-bottom-color:rgba(217,119,6,.22);box-shadow:0 4px 16px rgba(15,23,42,.06)}
 html[data-theme="light"] .mobile-nav{background:rgba(246,248,252,.98);box-shadow:0 14px 30px rgba(15,23,42,.12)}
 html[data-theme="light"] .stats{background:rgba(255,255,255,.9)}
 html[data-theme="light"] .device{background:linear-gradient(180deg,#ffffff,#f1f5f9);box-shadow:0 20px 60px rgba(15,23,42,.12)}
@@ -2331,7 +2370,16 @@ table.matrix td .no{color:var(--txt-3)}
     <p class="foot-note" style="margin-top:16px">备案号占位：正式上线时补充 ICP 备案信息。本产品用于合法合规的企业网络隔离、多终端分流与智能运维管理，用户须遵守所在地区法律法规。</p>
   </div>
 </footer>
-<button class="float-support" type="button" data-open-contact>💬 在线咨询</button>
+<div class="float-dock" aria-label="快捷操作">
+  <button class="float-dock-btn float-dock-consult" type="button" data-open-contact aria-label="在线咨询" title="在线咨询">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>咨询</span>
+  </button>
+  <button class="float-dock-btn float-dock-top" type="button" id="backToTopBtn" aria-label="返回顶部" title="返回顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+    <span>顶部</span>
+  </button>
+</div>
 <div class="modal-mask" id="contactModal">
   <div class="modal" role="dialog" aria-modal="true" aria-label="即时咨询">
     <button class="modal-close" type="button" data-close-modal>×</button>
@@ -2563,6 +2611,18 @@ table.matrix td .no{color:var(--txt-3)}
   document.querySelectorAll('[data-close-modal]').forEach(function(el){ el.addEventListener('click', function(){ closeModal(el.closest('.modal-mask')); }); });
   document.querySelectorAll('.modal-mask').forEach(function(mask){ mask.addEventListener('click', function(e){ if(e.target===mask) closeModal(mask); }); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeModal(contactModal); closeModal(textModal); } });
+  /* ================= 右下角悬浮条：返回顶部自动浮现 ================= */
+  var backToTopBtn = document.getElementById('backToTopBtn');
+  if (backToTopBtn) {
+    var syncBackToTop = function(){
+      backToTopBtn.classList.toggle('show', window.scrollY > 360);
+    };
+    window.addEventListener('scroll', syncBackToTop, { passive: true });
+    syncBackToTop();
+    backToTopBtn.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
   var legalText = {
     terms:['服务条款','本站内容仅供产品了解与商务评估。购买、部署与使用本产品前，请与销售确认具体型号、授权范围、服务支持与交付条款；产品规格与功能以实际交付版本为准。'],
     privacy:['隐私政策','本站表单（咨询、求助、需求与报价）提交的信息仅用于问题跟进与商务沟通，保存于云端记录系统，不会公开披露。你可在提交时说明删除诉求。设备型号与固件版本用于更快定位问题。'],
