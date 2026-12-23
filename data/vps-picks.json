@@ -43,7 +43,10 @@
       "recommended_spec": "KVM · 1C1G+ · 安全组放行 TCP 22 / 443",
       "line_advice_direct": "选购后请在阿里云安全组放行 TCP 22（SSH）与 TCP 443，系统选择 Debian 12，即可使用 60 秒一键接入。",
       "line_advice_transit": "阿里云香港地域延迟低、抖动小，适合作为团队合规前置中转节点，配合海外标准云主机使用。",
-      "official_url": "https://www.aliyun.com/",
+      "official_url": "https://www.aliyun.com/minisite/goods?userCode=jw5z3udv",
+      "is_ad": true,
+      "ad_label": "广告",
+      "promo_desc": "阿里云官方云大使通道 · 新客户首购享 8 折官方补贴",
       "verified": true,
       "verified_at": "2026-12-23"
     },
