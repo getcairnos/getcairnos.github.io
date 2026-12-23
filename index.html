@@ -333,7 +333,43 @@ details.faq p{font-size:13.5px;color:var(--txt-2);padding:0 0 18px;line-height:1
 .cta-band .hero-cta{justify-content:center}
 
 /* footer */
-footer{border-top:1px solid var(--line);padding:36px 0;font-size:13px;color:var(--txt-3)}
+footer{border-top:1px solid var(--line);padding:44px 0 36px;font-size:13px;color:var(--txt-3)}
+.foot-contact{
+  display:flex;justify-content:space-between;align-items:center;gap:28px;
+  background:linear-gradient(135deg,rgba(240,169,60,.08),rgba(19,26,36,.92) 55%,rgba(61,139,253,.07));
+  border:1px solid rgba(240,169,60,.32);border-radius:var(--radius);
+  padding:24px 28px;margin-bottom:28px;
+}
+html[data-theme="light"] .foot-contact{
+  background:linear-gradient(135deg,rgba(217,119,6,.07),#ffffff 55%,rgba(37,99,235,.05));
+  border-color:rgba(217,119,6,.3);
+}
+.foot-contact-info{flex:1;min-width:0}
+.foot-contact-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:600;letter-spacing:1.2px;
+  color:var(--amber);background:rgba(240,169,60,.12);
+  border:1px solid rgba(240,169,60,.35);border-radius:999px;
+  padding:3px 11px;margin-bottom:10px;
+}
+.foot-contact-info h3{font-size:20px;font-weight:700;color:var(--txt);margin-bottom:6px;line-height:1.35}
+.foot-contact-helper{font-size:14px;color:var(--amber);font-weight:500;margin-bottom:10px}
+.foot-contact-desc{font-size:13px;color:var(--txt-2);line-height:1.75;max-width:600px;margin-bottom:14px}
+.foot-contact-tg{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--txt-2)}
+.foot-contact-tg a{color:var(--accent);font-weight:500}
+.foot-contact-tg a:hover{text-decoration:underline}
+.foot-contact-qr{
+  flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;
+  background:#ffffff;border:1px solid rgba(240,169,60,.45);border-radius:12px;
+  padding:8px;box-shadow:0 12px 32px rgba(0,0,0,.35);
+}
+html[data-theme="light"] .foot-contact-qr{box-shadow:0 10px 24px rgba(15,23,42,.1)}
+.foot-contact-qr img{display:block;width:132px;height:205px;object-fit:contain;border-radius:6px}
+.foot-contact-qr span{font-size:11px;color:#475569;font-weight:500;line-height:1.2}
+@media(max-width:720px){
+  .foot-contact{flex-direction:column;align-items:flex-start;padding:20px}
+  .foot-contact-qr{align-self:center}
+}
 .foot-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
 .foot-links{display:flex;gap:16px;flex-wrap:wrap}
 .foot-links a:hover{color:var(--accent)}
@@ -347,10 +383,13 @@ footer{border-top:1px solid var(--line);padding:36px 0;font-size:13px;color:var(
 .modal-close:hover{color:var(--txt)}
 .modal h3{font-size:21px;margin-bottom:6px}
 .modal .m-sub{font-size:13px;color:var(--txt-2);margin-bottom:20px}
-.qr-row{display:flex;gap:16px;align-items:center;margin-bottom:18px}
-.qr-box{width:120px;height:120px;flex:0 0 auto;border:1px dashed var(--line-2);border-radius:10px;background:repeating-linear-gradient(45deg,#0d131b,#0d131b 6px,#111925 6px,#111925 12px);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--txt-3);padding:8px;line-height:1.5}
-.qr-box img{width:100%;height:100%;object-fit:contain;border-radius:6px}
+.qr-row{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+.qr-box{width:144px;flex:0 0 auto;border:1px solid rgba(240,169,60,.45);border-radius:12px;background:#ffffff;display:flex;align-items:center;justify-content:center;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.qr-box img{display:block;width:132px;height:205px;object-fit:contain;border-radius:6px}
+@media(max-width:480px){.qr-row{flex-direction:column;align-items:flex-start}.qr-box{align-self:center}}
 .qr-info{flex:1;min-width:0}
+.qr-info .qr-title{font-size:15px;font-weight:600;color:var(--txt);margin-bottom:6px}
+.qr-info .qr-helper{font-size:13px;color:var(--amber);font-weight:500;margin-bottom:10px}
 .qr-info p{font-size:12.5px;color:var(--txt-2);margin-bottom:10px}
 .copy-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--accent);border:1px solid rgba(61,139,253,.4);background:rgba(61,139,253,.08);border-radius:7px;padding:7px 12px;cursor:pointer}
 .copy-btn:hover{background:rgba(61,139,253,.18)}
@@ -709,7 +748,7 @@ html[data-theme="light"] .ui-shot{box-shadow:0 14px 36px rgba(15,23,42,.08)}
 html[data-theme="light"] .chat{box-shadow:0 14px 36px rgba(15,23,42,.08)}
 html[data-theme="light"] .modal-mask{background:rgba(15,23,42,.45)}
 html[data-theme="light"] .modal{box-shadow:0 24px 60px rgba(15,23,42,.2)}
-html[data-theme="light"] .qr-box{background:repeating-linear-gradient(45deg,#f8fafc,#f8fafc 6px,#eef2f7 6px,#eef2f7 12px)}
+html[data-theme="light"] .qr-box{background:#ffffff;box-shadow:0 8px 20px rgba(15,23,42,.1)}
 html[data-theme="light"] .lead-form input,
 html[data-theme="light"] .lead-form textarea,
 html[data-theme="light"] .lead-form select{background:#f8fafc}
@@ -2179,7 +2218,7 @@ table.matrix td .no{color:var(--txt-3)}
         <h3>不止一种方式找到我们</h3>
         <p>如果你更习惯即时沟通，可以先扫码加客服；如果想把问题描述得更完整，右侧表单更合适——它会随消息一起送达团队。</p>
         <div class="fb-channels">
-          <div class="fb-channel"><div class="ci">微</div><div><b>微信 / 企业微信客服</b><span>扫码添加，或直接复制微信号</span></div></div>
+          <div class="fb-channel"><div class="ci">微</div><div><b>微信咨询（企业与团队部署）</b><span>添加请备注「公司/团队人数 + 使用场景」 · <a href="#contactModal" data-open-contact style="color:var(--accent)">扫码添加 ↗</a></span></div></div>
           <div class="fb-channel"><div class="ci">TG</div><div><b>Telegram 官方社群与自助服务</b><span>频道 <a href="https://t.me/getcairnos" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">@getcairnos</a> · 交流群 <a href="https://t.me/getcairnos_chat" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">@getcairnos_chat</a> · 助手 <a href="https://t.me/cairnos_bot" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">@cairnos_bot</a></span></div></div>
           <div class="fb-channel"><div class="ci">表</div><div><b>在线表单留言</b><span>问题、需求、采购咨询均可提交</span></div></div>
           <div class="fb-channel"><div class="ci">书</div><div><b>先看使用指南</b><span>常见问题往往已有现成答案</span></div></div>
@@ -2240,6 +2279,26 @@ table.matrix td .no{color:var(--txt-3)}
 </div>
 <footer id="footer">
   <div class="wrap">
+    <div class="foot-contact" id="contactSection">
+      <div class="foot-contact-info">
+        <span class="foot-contact-tag">ENTERPRISE &amp; TEAM CONSULTING</span>
+        <h3>微信咨询（企业与团队部署）</h3>
+        <div class="foot-contact-helper">添加请备注「公司/团队人数 + 使用场景」</div>
+        <p class="foot-contact-desc">面向企业与研发团队的批量部署方案、严选硬件选型、四档软件授权与定制交付咨询。扫码直连架构顾问，快速评估匹配方案。</p>
+        <div class="foot-contact-tg">
+          <span>Telegram 官方社群：</span>
+          <a href="https://t.me/getcairnos" target="_blank" rel="noopener noreferrer">@getcairnos</a>
+          <span>·</span>
+          <a href="https://t.me/getcairnos_chat" target="_blank" rel="noopener noreferrer">@getcairnos_chat</a>
+          <span>·</span>
+          <a href="https://t.me/cairnos_bot" target="_blank" rel="noopener noreferrer">@cairnos_bot</a>
+        </div>
+      </div>
+      <div class="foot-contact-qr">
+        <img src="assets/wechat-qr-cairn.png" alt="成蹊 CairnOS 微信团队部署咨询二维码" width="132" height="205" loading="lazy" decoding="async">
+        <span>微信扫码 · 团队部署咨询</span>
+      </div>
+    </div>
     <div class="foot-in">
       <span>© 2026 成蹊 CairnOS · 稳定、高效的团队 AI 办公网络底座</span>
       <div class="foot-links">
@@ -2268,10 +2327,11 @@ table.matrix td .no{color:var(--txt-3)}
     <h3>聊聊你的网络方案</h3>
     <p class="m-sub">告诉我你的业务场景和设备规模，我们帮你配方案、报价格。</p>
     <div class="qr-row">
-      <div class="qr-box"><!-- 替换：&lt;img src="wechat-qr.png" alt="微信二维码"&gt; --><span>微信 / 企微<br>二维码<br>待替换</span></div>
+      <div class="qr-box"><img src="assets/wechat-qr-cairn.png" alt="成蹊 CairnOS 微信团队部署咨询二维码" width="132" height="205" loading="lazy" decoding="async"></div>
       <div class="qr-info">
-        <p>扫码添加客服，或直接复制微信号：</p>
-        <button class="copy-btn" type="button" data-copy="客服微信号待替换">⧉ 复制微信号</button>
+        <div class="qr-title">微信咨询（企业与团队部署）</div>
+        <div class="qr-helper">添加请备注「公司/团队人数 + 使用场景」</div>
+        <p>扫码添加团队部署顾问，快速获取硬件选型、团队授权与多机部署建议。</p>
         <p style="margin-top:10px;margin-bottom:0;font-size:12px">Telegram：<a href="https://t.me/getcairnos" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">@getcairnos</a> · <a href="https://t.me/getcairnos_chat" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">@getcairnos_chat</a> · <a href="https://t.me/cairnos_bot" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">@cairnos_bot</a></p>
       </div>
     </div>
