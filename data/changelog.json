@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "visibility_filter": "public",
-  "generated_at": "2026-12-22T23:55:00.000Z",
-  "count": 18,
+  "generated_at": "2026-12-23T03:49:49.938Z",
+  "count": 15,
   "entries": [
     {
       "version": "Unreleased",
@@ -18,56 +18,7 @@
         {
           "tag": "优化",
           "group": "优化",
-          "text": "持续完善多机型（EasePi R1 / Cudy TR3600 v1）双层签名 OTA 灰度发布与快速回滚体验。"
-        }
-      ]
-    },
-    {
-      "version": "CairnOS v1.0.0",
-      "date": "2026-12-22",
-      "status": "released",
-      "meta": "适用通道：stable ｜ 适用产品：成蹊 CairnOS 路由器系统（ARM64 / x86_64）｜ 官方发布页：https://github.com/getcairnos/router/releases/tag/v1.0.0",
-      "items": [
-        {
-          "tag": "成蹊 CairnOS v1.0.0 正式版发布",
-          "group": "正式版发布（Released）",
-          "text": "稳定全球 AI 办公网络底座正式版上线，提供终端 1 对 1 专属通道锁定、双层签名 OTA（默认接入国内高速 COS 与 GitHub 双源）、白盒透明变更回执与一键快照撤回，并全面对齐电脑助手 v1.9.15 与浏览器插件 v4.5.1 三端协同基线。"
-        },
-        {
-          "tag": "黑金 A2 品牌视觉体系与主域 cairnos.net 启用",
-          "group": "品牌与体验升级（Improved）",
-          "text": "官网、管理后台、浏览器插件与电脑助手统一焕新为成蹊 Cairn OS 黑金 A2 品牌标识，官网正式启用主域 https://cairnos.net/。"
-        }
-      ]
-    },
-    {
-      "version": "Desktop v1.9.15",
-      "date": "2026-12-22",
-      "status": "released",
-      "meta": "适用通道：stable ｜ 适用产品：AI 电脑助手（CairnHelper · Windows x64）｜ 官方发布页：https://github.com/getcairnos/desktop/releases/tag/v1.9.15",
-      "items": [
-        {
-          "tag": "全套 Windows 正式安装包与双源高速分发",
-          "group": "正式版发布（Released）",
-          "text": "正式发布单文件免 UAC 安装器 CairnHelper-Setup-v1.9.15-windows-amd64.exe、压缩安装版 CairnHelper-Setup-v1.9.15-windows-amd64.zip 及便携绿色版 CairnHelper-v1.9.15-windows-amd64.zip，GitHub Release 与国内高速 COS 镜像 SHA-256 逐字节一致。"
-        },
-        {
-          "tag": "随身 AI 护航与本机环境自愈持续加固",
-          "group": "体验优化（Improved）",
-          "text": "进一步优化出差漫游回连稳定性、系统服务通道自检与本机开发工具代理清理体检体验，全面对齐成蹊 CairnOS v1.0.0 路由器系统。"
-        }
-      ]
-    },
-    {
-      "version": "Extension v4.5.1",
-      "date": "2026-12-22",
-      "status": "released",
-      "meta": "适用通道：stable ｜ 适用产品：AI 浏览器插件（Chrome / Edge · Manifest V3）｜ 官方发布页：https://github.com/getcairnos/extension/releases/tag/v4.5.1",
-      "items": [
-        {
-          "tag": "新增 6 项一键自检与黑金 A2 品牌新 Logo",
-          "group": "新增功能与视觉升级（Added & Improved）",
-          "text": "内置 6 项一键自检快速排查当前网页与路由器协同状态；全面升级扩展图标与页内悬浮路由卡片为成蹊 Cairn OS 黑金 A2 标识，正式包 cairn-browser-assistant-v4.5.1.zip 已同步上架 GitHub Release 与国内高速镜像。"
+          "text": "持续完善多机型（EasePi R1 / Cudy TR3600 v1 / Cudy TR3000 v1）双层签名 OTA 灰度发布与快速回滚体验。"
         }
       ]
     },
