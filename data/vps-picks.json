@@ -1,0 +1,51 @@
+{
+  "schema_version": "cairnos.vps.picks.v1",
+  "updated_at": "2026-12-23",
+  "isp_guidance": {
+    "china_telecom": {
+      "label": "中国电信",
+      "direct": "电信直连优先选择 CN2 GIA 或 AS9929 精品回程线路；预算充足可选 CN2 GIA，追求高性价比可选美西双 ISP AS9929。",
+      "hk_transit": "若已配置香港低延迟中转，落地机只需关注纯净美西双 ISP 住宅 IP 与稳定带宽，三网晚高峰延迟更平稳。"
+    },
+    "china_unicom": {
+      "label": "中国联通",
+      "direct": "联通直连优先选择 AS9929 线路，回程路由契合度高、性价比突出，单人日常办公与 AI 协作直连体验顺畅。",
+      "hk_transit": "搭配香港中转后，可进一步降低跨洋抖动并长期固定美西住宅出口 IP，适合团队高频并发使用。"
+    },
+    "china_mobile": {
+      "label": "中国移动",
+      "direct": "移动直连建议优先选择 CMIN2 线路；若选美西 AS9929 住宅 IP，晚高峰建议搭配香港中转以获得更稳定体验。",
+      "hk_transit": "移动宽带配合香港中转接入美西双 ISP 住宅 VPS 是高性价比稳态组合，既控抖动又保固定住宅出口。"
+    },
+    "overseas": {
+      "label": "海外/企业专线",
+      "direct": "当前网络直连美西链路质量通常较佳，直接选用纯净美西双 ISP 静态住宅 VPS 即可快速接入。",
+      "hk_transit": "如需统一团队多地出口或增强链路冗余，可按需搭配香港中转节点形成稳定双跳。"
+    },
+    "unknown": {
+      "label": "暂未识别宽带",
+      "direct": "通用建议：电信优先 CN2 GIA / AS9929，联通优先 AS9929，移动优先 CMIN2 或配香港中转；系统统一推荐 Debian 12 + KVM 1C1G。",
+      "hk_transit": "配置香港中转后对落地机直连路线依赖大幅降低，优先选择稳定纯净的美西双 ISP 静态住宅 VPS 即可。"
+    }
+  },
+  "providers": [
+    {
+      "id": "lisahost-us-9929",
+      "name": "LisaHost（丽萨主机）美西双 ISP 住宅 VPS",
+      "region": "美国 · 洛杉矶（美西）",
+      "recommended_isp": ["china_unicom", "china_telecom", "china_mobile_with_hk_transit"],
+      "line_type": "AS9929 / 双 ISP 静态住宅 IP",
+      "recommended_os": "Debian 12 (64-bit)",
+      "recommended_spec": "KVM · 1C1G · 443 端口空闲",
+      "line_advice_direct": "联通 AS9929 直连契合度高，电信日常均衡；移动晚高峰建议配香港中转。",
+      "line_advice_transit": "配合香港低延迟中转，三网晚高峰更稳，且长期固定美西双 ISP 静态住宅出口。",
+      "affiliate_url": "https://lisahost.com/aff.php?aff=18657",
+      "coupon_reveal": "after_aff_click",
+      "pre_click_hint": "通过专属合作通道注册，完成后立即解锁 9 折循环优惠码（首单与续费同享）",
+      "coupon_code": "TS-CBP205DQJE",
+      "coupon_desc": "全场 9 折循环优惠码（首单与续费同享，如 AS9929 基础版 ¥88/月 折后 ¥79.20/月）",
+      "verified": true,
+      "verified_at": "2026-12-23"
+    }
+  ]
+}
