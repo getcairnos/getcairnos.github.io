@@ -2212,7 +2212,7 @@ table.matrix td .no{color:var(--txt-3)}
           <button class="dl-btn primary" type="button" data-dl="AI 电脑助手 v1.14.8 国内镜像" data-dl-key="assistant_cos">国内高速下载 (.zip)</button>
           <button class="dl-btn" type="button" data-dl="AI 电脑助手 v1.14.8 安装版" data-dl-key="assistant">GitHub 下载 (.zip)</button>
         </div>
-        <div class="dl-sublinks"><span>其他格式：</span><a href="https://github.com/getcairnos/desktop/releases/download/v1.14.8/CairnHelper-Setup-v1.14.8-windows-amd64.exe" target="_blank" rel="noopener noreferrer">单文件安装器 (.exe)</a><span>·</span><a href="https://github.com/getcairnos/desktop/releases/download/v1.14.8/CairnHelper-v1.14.8-windows-amd64.zip" target="_blank" rel="noopener noreferrer">便携绿色版 (.zip)</a></div>
+        <div class="dl-sublinks"><span>其他源/格式：</span><a href="https://dl.cairnos.net/desktop/CairnHelper-Setup-v1.14.8-windows-amd64.zip" target="_blank" rel="noopener noreferrer">全球 CDN (.zip)</a><span>·</span><a href="https://github.com/getcairnos/desktop/releases/download/v1.14.8/CairnHelper-Setup-v1.14.8-windows-amd64.exe" target="_blank" rel="noopener noreferrer">单文件安装器 (.exe)</a><span>·</span><a href="https://github.com/getcairnos/desktop/releases/download/v1.14.8/CairnHelper-v1.14.8-windows-amd64.zip" target="_blank" rel="noopener noreferrer">便携绿色版 (.zip)</a></div>
         <div class="dl-smartscreen-tip">开源代码签名审核中，首次运行若遇 Windows 安全提示，点「更多信息 → 仍要运行」即可。</div>
       </div>
       <div class="dl-card">
@@ -2229,7 +2229,7 @@ table.matrix td .no{color:var(--txt-3)}
           <button class="dl-btn primary" type="button" data-dl="AI 浏览器插件 v4.5.3 国内镜像" data-dl-key="extension_cos">国内高速下载 (.zip)</button>
           <button class="dl-btn" type="button" data-dl="AI 浏览器插件 v4.5.3" data-dl-key="extension">GitHub 下载 (.zip)</button>
         </div>
-        <div class="dl-sublinks"><span>更多：</span><a href="https://github.com/getcairnos/extension/releases/tag/v4.5.3" target="_blank" rel="noopener noreferrer">v4.5.3 发布说明 ↗</a><span>·</span><a href="#docs" data-view="docs" data-doc-open="kb-008-browser-and-desktop-assistant">安装配对指南</a></div>
+        <div class="dl-sublinks"><span>更多：</span><a href="https://dl.cairnos.net/extension/cairn-browser-assistant-v4.5.3.zip" target="_blank" rel="noopener noreferrer">全球 CDN (.zip)</a><span>·</span><a href="https://github.com/getcairnos/extension/releases/tag/v4.5.3" target="_blank" rel="noopener noreferrer">v4.5.3 发布说明 ↗</a><span>·</span><a href="#docs" data-view="docs" data-doc-open="kb-008-browser-and-desktop-assistant">安装配对指南</a></div>
       </div>
     </div>
     <!-- 官方纯白应用市场（自动同步自 CairnOS Official Apps） -->
@@ -2430,9 +2430,11 @@ table.matrix td .no{color:var(--txt-3)}
   var DOWNLOAD_LINKS = {
     router: 'https://github.com/getcairnos/router/releases/tag/v1.0.12',
     assistant: 'https://github.com/getcairnos/desktop/releases/download/v1.14.8/CairnHelper-Setup-v1.14.8-windows-amd64.zip',
-    assistant_cos: 'https://cairn-test-1251061640.cos.ap-guangzhou.myqcloud.com/desktop/CairnHelper-Setup-v1.14.8-windows-amd64.zip',
+    assistant_cos: 'https://cairnos-1251061640.cos.ap-guangzhou.myqcloud.com/desktop/CairnHelper-Setup-v1.14.8-windows-amd64.zip',
+    assistant_r2: 'https://dl.cairnos.net/desktop/CairnHelper-Setup-v1.14.8-windows-amd64.zip',
     extension: 'https://github.com/getcairnos/extension/releases/download/v4.5.3/cairn-browser-assistant-v4.5.3.zip',
-    extension_cos: 'https://cairn-test-1251061640.cos.ap-guangzhou.myqcloud.com/extension/cairn-browser-assistant-v4.5.3.zip'
+    extension_cos: 'https://cairnos-1251061640.cos.ap-guangzhou.myqcloud.com/extension/cairn-browser-assistant-v4.5.3.zip',
+    extension_r2: 'https://dl.cairnos.net/extension/cairn-browser-assistant-v4.5.3.zip'
   };
 
   var CLOUD_OK = false, cloud = null;
