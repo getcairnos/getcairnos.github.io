@@ -136,8 +136,10 @@ html[data-theme="light"] .logo small{background:linear-gradient(135deg,#F59E0B,#
   border-radius:999px;padding:5px 14px;margin-bottom:22px;
 }
 .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-2)}
-h1{font-size:clamp(28px,3.1vw,40px);line-height:1.25;font-weight:700;letter-spacing:.3px;text-wrap:balance}
+h1{font-size:clamp(26px,2.85vw,39px);line-height:1.28;font-weight:700;letter-spacing:.2px;text-wrap:balance}
 @media(min-width:900px){h1 .h1-line1{white-space:nowrap}}
+h1 .hero-ai{color:#fbbf24;font-weight:800;letter-spacing:.4px}
+html[data-theme="light"] h1 .hero-ai{color:#d97706}
 h1 .hl{color:var(--accent)}
 .hero-slogan{margin-top:14px;font-size:18px;color:var(--accent-2);font-weight:600;letter-spacing:1px}
 .hero-sub{margin-top:16px;font-size:17px;color:var(--txt-2);max-width:520px}
@@ -1017,9 +1019,9 @@ table.matrix td .no{color:var(--txt-3)}
 <header class="hero">
   <div class="wrap hero-in">
     <div>
-      <span class="badge">成蹊 CairnOS · 智能路由系统</span>
-      <h1><span class="h1-line1">专为AI办公与团队协作打造的</span><br><span class="hl">智能路由系统</span></h1>
-      <p class="hero-slogan">成蹊 CairnOS · 专为 AI 办公与团队协作打造的智能路由系统</p>
+      <span class="badge">成蹊 CairnOS · v1.0.15</span>
+      <h1><span class="h1-line1">专为 <span class="hero-ai">AI</span> 办公与团队协作打造的</span><br><span class="hl">智能路由系统</span></h1>
+      <p class="hero-slogan">先搞定「稳」和「快」，再帮你真正「省钱」和「赚钱」</p>
       <p class="hero-lead">插上网线就能把多台设备的网络管稳、分清：不同设备各走各的专属线路，日常办公照常直连；遇到问题直接说人话让 AI 帮查。</p>
       <div class="tier-banner">
         <span class="tier-chip"><b>稳</b> 不断线 · 刷不死 · 不串线</span>
@@ -1065,7 +1067,7 @@ table.matrix td .no{color:var(--txt-3)}
         <button type="button" class="scene" data-scene="shop"><small>LAN2</small>终端隔离</button>
         <button type="button" class="scene" data-scene="mcp"><small>LAN3</small>MCP 运维</button>
       </div>
-      <div class="device-label">成蹊 CairnOS · 智能路由系统</div>
+      <div class="device-label">成蹊 CairnOS · 本地运行示意</div>
     </div>
   </div>
 </header>
