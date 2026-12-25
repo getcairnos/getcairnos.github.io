@@ -10,8 +10,8 @@
 - 基础底座永久免费、绝不变砖：支持联网领取 7 天全功能体验，授权到期自动优雅降级为基础版
 
 ## 最新正式版本（更新日期：2026-12-25）
-- 成蹊 CairnOS 路由器系统：v1.0.14（https://github.com/getcairnos/router/releases/tag/v1.0.14）
-- AI 电脑助手（Desktop Helper）：v1.15.1（https://github.com/getcairnos/desktop/releases/tag/v1.15.1）
+- 成蹊 CairnOS 路由器系统：v1.0.15（https://github.com/getcairnos/router/releases/tag/v1.0.15）
+- AI 电脑助手（Desktop Helper）：v1.15.2（https://github.com/getcairnos/desktop/releases/tag/v1.15.2）
 - AI 浏览器插件（Browser Assistant）：v4.5.5（https://github.com/getcairnos/extension/releases/tag/v4.5.5）
 
 ## 认证支持机型（BYOH 自购通用硬件）
