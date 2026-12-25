@@ -1189,6 +1189,7 @@ table.matrix td .no{color:var(--txt-3)}
           <div><span>认证硬件版本</span><b>HW: TR3600 V1.0（核对机身底部铭牌）</b></div>
           <div><span>处理器与存储</span><b>MediaTek MT7987B 双核 2.0GHz · 512MB DDR4 / 256MB NAND</b></div>
           <div><span>接口与无线</span><b>2.5G WAN + 2.5G LAN + 多千兆口 · BE3600 双频 Wi-Fi 7</b></div>
+          <div><span>硬件管家</span><b>内置 PWM 风扇静音温控曲线、夜间熄灯与物理拨片联动</b></div>
           <div><span>防变砖架构</span><b>原生 A/B 双槽位自动回退 + 60 秒 OTA 上线自检</b></div>
           <div><span>默认无线态</span><b>2.4G: OpenWrt / 5G: OpenWrt-5G / 默认密码: 12345678</b></div>
           <div><span>适用场景</span><b>独立开发者、重度 AI 个人、无线 + 有线混合办公团队</b></div>
@@ -1615,7 +1616,7 @@ table.matrix td .no{color:var(--txt-3)}
       <div class="card">
         <div class="ico" style="background:rgba(240,169,60,.14);color:var(--amber)">¥</div>
         <h3>AI 费用精算，成本透明可控</h3>
-        <p>多厂商官方刊例价实时核算、峰谷与 Batch 半价精确计账、实时汇率换算、在途预扣防并发超支——网关零篡改、字节级透传，绝不擅自降级或替换模型。</p>
+        <p>多厂商官方刊例价实时核算、峰谷分时精确计账、实时汇率换算、在途预扣防并发超支——网关零篡改、字节级透传，绝不擅自降级或替换模型。</p>
         <span class="sub">四大异常消费雷达，见下方专区</span>
       </div>
       <div class="card">
@@ -1635,8 +1636,8 @@ table.matrix td .no{color:var(--txt-3)}
       </div>
       <div class="card">
         <div class="ico" style="background:rgba(61,139,253,.12);color:var(--accent)">◈</div>
-        <h3>主流 AI 开发工具自动适配</h3>
-        <p>内置持续更新的 AI 服务域名库，研发终端接入网络即自动识别并按策略分流——无需逐台配置客户端，插上网线即享稳定开发环境。</p>
+        <h3>主流 AI 开发工具与本地算力协同</h3>
+        <p>内置持续更新的 AI 服务域名库，研发终端接入即自动分流；配合 AI 服务插件可零安装发现局域网本地算力（Ollama / LM Studio / vLLM）并支持 WOL 按需唤醒与云端模型智能回退。</p>
       </div>
       <div class="card">
         <div class="ico" style="background:rgba(61,139,253,.12);color:var(--accent)">◆</div>
@@ -1930,9 +1931,9 @@ table.matrix td .no{color:var(--txt-3)}
       <h3>微内核透明底座，与现有企业办公网络无缝协同</h3>
       <p>成蹊定位于底层网络路由与隔离治理层，不改变现有办公终端与业务系统的使用习惯。无论是有线工作站、无线移动终端还是云端研发环境，都能在统一的可视化 WebUI 与 MCP 协议下实现透明托管与安全隔离。</p>
       <div class="synergy-grid">
-        <div class="synergy-item"><b>研发工作站 + 网关</b><p>IDE 与 AI 工具流量自动识别分流，配合费用精算账本与异常雷达，研发效率与成本可控兼得。</p></div>
-        <div class="synergy-item"><b>多终端办公网 + 网关</b><p>物理设备固定专属地址与分组隔离，未绑定办公电脑与打印机走本地宽带直连，互不干扰。</p></div>
-        <div class="synergy-item"><b>多机并联 + 白盒托管</b><p>每台网关独立运行、支持配置模板迁移与快照恢复，WebUI 界面与 AI 助手操作 1:1 透明可核验。</p></div>
+        <div class="synergy-item"><b>AI 电脑助手 + 研发工作站</b><p>搭配 AI 电脑助手（v1.15.2）一键接入 Antigravity / Claude Code / Codex / Gemini CLI 与 4 合 1 隔离安全舱，提供 127.0.0.1:18619 统一 AI 入口与出差 EasyTier 随身护航。</p></div>
+        <div class="synergy-item"><b>AI 浏览器插件 + 多终端办公</b><p>搭配 AI 浏览器插件（v4.5.5）实现免二次配对静默自愈、6 项纯净度自检与发包前可逆脱敏；未绑定办公电脑与打印机保持本地宽带直连。</p></div>
+        <div class="synergy-item"><b>异地组网 + 白盒托管</b><p>支持 EasyTier 异地组网 P2P/中继延迟可视与白盒 UPnP 开关、30 秒 SSO 免密直达后台及快照恢复，WebUI 与 AI 助手操作 1:1 透明可核验。</p></div>
       </div>
     </div>
   </div>
@@ -2093,7 +2094,7 @@ table.matrix td .no{color:var(--txt-3)}
       </details>
       <details class="faq">
         <summary>网关会不会篡改我的 AI 请求、偷偷降级模型？</summary>
-        <p>不会。成蹊是零篡改、字节级透传的原生接口网关，不改写请求体、不替换模型。系统把多厂商官方刊例价算清楚、峰谷与 Batch 半价精确计账、在途预扣防超支，并用四大异常雷达帮你抓出跑飞的脚本；个人研发端自动补 Prompt Cache 也严格不改写企业生产业务机请求体。</p>
+        <p>不会。成蹊是零篡改、字节级透传的原生接口网关，不改写请求体、不替换模型。系统把多厂商官方刊例价算清楚、峰谷分时精确计账、在途预扣防超支，并用四大异常雷达帮你抓出跑飞的脚本；个人研发端自动补 Prompt Cache 也严格不改写企业生产业务机请求体。</p>
       </details>
       <details class="faq">
         <summary>手机、电脑、工作站需要每台装客户端吗？</summary>
@@ -2185,7 +2186,7 @@ table.matrix td .no{color:var(--txt-3)}
       <div class="dl-card">
         <div class="dl-ico">◈</div>
         <h3>成蹊 CairnOS 路由器系统</h3>
-        <p>面向 AI 研发与多终端协作团队的智能办公路由系统正式版：双层签名 OTA 升级、终端 1 对 1 专属通道锁定与白盒可视化运维底座。</p>
+        <p>面向 AI 研发与多终端协作团队的智能办公路由系统正式版：双层签名 OTA 升级、机身硬件管家自动启用、EasyTier P2P 可视组网、30 秒 SSO 协同与白盒可视化运维底座。</p>
         <div class="dl-specs">
           <div><span>版本</span><b class="dl-ver">v1.0.15</b></div>
           <div><span>更新日期</span><b>2026-12-25</b></div>
@@ -2201,7 +2202,7 @@ table.matrix td .no{color:var(--txt-3)}
       <div class="dl-card">
         <div class="dl-ico">▣</div>
         <h3>AI 电脑助手 · 随身 AI 护航</h3>
-        <p>自动检测并辅助配置本地开发环境与常用效率工具，支持出差漫游智能回连与随身 AI 护航，免 UAC 单文件安装，连上就能用。</p>
+        <p>一键接入 Antigravity CLI / Claude Code / Codex / Gemini CLI 与无头 OAuth，内置 4 合 1 隔离安全舱、127.0.0.1:18619 统一 AI 入口与出差随身 AI 护航，免 UAC 单文件安装。</p>
         <div class="dl-specs">
           <div><span>版本</span><b class="dl-ver">v1.15.2</b></div>
           <div><span>更新日期</span><b>2026-12-25</b></div>
@@ -2218,7 +2219,7 @@ table.matrix td .no{color:var(--txt-3)}
       <div class="dl-card">
         <div class="dl-ico">◇</div>
         <h3>AI 浏览器插件</h3>
-        <p>Chrome / Edge 端侧协同扩展，内置 6 项一键自检与黑金 A2 全新品牌标识，提供安全分流守护与发包前可逆隐私脱敏。</p>
+        <p>Chrome / Edge 端侧协同扩展，支持免二次配对静默自愈、3/3 极简体检清单与 6 项一键纯净度自检，工具栏显示 2 字母出口地区角标，提供安全分流守护与发包前可逆隐私脱敏。</p>
         <div class="dl-specs">
           <div><span>版本</span><b class="dl-ver">v4.5.5</b></div>
           <div><span>更新日期</span><b>2026-12-25</b></div>
@@ -2313,7 +2314,7 @@ table.matrix td .no{color:var(--txt-3)}
             </div>
             <div class="form-field">
               <label>固件版本 <span class="autofill-hint" id="verHint"></span></label>
-              <input type="text" name="firmware_ver" id="fVer" placeholder="选填，如 1.0.0">
+              <input type="text" name="firmware_ver" id="fVer" placeholder="选填，如 1.0.15">
             </div>
           </div>
           <div class="form-submit">
@@ -2347,7 +2348,7 @@ table.matrix td .no{color:var(--txt-3)}
         </div>
       </div>
       <div class="foot-contact-qr">
-        <img src="assets/wechat-qr-cairn.png?v=2" alt="成蹊 CairnOS 微信团队部署咨询二维码" width="160" height="160" loading="lazy" decoding="async">
+        <img src="assets/wechat-qr-cairn.png?v=3" alt="成蹊 CairnOS 微信团队部署咨询二维码" width="160" height="160" loading="lazy" decoding="async">
         <span>微信扫码 · 7×24 在线</span>
       </div>
     </div>
@@ -2388,7 +2389,7 @@ table.matrix td .no{color:var(--txt-3)}
     <h3>即时咨询与方案顾问</h3>
     <p class="m-sub">7×24 小时全天候在线，微信扫码或直连 Telegram 智能客服即可获得解答。</p>
     <div class="qr-row">
-      <div class="qr-box"><img src="assets/wechat-qr-cairn.png?v=2" alt="成蹊 CairnOS 微信团队部署咨询二维码" width="160" height="160" loading="lazy" decoding="async"></div>
+      <div class="qr-box"><img src="assets/wechat-qr-cairn.png?v=3" alt="成蹊 CairnOS 微信团队部署咨询二维码" width="160" height="160" loading="lazy" decoding="async"></div>
       <div class="qr-info">
         <span class="qr-badge">通道 1 · 微信主推 · 7×24 在线</span>
         <div class="qr-title">微信扫码直接沟通</div>
@@ -2677,7 +2678,7 @@ table.matrix td .no{color:var(--txt-3)}
           '<div class="note">如果是上级路由器瓶颈，成蹊不会擅自变更你的专属通道，只会给出优化建议（如双频分流、QoS 优先级），由你决定要不要动手。</div>'},
     {id:'g5',cat:'pro',catName:'进阶功能与扩展',ico:'¥',title:'研发团队指南：开启 AI 网关费用精算与限额止损，防止脚本跑飞超支',
      summary:'给 AI 研发团队看的省钱指南：账本、缓存、异常雷达、硬预算一起上。',
-     body:'<h4>先开费用精算</h4><p>在扩展里开启「AI 费用精算」后，系统会按多厂商官方刊例价核算，峰谷与 Batch 半价精确计账，实时汇率换算，并在途预扣防止并发超支。</p>'+
+     body:'<h4>先开费用精算</h4><p>在扩展里开启「AI 费用精算」后，系统会按多厂商官方刊例价核算，峰谷分时精确计账，实时汇率换算，并在途预扣防止并发超支。</p>'+
           '<h4>四大异常消费雷达</h4><ul><li>小时花费突增告警：对比基线与滚动窗口，脚本跑飞第一时间发现；</li><li>重复请求死循环捕捉：按请求体摘要识别重复调用；</li><li>长思考占比异常：揪出误开高耗费推理的配置；</li><li>Cache 漏失榜：列出未命中缓存、可优化的大上下文调用。</li></ul>'+
           '<h4>设硬预算止损</h4><p>给全局和单个调用方设置日/月硬预算与熔断器，触及阈值自动拦截，避免一夜跑飞。个人研发端还会自动补 Prompt Cache 标记，输入费用最高省 90%。</p>'+
           '<div class="note">成蹊是零篡改、字节级透传——只算清楚成本、拦住异常，绝不替换模型或改写你的请求。</div>'},

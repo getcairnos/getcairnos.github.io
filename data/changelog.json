@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "visibility_filter": "public",
-  "generated_at": "2026-12-25T06:16:31.042Z",
-  "count": 15,
+  "generated_at": "2026-12-25T08:25:44.644Z",
+  "count": 17,
   "entries": [
     {
       "version": "Unreleased",
@@ -18,7 +18,63 @@
         {
           "tag": "优化",
           "group": "优化",
-          "text": "持续完善多机型（EasePi R1 / Cudy TR3600 v1 / Cudy TR3000 v1）双层签名 OTA 灰度发布与快速回滚体验。"
+          "text": "持续完善多机型（EasePi R1 / Cudy TR3600 v1）双层签名 OTA 灰度发布与快速回滚体验。"
+        }
+      ]
+    },
+    {
+      "version": "CairnOS v1.0.15 & Ecosystem",
+      "date": "2026-12-25",
+      "status": "released",
+      "meta": "适用通道：stable ｜ 适用产品：成蹊 CairnOS v1.0.15 · AI 电脑助手 v1.15.2 · AI 浏览器助手 v4.5.5 · 官方纯白应用市场",
+      "items": [
+        {
+          "tag": "成蹊 CairnOS `v1.0.15` 正式发布",
+          "group": "新增功能与核心修复（Added & Fixed）",
+          "text": "自动安装并立即启用「机身硬件管家（`hardware-companion v1.0.1`）」，提供 PWM 风扇静音温控曲线、指示灯夜间熄灯与物理拨片联动；新增机身网口物理链路健康与接口抖动自检提示；同步优化实时连接数与流量基线统计精度（[getcairnos/router v1.0.15](https://github.com/getcairnos/router/releases/tag/v1.0.15)）。"
+        },
+        {
+          "tag": "AI 电脑助手 `v1.15.2`（Windows x64）",
+          "group": "新增功能与核心修复（Added & Fixed）",
+          "text": "全面接入 **Antigravity CLI（`agy`）**、Claude Code、Codex 与 Gemini CLI 一键配置及无头 OAuth 认证；新增 TR3600 静音温控固件升级核验、AI 隔离安全舱按需自动初始化、`cairn-compute-agent v1.15.2` 报错去噪与版本校验（[getcairnos/desktop v1.15.2](https://github.com/getcairnos/desktop/releases/tag/v1.15.2)）。"
+        },
+        {
+          "tag": "AI 浏览器助手 `v4.5.5`（Chrome / Edge）",
+          "group": "新增功能与核心修复（Added & Fixed）",
+          "text": "支持免二次配对继承与 401 静默自愈、安全舱内默认放行国内常用站点并呈现极简 3/3 体检清单、工具栏恢复 2 字母大写出口地区角标，全面轻量化瘦身（[getcairnos/extension v4.5.5](https://github.com/getcairnos/extension/releases/tag/v4.5.5)）。"
+        },
+        {
+          "tag": "官方纯白应用市场核心插件升级",
+          "group": "新增功能与核心修复（Added & Fixed）",
+          "text": "`hardware-companion v1.0.1` 对齐宿主深浅双主题配色；`ai-service v2.2.20` 落地局域网本地算力零安装发现（Ollama / LM Studio / vLLM / llama.cpp）、WOL 按需唤醒、CLI 5 小时滚动窗口保护与云端智能回退；`native-remote-lan v1.4.7` 支持白盒 UPnP 开关、P2P/中继节点延迟可视与回环出口导出。"
+        },
+        {
+          "tag": "三源高可用分发基建上线",
+          "group": "新增功能与核心修复（Added & Fixed）",
+          "text": "全系纯白产物同步覆盖 GitHub Release、腾讯云 COS 国内高速镜像与 Cloudflare R2（`dl.cairnos.net`）全球 CDN，三源 SHA-256 逐字节一致校验。"
+        }
+      ]
+    },
+    {
+      "version": "CairnOS v1.0.13 ~ v1.0.14 & Desktop v1.15.0",
+      "date": "2026-12-24",
+      "status": "released",
+      "meta": "适用通道：stable ｜ 适用产品：成蹊 CairnOS v1.0.13 / v1.0.14 · AI 电脑助手 v1.15.0 / v1.15.1",
+      "items": [
+        {
+          "tag": "异地组网 P2P 打洞可视化与白盒 UPnP 开关",
+          "group": "新增功能与体验优化（Added & Improved）",
+          "text": "路由器端新增 IPv4 UDP 11010 放行策略、白盒 UPnP 开关、P2P/中继对端实时可视与三步打洞自检，异地回连更稳、延迟更低。"
+        },
+        {
+          "tag": "30 秒 SSO 免密直达后台与 OOBE 合规确认",
+          "group": "新增功能与体验优化（Added & Improved）",
+          "text": "电脑助手与路由器后台打通 30 秒一次性 SSO 票据直达；首次开箱向导强化合规协议阅读确认与服务端版本校验。"
+        },
+        {
+          "tag": "本机固定 AI 入口 `127.0.0.1:18619` 与无感漫游切换",
+          "group": "新增功能与体验优化（Added & Improved）",
+          "text": "AI 电脑助手提供统一本机 AI 入口，在家局域网直连、外出经 EasyTier 隧道无感切换，支持 4 合 1 隔离安全舱与 Wi-Fi 随机 MAC 一键检测修复。"
         }
       ]
     },
