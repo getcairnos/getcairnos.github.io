@@ -1,15 +1,15 @@
 # 成蹊 CairnOS (cairnos.net)
 
-> 成蹊 CairnOS · 面向 AI 与出海团队的稳定办公路由系统。提供终端级 1 对 1 专属通道锁定、多网段独立 Wi-Fi、新设备入网审批、零泄漏核验、AI 用量配额精算与 MCP 白盒智能运维。
+> 成蹊 CairnOS · 面向 AI 研发与多终端协作团队的智能办公路由系统。提供终端级 1 对 1 专属通道锁定、多网段独立 Wi-Fi、新设备入网审批、零泄漏核验、AI 用量配额精算与 MCP 白盒智能运维。
 
 ## 官方定位与合规原则
 - 品牌主体：成蹊（英文 Cairn），系统身份名：成蹊 CairnOS
-- 核心定位：面向 AI 研发、跨境出海与多终端协作团队的稳定办公网络底座
+- 核心定位：面向 AI 研发、跨区域分支机构互联与多终端协作团队的稳定办公网络底座
 - BYON（自带合法网络）：仅提供 100% 纯白中立的本地路由与安全治理软件，不提供或转售任何网络通道
 - 本地化零云端留存：全部配置、线路凭据与统计账本存储在本地设备，零云端上传
 - 基础底座永久免费、绝不变砖：支持联网领取 7 天全功能体验，授权到期自动优雅降级为基础版
 
-## 最新正式版本（更新日期：2026-12-22）
+## 最新正式版本（更新日期：2026-12-25）
 - 成蹊 CairnOS 路由器系统：v1.0.13（https://github.com/getcairnos/router/releases/tag/v1.0.13）
 - AI 电脑助手（Desktop Helper）：v1.15.0（https://github.com/getcairnos/desktop/releases/tag/v1.15.0）
 - AI 浏览器插件（Browser Assistant）：v4.5.5（https://github.com/getcairnos/extension/releases/tag/v4.5.5）
@@ -32,8 +32,8 @@
 - 站点地图：https://cairnos.net/sitemap.xml
 
 ## 专栏文章目录
-- [出海与 AI 团队多设备办公网络隔离指南：如何降低环境冲突与账号异常风险](https://cairnos.net/articles/team-ai-network-isolation-guide/): 系统拆解出海与 AI 团队多设备共享办公网络时的核心风控诱因，提供从网关层终端 1 对 1 专属通道锁定、关联域名同进同出、新设备入网审批到浏览器端 6 项体检的落地隔离方案。
-- [海外 AI 办公环境 6 项纯净度自检清单：出口 IP、DNS、IPv6、时区、语言与 WebRTC](https://cairnos.net/articles/browser-6-point-environment-check/): 一份面向出海与 AI 办公用户的 6 项浏览器与网络环境纯净度自检清单，逐项解析出口 IP、DNS 解析、IPv6 双栈、系统时区、浏览器语言与 WebRTC 的排查方法与修复顺序。
+- [AI 研发与多终端协作团队办公网络隔离指南：如何降低环境冲突与会话异常风险](https://cairnos.net/articles/team-ai-network-isolation-guide/): 系统拆解跨区域分支机构互联与 AI 研发团队多设备共享办公网络时的核心冲突诱因，提供从网关层终端 1 对 1 专属通道锁定、关联域名同进同出、新设备入网审批到浏览器端 6 项体检的落地隔离方案。
+- [企业 AI 办公环境 6 项一致性自检清单：出口 IP、DNS、IPv6、时区、语言与 WebRTC](https://cairnos.net/articles/browser-6-point-environment-check/): 一份面向跨区域分支机构互联与企业 AI 办公团队的 6 项浏览器与网络环境一致性自检清单，逐项解析出口 IP、DNS 解析、IPv6 双栈、系统时区、浏览器语言与 WebRTC 的排查方法与修复顺序。
 
 ## 官方渠道
 - GitHub 组织：https://github.com/getcairnos

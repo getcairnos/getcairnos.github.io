@@ -1,31 +1,32 @@
 {
   "schema_version": "cairnos.vps.picks.v3",
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-25",
+  "compliance_scope": "仅适用于跨区域分支机构互联与企业自有合规云专线运维场景（BYON）。成蹊 CairnOS 不提供、不代购或转售任何云服务器与网络通道。",
   "isp_guidance": {
     "china_telecom": {
       "label": "中国电信",
-      "direct": "电信网络接入标准云主机时，建议优先选用低丢包精品回程线路；系统统一建议 Debian 12 (64-bit) + KVM 1C1G+ 且安全组放行 TCP 22 / 443。",
-      "hk_transit": "若团队已部署合规香港中转节点，落地云主机只需关注稳定带宽与标准 Linux 环境，三网晚高峰延迟更平稳。"
+      "direct": "电信网络接入企业自有标准云主机时，建议优先选用低丢包精品回程线路；系统统一建议 Debian 12 (64-bit) + KVM 1C1G+ 且安全组放行 TCP 22 / 443。",
+      "hk_transit": "若团队已在跨区域分支互联架构中部署合规中继节点，远端云主机只需关注稳定带宽与标准 Linux 环境，晚高峰延迟更平稳。"
     },
     "china_unicom": {
       "label": "中国联通",
-      "direct": "联通网络接入海外标准云主机时，优选优质回程线路表现更均衡；系统建议 Debian 12 (64-bit) + KVM 1C1G+ 且放行 TCP 22 / 443。",
-      "hk_transit": "搭配香港中转节点后，可进一步降低跨区网络抖动，适合团队高频远程协作与办公使用。"
+      "direct": "联通网络接入跨区域标准云主机时，优选优质回程线路表现更均衡；系统建议 Debian 12 (64-bit) + KVM 1C1G+ 且放行 TCP 22 / 443。",
+      "hk_transit": "搭配合规中继节点后，可进一步降低跨区网络抖动，适合团队高频远程协作与办公使用。"
     },
     "china_mobile": {
       "label": "中国移动",
-      "direct": "移动网络直连海外节点时建议关注回程链路质量；如晚高峰存在抖动，建议搭配香港中转节点以获得更稳定体验。",
-      "hk_transit": "移动宽带配合香港中转节点接入标准云主机，可有效降低晚高峰抖动并保持稳定连接。"
+      "direct": "移动网络直连跨区域云主机时建议关注回程链路质量；如晚高峰存在抖动，建议搭配合规中继节点以获得更稳定体验。",
+      "hk_transit": "移动宽带配合合规中继节点接入标准云主机，可有效降低晚高峰抖动并保持稳定连接。"
     },
     "overseas": {
-      "label": "海外/企业专线",
-      "direct": "当前网络直连国际主流云服务商链路通常较佳，选用标准 Debian 12 (KVM 1C1G+) 即可快速接入。",
-      "hk_transit": "如需统一团队多地出口或增强链路冗余，可按需搭配中转节点形成稳定双跳。"
+      "label": "跨区域/企业专线",
+      "direct": "当前企业专线直连国际主流云服务商链路通常较佳，选用标准 Debian 12 (KVM 1C1G+) 即可快速接入。",
+      "hk_transit": "如需统一团队多地分支出口或增强链路冗余，可按需搭配合规中继节点形成高可用冗余链路。"
     },
     "unknown": {
       "label": "暂未识别宽带",
-      "direct": "通用建议：在正规持牌云服务商选购标准 Linux 云主机（推荐 Debian 12 + KVM 1C1G+），在安全组放行 TCP 22 / 443 即可使用 60 秒一键接入。",
-      "hk_transit": "配置香港中转节点后对落地机直连路线依赖大幅降低，优先选择正规主流云服务商的标准 Linux 云主机即可。"
+      "direct": "通用建议：在正规持牌云服务商选购企业自有标准 Linux 云主机（推荐 Debian 12 + KVM 1C1G+），在安全组放行 TCP 22 / 443 即可使用 60 秒一键接入。",
+      "hk_transit": "配置合规中继节点后对远端机直连路线依赖大幅降低，优先选择正规主流云服务商的标准 Linux 云主机即可。"
     }
   },
   "providers": [
@@ -42,13 +43,13 @@
       "recommended_os": "Debian 12 (64-bit)",
       "recommended_spec": "KVM · 1C1G+ · 安全组放行 TCP 22 / 443",
       "line_advice_direct": "选购后请在阿里云安全组放行 TCP 22（SSH）与 TCP 443，系统选择 Debian 12，即可使用 60 秒一键接入。",
-      "line_advice_transit": "阿里云香港地域延迟低、抖动小，适合作为团队合规前置中转节点，配合海外标准云主机使用。",
+      "line_advice_transit": "阿里云亚太及国内多地域节点延迟低、抖动小，适合作为企业分支互联的合规中继节点，配合远端标准云主机使用。",
       "official_url": "https://www.aliyun.com/minisite/goods?userCode=jw5z3udv",
       "is_ad": true,
       "ad_label": "广告",
       "promo_desc": "阿里云官方云大使通道 · 新客户首购享 8 折官方补贴",
       "verified": true,
-      "verified_at": "2026-12-23"
+      "verified_at": "2026-12-25"
     },
     {
       "id": "alibaba-cloud-intl",
@@ -63,13 +64,13 @@
       "recommended_os": "Debian 12 (64-bit)",
       "recommended_spec": "KVM · 1C1G+ · 安全组放行 TCP 22 / 443",
       "line_advice_direct": "创建实例时请选择 Debian 12 镜像并在安全组放行 TCP 22 与 443，即可通过 60 秒一键接入。",
-      "line_advice_transit": "可结合合规香港中转节点优化国内办公团队的跨区访问稳定性。",
+      "line_advice_transit": "可结合企业合规中继节点优化跨区域分支机构的协作访问稳定性。",
       "official_url": "https://www.alibabacloud.com/campaign/benefits?referral_code=A92254",
       "is_ad": true,
       "ad_label": "广告",
       "promo_desc": "阿里云国际站官方推广通道",
       "verified": true,
-      "verified_at": "2026-12-23"
+      "verified_at": "2026-12-25"
     },
     {
       "id": "tencent-cloud",
@@ -84,13 +85,13 @@
       "recommended_os": "Debian 12 (64-bit)",
       "recommended_spec": "KVM · 1C1G+ · 防火墙放行 TCP 22 / 443",
       "line_advice_direct": "选购后请在腾讯云控制台防火墙放行 TCP 22（SSH）与 TCP 443，系统选择 Debian 12，即可使用 60 秒一键接入。",
-      "line_advice_transit": "腾讯云轻量香港节点三网接入均衡，适合作为前置低延迟中转节点，稳定衔接团队远端云主机。",
+      "line_advice_transit": "腾讯云多地域轻量节点三网接入均衡，适合作为企业分支互联的低延迟中继节点，稳定衔接团队远端云主机。",
       "official_url": "https://curl.qcloud.com/Lf1xQrqM",
       "is_ad": true,
       "ad_label": "广告",
       "promo_desc": "腾讯云国内站官方推广通道",
       "verified": true,
-      "verified_at": "2026-12-23"
+      "verified_at": "2026-12-25"
     },
     {
       "id": "tencent-cloud-intl",
@@ -99,19 +100,19 @@
       "category": "global",
       "match_domains": ["tencentcloud.com", "www.tencentcloud.com", "intl.cloud.tencent.com"],
       "match_keywords": ["tencentcloud", "tencent international", "腾讯云国际站", "腾讯国际"],
-      "region": "支持亚太、北美及欧洲多地域节点",
+      "region": "支持亚太、北美及欧洲全球多地域节点",
       "recommended_isp": ["china_telecom", "china_unicom", "china_mobile", "overseas"],
       "line_type": "国际主流持牌公有云（标准企业级网络）",
       "recommended_os": "Debian 12 (64-bit)",
       "recommended_spec": "KVM · 1C1G+ · 防火墙放行 TCP 22 / 443",
       "line_advice_direct": "创建实例时请选择 Debian 12 镜像并在防火墙放行 TCP 22 与 443，即可通过 60 秒一键接入。",
-      "line_advice_transit": "可结合合规香港中转节点优化国内办公团队的跨区访问稳定性。",
+      "line_advice_transit": "可结合企业合规中继节点优化跨区域分支机构的协作访问稳定性。",
       "official_url": "https://curl.qcloud.com/aT7blYh1",
       "is_ad": true,
       "ad_label": "广告",
       "promo_desc": "腾讯云国际站官方推广通道",
       "verified": true,
-      "verified_at": "2026-12-23"
+      "verified_at": "2026-12-25"
     },
     {
       "id": "huawei-cloud",
@@ -126,10 +127,10 @@
       "recommended_os": "Debian 12 (64-bit)",
       "recommended_spec": "KVM · 1C1G+ · 安全组放行 TCP 22 / 443",
       "line_advice_direct": "选购后请在华为云安全组放行 TCP 22（SSH）与 TCP 443，系统选择 Debian 12，即可使用 60 秒一键接入。",
-      "line_advice_transit": "华为云香港节点稳定性佳，适合作为团队共享前置中转节点，配合海外标准云主机使用。",
+      "line_advice_transit": "华为云多地域节点稳定性佳，适合作为团队共享合规中继节点，配合远端标准云主机使用。",
       "official_url": "https://www.huaweicloud.com/",
       "verified": true,
-      "verified_at": "2026-12-23"
+      "verified_at": "2026-12-25"
     },
     {
       "id": "aws-ec2",
@@ -144,10 +145,10 @@
       "recommended_os": "Debian 12 (64-bit)",
       "recommended_spec": "KVM · 1C1G+ · Security Group 放行 TCP 22 / 443",
       "line_advice_direct": "创建实例时请选择 Debian 12 镜像，在 Security Group / 防火墙放行 TCP 22 与 443，使用密钥或密码即可 60 秒一键接入。",
-      "line_advice_transit": "如需面向国内办公网络进一步降低晚高峰抖动，可搭配合规香港中转节点形成稳定企业双跳。",
+      "line_advice_transit": "如需面向企业办公网络进一步降低晚高峰抖动，可搭配合规中继节点形成高可用冗余链路。",
       "official_url": "https://aws.amazon.com/",
       "verified": true,
-      "verified_at": "2026-12-23"
+      "verified_at": "2026-12-25"
     },
     {
       "id": "google-cloud",
@@ -162,10 +163,10 @@
       "recommended_os": "Debian 12 (64-bit)",
       "recommended_spec": "KVM · e2-micro/small · 防火墙放行 TCP 22 / 443",
       "line_advice_direct": "创建 VM 时请选择 Debian 12 镜像并在 VPC 防火墙放行 TCP 22 与 443（勾选 HTTPS 流量），随后通过 60 秒一键接入。",
-      "line_advice_transit": "建议按业务所在地域选择稳定区域，并按需搭配合规香港中转节点优化国内办公访问稳定性。",
+      "line_advice_transit": "建议按业务所在地域选择稳定区域，并按需搭配合规中继节点优化跨区域办公访问稳定性。",
       "official_url": "https://cloud.google.com/",
       "verified": true,
-      "verified_at": "2026-12-23"
+      "verified_at": "2026-12-25"
     }
   ]
 }

@@ -4,22 +4,22 @@
     <title>成蹊 CairnOS 专栏</title>
     <link>https://cairnos.net/articles/</link>
     <atom:link href="https://cairnos.net/rss.xml" rel="self" type="application/rss+xml" />
-    <description>成蹊 CairnOS 官方技术专栏：出海与 AI 团队多设备网络隔离、固定出口锁定与浏览器 6 项环境纯净度自检实战指南。</description>
+    <description>成蹊 CairnOS 官方技术专栏：AI 研发与多终端协作团队多设备网络隔离、固定出口锁定与浏览器 6 项环境一致性自检实战指南。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
-      <title>出海与 AI 团队多设备办公网络隔离指南：如何降低环境冲突与账号异常风险</title>
+      <title>AI 研发与多终端协作团队办公网络隔离指南：如何降低环境冲突与会话异常风险</title>
       <link>https://cairnos.net/articles/team-ai-network-isolation-guide/</link>
       <guid isPermaLink="true">https://cairnos.net/articles/team-ai-network-isolation-guide/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
-      <description>系统拆解出海与 AI 团队多设备共享办公网络时的核心风控诱因，提供从网关层终端 1 对 1 专属通道锁定、关联域名同进同出、新设备入网审批到浏览器端 6 项体检的落地隔离方案。</description>
+      <description>系统拆解跨区域分支机构互联与 AI 研发团队多设备共享办公网络时的核心冲突诱因，提供从网关层终端 1 对 1 专属通道锁定、关联域名同进同出、新设备入网审批到浏览器端 6 项体检的落地隔离方案。</description>
     </item>
     <item>
-      <title>海外 AI 办公环境 6 项纯净度自检清单：出口 IP、DNS、IPv6、时区、语言与 WebRTC</title>
+      <title>企业 AI 办公环境 6 项一致性自检清单：出口 IP、DNS、IPv6、时区、语言与 WebRTC</title>
       <link>https://cairnos.net/articles/browser-6-point-environment-check/</link>
       <guid isPermaLink="true">https://cairnos.net/articles/browser-6-point-environment-check/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
-      <description>一份面向出海与 AI 办公用户的 6 项浏览器与网络环境纯净度自检清单，逐项解析出口 IP、DNS 解析、IPv6 双栈、系统时区、浏览器语言与 WebRTC 的排查方法与修复顺序。</description>
+      <description>一份面向跨区域分支机构互联与企业 AI 办公团队的 6 项浏览器与网络环境一致性自检清单，逐项解析出口 IP、DNS 解析、IPv6 双栈、系统时区、浏览器语言与 WebRTC 的排查方法与修复顺序。</description>
     </item>
   </channel>
 </rss>
