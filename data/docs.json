@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "visibility_filter": "public",
-  "generated_at": "2026-12-25T00:26:18.380Z",
+  "generated_at": "2026-12-25T03:07:57.021Z",
   "count": 23,
-  "skipped_non_public": 4,
+  "skipped_non_public": 5,
   "items": [
     {
       "id": "kb-001-first-time-setup",
