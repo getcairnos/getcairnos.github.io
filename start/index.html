@@ -122,7 +122,7 @@
     <header class="article-header">
       <div class="tag-list">
         <span class="tag">新手必看</span>
-        <span class="tag">CairnOS v1.0.15</span>
+        <span class="tag">CairnOS v1.0.16</span>
         <span class="tag">有线 / 无线分步</span>
       </div>
       <h1>新手 3 分钟上手成蹊 CairnOS</h1>
@@ -179,7 +179,7 @@
             <li>核对机身底部铭牌确认为 <code>TR3600 V1.0</code>。</li>
             <li>光猫/上级网线接 <strong>WAN 口</strong>，电脑网线接 <strong>LAN 口</strong>。</li>
             <li>访问原厂后台 <code>http://192.168.10.1</code>，进入 <code>General Settings → Firmware → Local Update</code> 刷入官方过渡包。</li>
-            <li>重启后访问 <code>http://192.168.1.1</code>，上传成蹊 <code>v1.0.15</code> 固件并静待 2~3 分钟重启（期间勿断电）。</li>
+            <li>重启后访问 <code>http://192.168.1.1</code>，上传成蹊 <code>v1.0.16</code> 固件并静待 2~3 分钟重启（期间勿断电）。</li>
             <li>重启完成后，浏览器打开 <code>http://192.168.101.1</code>（或连接默认 Wi-Fi <code>OpenWrt-5G</code>，密码 <code>12345678</code>）。</li>
           </ol>
           <p><a href="https://github.com/getcairnos/router/blob/main/docs/guides/cudy-tr3600-flash/README.md" target="_blank" rel="noopener noreferrer">查看 TR3600 完整图文教程 ↗</a></p>
@@ -190,7 +190,7 @@
           <ol>
             <li>光猫或上级路由器网线接 <strong>WAN 口</strong>，电脑网线直连 <strong>LAN 口</strong>。</li>
             <li>确保电脑网卡为「自动获取 IP（DHCP）」。</li>
-            <li>进入 OpenWrt 管理页 <code>http://192.168.1.1</code>，安装成蹊 CairnOS <code>v1.0.15</code> 核心包。</li>
+            <li>进入 OpenWrt 管理页 <code>http://192.168.1.1</code>，安装成蹊 CairnOS <code>v1.0.16</code> 核心包。</li>
             <li>安装完成后等待自动重启，浏览器访问 <code>http://192.168.101.1</code> 进入成蹊后台。</li>
             <li>纯有线机型会自动识别硬件并隐藏无线菜单，直接开始有线分流配置。</li>
           </ol>
@@ -207,7 +207,7 @@
 
       <h2>常见卡点快速自救</h2>
       <ul>
-        <li><strong>打不开 192.168.101.1</strong>：先确认电脑网线插在 LAN 口而非 WAN 口，并检查电脑是否开启了代理软件或固定静态 IP；也可下载 <a href="/#download">AI 电脑助手 v1.15.2</a> 一键自动发现并 30 秒免密直达后台。</li>
+        <li><strong>打不开 192.168.101.1</strong>：先确认电脑网线插在 LAN 口而非 WAN 口，并检查电脑是否开启了代理软件或固定静态 IP；也可下载 <a href="/#download">AI 电脑助手 v1.15.3</a> 一键自动发现并 30 秒免密直达后台。</li>
         <li><strong>新手机/电脑连上来每次都变设备</strong>：在手机或电脑的 Wi-Fi 设置里关闭「私有无线局域网地址 / 随机硬件地址」，路由器就能长期稳定识别同一台设备。</li>
         <li><strong>改错网络设置进不去后台</strong>：不用慌，改关键网络配置后 60 秒内没点确认会自动还原；改错普通规则也可以在「备份与恢复」里一键快照撤回。</li>
         <li><strong>忘记后台密码</strong>：不用恢复出厂，凭本机商业授权码即可无损重置密码，原有线路与设备绑定全部保留。</li>
@@ -221,7 +221,7 @@
           <p>macOS / Linux 校验命令：</p>
           <pre><code>sha256sum cudy_tr3600-v1-sysupgrade_260715.bin</code></pre>
           <p>Cudy TR3600 v1 官方过渡包参考 SHA-256：<code>ba259ec55c3bd8fcd4b34660e629ad9542c815ed2bb4ec57bef8ff977771df90</code></p>
-          <p>最新 <code>v1.0.15</code> 完整固件与校验文件请见 <a href="https://github.com/getcairnos/router/releases/tag/v1.0.15" target="_blank" rel="noopener noreferrer">GitHub Releases (v1.0.15) ↗</a>。</p>
+          <p>最新 <code>v1.0.16</code> 完整固件与校验文件请见 <a href="https://github.com/getcairnos/router/releases/tag/v1.0.16" target="_blank" rel="noopener noreferrer">GitHub Releases (v1.0.16) ↗</a>。</p>
         </div>
       </details>
 

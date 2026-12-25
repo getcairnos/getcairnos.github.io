@@ -11,8 +11,8 @@
 - 基础底座永久免费、绝不变砖：支持联网领取 7 天全功能体验，授权到期自动优雅降级为基础版
 
 ## 最新正式版本（更新日期：2026-12-25）
-- 成蹊 CairnOS 路由器系统：v1.0.15（https://github.com/getcairnos/router/releases/tag/v1.0.15）
-- AI 电脑助手（Desktop Helper）：v1.15.2（https://github.com/getcairnos/desktop/releases/tag/v1.15.2）
+- 成蹊 CairnOS 路由器系统：v1.0.16（https://github.com/getcairnos/router/releases/tag/v1.0.16）
+- AI 电脑助手（Desktop Helper）：v1.15.3（https://github.com/getcairnos/desktop/releases/tag/v1.15.3）
 - AI 浏览器插件（Browser Assistant）：v4.5.5（https://github.com/getcairnos/extension/releases/tag/v4.5.5）
 
 ## 认证支持机型（BYOH 自购通用硬件）
@@ -23,7 +23,7 @@
 - 稳：定制微内核 + 官方模块按需启用不占资源，A/B 双槽位升级防变砖，终端 1 对 1 固定出口锁定（发包前即时核验 + 后台持续巡检，异常立即阻断），60 秒改网后悔期与快照撤回
 - 快：在公司与异地出差同样高速顺畅，未绑定办公设备走本地宽带满速直连，海外办公与 AI 网站智能分流；异地快速加密连回公司内网并直连国内/全球各处算力机，全程加密保隐私
 - 省：按公开价表纯数字估算 AI 用量与花费（不留存对话内容）与 6 项异常提醒；开启缓存优化后个人研发端自动补齐缓存标记最高省 90% 输入费；局域网本地算力零安装发现 + WOL 按需唤醒
-- 赚：全员高效稳定运行主流 AI 工具（搭配 AI 电脑助手 v1.15.2 与 AI 浏览器插件 v4.5.5 三端协同，30 秒 SSO 与 127.0.0.1:18619 统一 AI 入口），多业务独立隔离（无线机型支持专属出口 Wi-Fi），支持团队独立子密钥与额度分配
+- 赚：全员高效稳定运行主流 AI 工具（搭配 AI 电脑助手 v1.15.3 与 AI 浏览器插件 v4.5.5 三端协同，30 秒 SSO 与 127.0.0.1:18619 统一 AI 入口），多业务独立隔离（无线机型支持专属出口 Wi-Fi），支持团队独立子密钥与额度分配
 - 官方纯白应用市场（30+ 款 Ed25519 签名官方模块）与三源高可用分发（GitHub Release + 腾讯云 COS + Cloudflare R2 dl.cairnos.net，SHA-256 逐字节一致），支持 MCP 1:1 白盒可视化托管
 
 ## 主要页面
