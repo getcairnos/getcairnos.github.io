@@ -11,8 +11,8 @@
 
 ## 最新正式版本（更新日期：2026-12-22）
 - 成蹊 CairnOS 路由器系统：v1.0.12（https://github.com/getcairnos/router/releases/tag/v1.0.12）
-- AI 电脑助手（Desktop Helper）：v1.14.8（https://github.com/getcairnos/desktop/releases/tag/v1.14.8）
-- AI 浏览器插件（Browser Assistant）：v4.5.3（https://github.com/getcairnos/extension/releases/tag/v4.5.3）
+- AI 电脑助手（Desktop Helper）：v1.14.9（https://github.com/getcairnos/desktop/releases/tag/v1.14.9）
+- AI 浏览器插件（Browser Assistant）：v4.5.4（https://github.com/getcairnos/extension/releases/tag/v4.5.4）
 
 ## 认证支持机型（BYOH 自购通用硬件）
 - Cudy TR3600 v1（ARM64 · MT7987B · 双 2.5G 网口 + 双频 Wi-Fi 7 · 原生 A/B 双槽位防变砖）
